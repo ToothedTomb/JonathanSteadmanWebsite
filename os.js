@@ -198,24 +198,79 @@ jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
     title: 'Vibe Coded 3D Car Game',
     icon: '🏎️',
     body: `
-      <h1>3D Neon Traffic Dodger</h1>
-      <p>Dodge the incoming traffic! The game gets faster the longer you survive. How high can you score?</p>
-      <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
-        <p style="margin:0;">Controls:</p>
-        <span style="background:#333; padding: 2px 8px; border-radius:4px; font-family:monospace;">A / Left Arrow</span>
-        <span style="background:#333; padding: 2px 8px; border-radius:4px; font-family:monospace;">D / Right Arrow</span>
-      </div>
-      <div id="game-container" style="width:100%; height:450px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); background: #000; position: relative;">
-        <canvas id="game-canvas" style="display:block; width:100%; height:100%;"></canvas>
-        <!-- UI Overlays -->
-        <div id="game-ui" style="position:absolute; top:10px; left:15px; color:#fff; font-family:monospace; font-size:18px; text-shadow: 0 0 5px #0ff, 0 0 10px #0ff; pointer-events:none;">
-          Score: <span id="game-score">0</span><br>
-          Best: <span id="game-best">0</span>
+      <div class="game-app">
+        <header class="game-header">
+          <div>
+            <h1 class="game-title">Neon Traffic Dodger</h1>
+            <p class="game-tagline">Outrun the night. Chain near-misses. Grab power-ups.</p>
+          </div>
+          <div class="game-header-actions">
+            <button type="button" id="game-sound-btn" class="game-chip" aria-pressed="true" title="Toggle sound">🔊 <span>Sound</span></button>
+            <button type="button" id="game-pause-btn" class="game-chip" title="Pause (P)">⏸ <span>Pause</span></button>
+          </div>
+        </header>
+
+        <div class="game-garage">
+          <span class="garage-label">Garage</span>
+          <div class="garage-cars" role="group" aria-label="Choose your car">
+            <button type="button" class="car-card is-selected" data-car="interceptor" aria-pressed="true" style="--car-color:#00ffff;">
+              <span class="car-dot"></span>
+              <span class="car-card-text"><strong>Interceptor</strong><small>Balanced all-rounder</small></span>
+            </button>
+            <button type="button" class="car-card" data-car="roadblock" aria-pressed="false" style="--car-color:#ffb340;">
+              <span class="car-dot"></span>
+              <span class="car-card-text"><strong>Roadblock</strong><small>Armoured van · starts shielded</small></span>
+            </button>
+            <button type="button" class="car-card" data-car="phantom" aria-pressed="false" style="--car-color:#ff3df5;">
+              <span class="car-dot"></span>
+              <span class="car-card-text"><strong>Phantom</strong><small>Fast · twitchy · +12% score</small></span>
+            </button>
+          </div>
         </div>
-        <div id="game-over" style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.8); flex-direction:column; justify-content:center; align-items:center; color:#fff; font-family:sans-serif;">
-          <h2 style="color:#ff0055; font-size:32px; margin-bottom:10px; text-shadow: 0 0 10px #ff0055;">CRASHED!</h2>
-          <p style="font-size:20px; margin-bottom:20px;">Score: <span id="final-score" style="color:#0ff; font-weight:bold;">0</span></p>
-          <button id="restart-btn" class="btn" style="font-size:16px; padding:10px 20px;">Play Again</button>
+
+        <div id="game-container" class="game-stage">
+          <canvas id="game-canvas"></canvas>
+
+          <div id="game-ui" class="game-hud">
+            <div class="hud-item"><span class="hud-label">Score</span><strong id="game-score">0</strong></div>
+            <div class="hud-item"><span class="hud-label">Best</span><strong id="game-best">0</strong></div>
+            <div class="hud-item hud-combo" id="game-combo-box"><span class="hud-label">Combo</span><strong id="game-combo">x1</strong></div>
+            <div class="hud-item hud-shield" id="game-shield"><span class="hud-label">Shield</span><strong id="game-shield-count">–</strong></div>
+          </div>
+
+          <div id="game-touch" class="game-touch">
+            <button type="button" id="touch-left" class="touch-btn" aria-label="Steer left">◀</button>
+            <span class="touch-hint">swipe to steer</span>
+            <button type="button" id="touch-right" class="touch-btn" aria-label="Steer right">▶</button>
+          </div>
+
+          <div id="game-start" class="game-overlay">
+            <span class="overlay-kicker">Arcade Mode</span>
+            <h2>Ready to burn rubber?</h2>
+            <p>Dodge traffic, grab shields and shave past cars to build your combo multiplier.</p>
+            <div class="overlay-controls">
+              <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span>
+              <span>Swipe or hold the pedals on touch</span>
+              <span><kbd>P</kbd> pause</span>
+            </div>
+            <button id="start-game-btn" class="btn game-btn" type="button">▶ Start Engine</button>
+            <p class="overlay-car">Selected ride: <strong id="selected-car-name">Interceptor</strong></p>
+          </div>
+
+          <div id="game-paused" class="game-overlay" style="display:none;">
+            <span class="overlay-kicker">Pit Stop</span>
+            <h2>Paused</h2>
+            <p>Take a breath. The traffic will wait.</p>
+            <button id="resume-game-btn" class="btn game-btn" type="button">▶ Resume</button>
+          </div>
+
+          <div id="game-over" class="game-overlay" style="display:none;">
+            <span class="overlay-kicker">Run Ended</span>
+            <h2 class="crash-title">CRASHED!</h2>
+            <p class="final-line">Score <strong id="final-score">0</strong> · Best <strong id="final-best">0</strong></p>
+            <p class="final-combo">Top combo <strong id="final-combo">x1</strong></p>
+            <button id="restart-btn" class="btn game-btn" type="button">↻ Play Again</button>
+          </div>
         </div>
       </div>
     `
@@ -378,6 +433,24 @@ jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
     `
   },
 
+  terminal: {
+    title: 'Terminal',
+    icon: '💻',
+    body: `
+      <div class="terminal" id="terminal">
+        <div class="terminal-bar">
+          <span class="terminal-bar-title"><span class="terminal-bar-icon">&gt;_</span> jonathan@jonathan-os: <span id="terminal-bar-path">~</span></span>
+          <span class="terminal-bar-hint">bash 5.2.26</span>
+        </div>
+        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt" aria-hidden="true"><span class="term-user">jonathan</span><span class="term-dim">@</span><span class="term-host">jonathan-os</span><span class="term-dim">:</span><span class="term-path" id="terminal-path">~</span><span class="term-dim">$</span></span>
+          <input class="terminal-input" id="terminal-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Terminal command input">
+        </div>
+      </div>
+    `
+  },
+
   settings: {
     title: 'Settings',
     icon: '⚙️',
@@ -445,14 +518,22 @@ const clockEl = document.getElementById('taskbar-clock');
 
 let zTop = 100;
 let winCount = 0;
-const openWindows = new Map(); // appId -> { el, taskBtn, minimized }
-let gameAnimationId = null; // To stop the game loop when closed
+const openWindows = new Map(); // appId -> { el, taskBtn, minimized, maximized }
+let gameLoopId = null;
+let activeGame = null;
+let gameLoadToken = 0;
 
 function focusWindow(win) {
   win.style.zIndex = ++zTop;
   openWindows.forEach((info) => {
     info.taskBtn.classList.toggle('focused', info.el === win && !info.minimized);
   });
+}
+
+function focusTerminalInput(win) {
+  if (!win || win.dataset.appId !== 'terminal') return;
+  const input = win.querySelector('#terminal-input');
+  if (input) input.focus();
 }
 
 function openApp(appId) {
@@ -463,6 +544,7 @@ function openApp(appId) {
       info.minimized = false;
     }
     focusWindow(info.el);
+    focusTerminalInput(info.el);
     closeStartMenu();
     return;
   }
@@ -498,11 +580,17 @@ function openApp(appId) {
     win.style.height = '720px';
   }
 
+  if (appId === 'terminal') {
+    win.style.width = '840px';
+    win.style.height = '560px';
+  }
+
   win.innerHTML = `
     <div class="window-bar">
       <span class="window-title">${app.icon} ${app.title}</span>
       <div class="window-controls">
         <button class="minimize" title="Minimize">—</button>
+        <button class="maximize" title="Maximize" aria-label="Maximize window">□</button>
         <button class="close" title="Close">✕</button>
       </div>
     </div>
@@ -516,13 +604,24 @@ function openApp(appId) {
   taskBtn.textContent = `${app.icon} ${app.title}`;
   taskbarApps.appendChild(taskBtn);
 
-  const info = { el: win, taskBtn, minimized: false };
+  const info = { el: win, taskBtn, minimized: false, maximized: false };
   openWindows.set(appId, info);
+
+  // Arcade mode is best played full-screen on phones/tablets.
+  if (appId === 'game' && window.matchMedia &&
+      window.matchMedia('(max-width: 768px)').matches) {
+    setWindowMaximized(info, true);
+  }
 
   focusWindow(win);
 
   win.querySelector('.close').addEventListener('click', () => closeApp(appId));
   win.querySelector('.minimize').addEventListener('click', () => toggleMinimize(appId));
+  win.querySelector('.maximize').addEventListener('click', () => toggleMaximize(appId));
+  win.querySelector('.window-bar').addEventListener('dblclick', (e) => {
+    if (e.target.closest('button')) return;
+    toggleMaximize(appId);
+  });
 
   taskBtn.addEventListener('click', () => {
     const inf = openWindows.get(appId);
@@ -531,10 +630,12 @@ function openApp(appId) {
       inf.el.classList.remove('minimized');
       inf.minimized = false;
       focusWindow(inf.el);
+      focusTerminalInput(inf.el);
     } else if (Number(inf.el.style.zIndex) === zTop) {
       toggleMinimize(appId);
     } else {
       focusWindow(inf.el);
+      focusTerminalInput(inf.el);
     }
   });
 
@@ -552,6 +653,9 @@ function openApp(appId) {
   if (appId === 'settings') {
     initSettings();
   }
+  if (appId === 'terminal') {
+    initTerminal();
+  }
 
   closeStartMenu();
 }
@@ -560,11 +664,8 @@ function closeApp(appId) {
   const info = openWindows.get(appId);
   if (!info) return;
 
-  // Stop game loop if closing the game
-  if (appId === 'game' && gameAnimationId) {
-    cancelAnimationFrame(gameAnimationId);
-    gameAnimationId = null;
-  }
+  // Tear down the game loop, listeners and WebGL context if closing the game.
+  if (appId === 'game') stopGame();
 
   info.el.remove();
   info.taskBtn.remove();
@@ -576,8 +677,35 @@ function toggleMinimize(appId) {
   if (!info) return;
   info.minimized = !info.minimized;
   info.el.classList.toggle('minimized', info.minimized);
-  if (!info.minimized) focusWindow(info.el);
-  else info.taskBtn.classList.remove('focused');
+  if (!info.minimized) {
+    focusWindow(info.el);
+    focusTerminalInput(info.el);
+  } else {
+    info.taskBtn.classList.remove('focused');
+    if (appId === 'game' && activeGame && activeGame.pause) activeGame.pause();
+  }
+}
+
+function setWindowMaximized(info, maximized) {
+  info.maximized = maximized;
+  info.el.classList.toggle('maximized', maximized);
+
+  const button = info.el.querySelector('.maximize');
+  if (button) {
+    button.textContent = maximized ? '❐' : '□';
+    button.title = maximized ? 'Restore' : 'Maximize';
+    button.setAttribute('aria-label', maximized ? 'Restore window' : 'Maximize window');
+  }
+}
+
+function toggleMaximize(appId) {
+  const info = openWindows.get(appId);
+  if (!info) return;
+
+  setWindowMaximized(info, !info.maximized);
+
+  focusWindow(info.el);
+  focusTerminalInput(info.el);
 }
 
 
@@ -587,6 +715,7 @@ function makeWindowDraggable(win) {
   let dragging = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
 
   const startDrag = (clientX, clientY) => {
+    if (win.classList.contains('maximized')) return;
     dragging = true;
     startX = clientX;
     startY = clientY;
@@ -1252,6 +1381,540 @@ function initSettings() {
 }
 
 /* ==========================================================
+   Terminal — a tiny simulated bash
+   ========================================================== */
+const TERM_USER = 'jonathan';
+const TERM_HOST = 'jonathan-os';
+const TERM_KERNEL = '6.17.0-19-generic';
+const TERM_SESSION_START = Date.now();
+
+const TERM_COMMANDS = [
+  'help', 'fastfetch', 'neofetch', 'cowsay', 'cowthink',
+  'ls', 'cd', 'pwd', 'cat', 'echo', 'date', 'uptime',
+  'uname', 'whoami', 'hostname', 'id', 'history', 'clear', 'exit'
+];
+
+const TERM_FS = {
+  '~': {
+    'about.txt': {
+      type: 'file',
+      content: `Jonathan Steadman — Linux user, developer, and open-source advocate.
+
+I have used Linux since I was 16 and currently run Linux Mint as my
+primary operating system. I enjoy building tools, editing videos, and
+exploring alternative operating systems.`
+    },
+    'skills.txt': {
+      type: 'file',
+      content: `Linux administration & troubleshooting
+Bash / shell scripting
+HTML, CSS & JavaScript
+Python basics
+Git & GitHub
+Video editing & technical writing`
+    },
+    'contact.txt': {
+      type: 'file',
+      content: `GitHub:   https://github.com/ToothedTomb
+YouTube:  https://www.youtube.com/@JonathanSteadman2003
+LinkedIn: https://www.linkedin.com/in/jonathan-steadman-b4846a19b/
+itch.io:  https://jonathan-linux.itch.io/`
+    },
+    'README.md': {
+      type: 'file',
+      content: `# Jonathan OS
+
+A small desktop environment built with HTML, CSS and JavaScript.
+
+Try these commands:
+  fastfetch      show system information
+  cowsay hello   make an ASCII cow say hello
+  help           list every command`
+    },
+    'projects': { type: 'dir' }
+  },
+  '~/projects': {
+    'neon-dodge.txt': {
+      type: 'file',
+      content: `Neon Dodge — a Vibe Coded Car Game
+==================================
+A small Three.js driving game built for Jonathan OS. Dodge the traffic,
+collect points, and try to beat your best score.
+
+Open it from the Start menu: 🏎️ Vibe Coded Car Game`
+    },
+    'nemos.txt': {
+      type: 'file',
+      content: `NemoS — a text-based editor for the terminal
+=============================================
+A lightweight editor project created for people who prefer to work in
+the terminal. Simple, focused, and keyboard-driven.`
+    }
+  }
+};
+
+const TERM_FF_LOGO = [
+  '      ██╗   ██████╗   ███████╗',
+  '      ██║  ██╔═══██╗  ██╔════╝',
+  '      ██║  ██║   ██║  ███████╗',
+  ' ██   ██║  ██║   ██║  ╚════██║',
+  ' ╚█████╔╝  ╚██████╔╝  ███████║',
+  '  ╚════╝    ╚═════╝   ╚══════╝'
+];
+
+const TERM_COW = String.raw`        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||`;
+
+const TERM_COW_THINK = String.raw`        o   ^__^
+         o  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||`;
+
+function terminalUptime() {
+  const totalMinutes = 4 * 60 + 51 + Math.floor((Date.now() - TERM_SESSION_START) / 60000);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return `${hours} hour${hours === 1 ? '' : 's'}, ${minutes} min${minutes === 1 ? '' : 's'}`;
+}
+
+function terminalPwd(cwd) {
+  return cwd === '~' ? `/home/${TERM_USER}` : `/home/${TERM_USER}${cwd.slice(1)}`;
+}
+
+function termWrapText(text, maxLength) {
+  const words = String(text).split(/\s+/).filter(Boolean);
+  if (!words.length) return [''];
+
+  const lines = [];
+  let line = '';
+  words.forEach((word) => {
+    if (!line) {
+      line = word;
+    } else if ((line + ' ' + word).length <= maxLength) {
+      line += ' ' + word;
+    } else {
+      lines.push(line);
+      line = word;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function initTerminal() {
+  const term = document.getElementById('terminal');
+  const output = document.getElementById('terminal-output');
+  const input = document.getElementById('terminal-input');
+  const pathEl = document.getElementById('terminal-path');
+  const barPathEl = document.getElementById('terminal-bar-path');
+  if (!term || !output || !input || !pathEl) return;
+
+  let cwd = '~';
+  const history = [];
+  let historyIndex = 0;
+
+  const scrollToBottom = () => { output.scrollTop = output.scrollHeight; };
+
+  const append = (node) => {
+    output.appendChild(node);
+    scrollToBottom();
+  };
+
+  const printLine = (text = '', className = '') => {
+    const line = document.createElement('div');
+    line.className = 'term-line' + (className ? ' ' + className : '');
+    line.textContent = text;
+    append(line);
+  };
+
+  const printPre = (text, className = '') => {
+    const pre = document.createElement('pre');
+    pre.className = 'term-pre' + (className ? ' ' + className : '');
+    pre.textContent = text;
+    append(pre);
+  };
+
+  const promptText = () => `${TERM_USER}@${TERM_HOST}:${cwd}$ `;
+
+  const printCommand = (command) => {
+    const line = document.createElement('div');
+    line.className = 'term-line term-line--cmd';
+
+    const prompt = document.createElement('span');
+    prompt.className = 'term-echo-prompt';
+    prompt.textContent = promptText();
+
+    const cmd = document.createElement('span');
+    cmd.textContent = command;
+
+    line.append(prompt, cmd);
+    append(line);
+  };
+
+  const updatePrompt = () => {
+    pathEl.textContent = cwd;
+    if (barPathEl) barPathEl.textContent = cwd;
+  };
+
+  const resolvePath = (target) => {
+    if (!target) return cwd;
+
+    let value = target.trim();
+    let parts;
+
+    if (value === '~') return '~';
+
+    if (value.startsWith('~/')) {
+      value = value.slice(2);
+      parts = [];
+    } else if (value === '/home/jonathan' || value === '/home/jonathan/') {
+      return '~';
+    } else if (value.startsWith('/home/jonathan/')) {
+      value = value.slice('/home/jonathan/'.length);
+      parts = [];
+    } else if (value.startsWith('/')) {
+      return null;
+    } else {
+      parts = cwd === '~' ? [] : cwd.slice(2).split('/');
+    }
+
+    value.split('/').forEach((part) => {
+      if (!part || part === '.') return;
+      if (part === '..') {
+        parts.pop();
+        return;
+      }
+      parts.push(part);
+    });
+
+    return parts.length ? '~/' + parts.join('/') : '~';
+  };
+
+  const resolveEntry = (path) => {
+    if (!path) return null;
+    if (path === '~') return { type: 'dir', path: '~' };
+
+    const slash = path.lastIndexOf('/');
+    const dir = slash === -1 ? '~' : path.slice(0, slash);
+    const name = path.slice(slash + 1);
+    const entries = TERM_FS[dir];
+    const node = entries && entries[name];
+    return node ? { ...node, path } : null;
+  };
+
+  const listEntries = (dir) => {
+    const entries = TERM_FS[dir];
+    if (!entries) return [];
+
+    return Object.keys(entries).map((name) => ({
+      name,
+      type: entries[name].type
+    })).sort((a, b) => {
+      if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+  };
+
+  const printEntries = (entries) => {
+    const line = document.createElement('div');
+    line.className = 'term-line term-ls';
+
+    entries.forEach((entry, index) => {
+      if (index) line.appendChild(document.createTextNode('   '));
+      const item = document.createElement('span');
+      item.className = entry.type === 'dir' ? 'term-dir' : 'term-file';
+      item.textContent = entry.name + (entry.type === 'dir' ? '/' : '');
+      line.appendChild(item);
+    });
+
+    append(line);
+  };
+
+  const printFastfetch = () => {
+    const block = document.createElement('div');
+    block.className = 'term-fastfetch';
+
+    const logo = document.createElement('div');
+    logo.className = 'term-ff-logo';
+    logo.textContent = TERM_FF_LOGO.join('\n');
+
+    const info = document.createElement('div');
+    info.className = 'term-ff-info';
+    info.textContent = [
+      `${TERM_USER}@${TERM_HOST}`,
+      '-'.repeat(TERM_USER.length + TERM_HOST.length + 1),
+      'OS: Jonathan OS 22.3 "Zena" x86_64',
+      'Host: INTEL B75 Desktop',
+      `Kernel: ${TERM_KERNEL}`,
+      `Uptime: ${terminalUptime()}`,
+      'Packages: 2792 (dpkg)',
+      'Shell: bash 5.2.26',
+      'DE: Cinnamon 6.6.7',
+      'WM: Muffin (X11)',
+      'Terminal: Jonathan Terminal',
+      'CPU: Intel Core i3-3240 (4) @ 3.40 GHz',
+      'GPU: NVIDIA GeForce GTX 750',
+      'Memory: 4.15 GiB / 7.71 GiB (54%)',
+      'Disk (/): 572.85 GiB / 937.33 GiB (61%)',
+      'Locale: en_US.UTF-8'
+    ].join('\n');
+
+    block.append(logo, info);
+    append(block);
+  };
+
+  const printCowsay = (message, thinking) => {
+    const lines = termWrapText(message || (thinking ? 'Hmm...' : 'Moo!'), 38);
+    const width = Math.max(...lines.map((line) => line.length));
+    const bubble = [];
+
+    if (lines.length === 1) {
+      bubble.push(' ' + '_'.repeat(width + 3));
+      bubble.push(`${thinking ? '(' : '<'} ${lines[0].padEnd(width)} ${thinking ? ')' : '>'}`);
+      bubble.push(' ' + '-'.repeat(width + 3));
+    } else {
+      bubble.push(' ' + '_'.repeat(width + 3));
+      lines.forEach((line, index) => {
+        if (index === 0) bubble.push('/ ' + line.padEnd(width) + ' \\');
+        else if (index === lines.length - 1) bubble.push('\\ ' + line.padEnd(width) + ' /');
+        else bubble.push('| ' + line.padEnd(width) + ' |');
+      });
+      bubble.push(' ' + '-'.repeat(width + 3));
+    }
+
+    bubble.push(thinking ? TERM_COW_THINK : TERM_COW);
+    printPre(bubble.join('\n'), 'term-cow');
+  };
+
+  const printHelp = () => {
+    printPre([
+      'Jonathan OS Terminal — available commands',
+      '',
+      '  help                 show this help',
+      '  fastfetch, neofetch  display system information',
+      '  cowsay <message>     an ASCII cow says your message',
+      '  cowthink <message>   an ASCII cow thinks your message',
+      '  ls [directory]       list files',
+      '  cd <directory>       change directory',
+      '  pwd                  print working directory',
+      '  cat <file>           print a file',
+      '  echo <text>          print text',
+      '  date                 show the current date and time',
+      '  uptime               show system uptime',
+      '  uname [-a]           show system information',
+      '  whoami               show the current user',
+      '  hostname             show the machine name',
+      '  id                   show user and group IDs',
+      '  history              show command history',
+      '  clear                clear the terminal',
+      '  exit                 close the terminal'
+    ].join('\n'));
+  };
+
+  const printHistory = () => {
+    if (!history.length) {
+      printLine('No commands in history.', 'term-line--muted');
+      return;
+    }
+    printPre(history.map((command, index) => `${String(index + 1).padStart(4, ' ')}  ${command}`).join('\n'));
+  };
+
+  const runCommand = (raw) => {
+    const command = raw.trim();
+    if (!command) return;
+
+    history.push(command);
+    historyIndex = history.length;
+    printCommand(command);
+
+    const match = command.match(/^(\S+)(?:\s+([\s\S]*))?$/);
+    const verb = match[1].toLowerCase();
+    const args = (match[2] || '').trim();
+
+    switch (verb) {
+      case 'help':
+        printHelp();
+        break;
+
+      case 'fastfetch':
+      case 'neofetch':
+        printFastfetch();
+        break;
+
+      case 'cowsay':
+      case 'cowthink':
+        printCowsay(args, verb === 'cowthink');
+        break;
+
+      case 'ls': {
+        const target = args ? resolvePath(args.split(/\s+/)[0]) : cwd;
+        const entry = target ? resolveEntry(target) : null;
+        if (!entry || entry.type !== 'dir') {
+          printLine(`ls: cannot access '${args.split(/\s+/)[0] || cwd}': No such file or directory`, 'term-line--error');
+        } else {
+          printEntries(listEntries(entry.path));
+        }
+        break;
+      }
+
+      case 'cd': {
+        const target = resolvePath(args || '~');
+        const entry = target ? resolveEntry(target) : null;
+        if (!entry || entry.type !== 'dir') {
+          printLine(`cd: no such file or directory: ${args || '~'}`, 'term-line--error');
+        } else {
+          cwd = entry.path;
+          updatePrompt();
+        }
+        break;
+      }
+
+      case 'pwd':
+        printLine(terminalPwd(cwd));
+        break;
+
+      case 'cat': {
+        const target = args ? resolvePath(args.split(/\s+/)[0]) : null;
+        const entry = target ? resolveEntry(target) : null;
+        if (!args) {
+          printLine('cat: missing operand', 'term-line--error');
+        } else if (!entry) {
+          printLine(`cat: ${args.split(/\s+/)[0]}: No such file or directory`, 'term-line--error');
+        } else if (entry.type === 'dir') {
+          printLine(`cat: ${args.split(/\s+/)[0]}: Is a directory`, 'term-line--error');
+        } else {
+          printPre(entry.content);
+        }
+        break;
+      }
+
+      case 'echo':
+        printLine(args, 'term-line--success');
+        break;
+
+      case 'date':
+        printLine(new Date().toLocaleString([], {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        }));
+        break;
+
+      case 'uptime': {
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+        printLine(` ${time} up ${terminalUptime()}, 1 user, load average: 0.42, 0.35, 0.29`);
+        break;
+      }
+
+      case 'uname':
+        if (!args) printLine('Linux');
+        else if (args === '-a') printLine(`Linux ${TERM_HOST} ${TERM_KERNEL} #19-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux`);
+        else if (args === '-r') printLine(TERM_KERNEL);
+        else if (args === '-n') printLine(TERM_HOST);
+        else if (args === '-m') printLine('x86_64');
+        else printLine(`uname: invalid option -- '${args}'`, 'term-line--error');
+        break;
+
+      case 'whoami':
+        printLine(TERM_USER);
+        break;
+
+      case 'hostname':
+        printLine(TERM_HOST);
+        break;
+
+      case 'id':
+        printLine(`uid=1000(${TERM_USER}) gid=1000(${TERM_USER}) groups=1000(${TERM_USER}),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)`);
+        break;
+
+      case 'history':
+        printHistory();
+        break;
+
+      case 'clear':
+        output.innerHTML = '';
+        break;
+
+      case 'exit':
+        printLine('logout', 'term-line--muted');
+        setTimeout(() => closeApp('terminal'), 250);
+        break;
+
+      case 'sudo':
+        printLine(`[sudo] password for ${TERM_USER}:`, 'term-line--muted');
+        printLine('Sorry, try again.', 'term-line--error');
+        printLine('sudo: 1 incorrect password attempt', 'term-line--error');
+        break;
+
+      default:
+        printLine(`bash: ${verb}: command not found`, 'term-line--error');
+        printLine("Type 'help' for a list of commands.", 'term-line--muted');
+    }
+  };
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const value = input.value;
+      input.value = '';
+      runCommand(value);
+      historyIndex = history.length;
+      input.focus();
+      scrollToBottom();
+      return;
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (!history.length) return;
+      historyIndex = Math.max(0, historyIndex - 1);
+      input.value = history[historyIndex] || '';
+      input.setSelectionRange(input.value.length, input.value.length);
+      return;
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (historyIndex >= history.length) return;
+      historyIndex = Math.min(history.length, historyIndex + 1);
+      input.value = historyIndex === history.length ? '' : history[historyIndex];
+      input.setSelectionRange(input.value.length, input.value.length);
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      const value = input.value;
+      if (!value || value.includes(' ')) return;
+      const matches = TERM_COMMANDS.filter((command) => command.startsWith(value));
+      if (matches.length === 1) {
+        input.value = matches[0];
+      } else if (matches.length > 1) {
+        printLine(matches.join('   '), 'term-line--muted');
+      }
+    }
+  });
+
+  term.addEventListener('click', (event) => {
+    if (event.target === input) return;
+    const selection = window.getSelection();
+    if (selection && selection.toString()) return;
+    input.focus();
+  });
+
+  updatePrompt();
+  printLine('Jonathan OS 22.3 "Zena" — bash 5.2.26', 'term-line--success');
+  printLine(`Welcome, ${TERM_USER}. This is a simulated Linux terminal running in your browser.`, 'term-line--muted');
+  printLine("Type 'help' for a list of commands, or try 'fastfetch' and 'cowsay hello'.", 'term-line--muted');
+  printLine('');
+  scrollToBottom();
+  setTimeout(() => input.focus(), 80);
+}
+
+/* ==========================================================
    Clock widget & calendar
    ========================================================== */
 let clockIntervalId = null;
@@ -1662,9 +2325,11 @@ applyCursorSettings();
 /* ---------- Initialization & Setup ---------- */
 window.addEventListener('load', () => {
   // 1. Setup Desktop Icons
+  const iconStep = 104;
+  const iconRows = Math.max(3, Math.floor((window.innerHeight - 100) / iconStep));
   document.querySelectorAll('.desktop-icon').forEach((el, index) => {
-    el.style.top = (24 + (index * 104)) + 'px';
-    el.style.left = '24px';
+    el.style.top = (24 + (index % iconRows) * iconStep) + 'px';
+    el.style.left = (24 + Math.floor(index / iconRows) * 100) + 'px';
 
     makeIconDraggable(el);
 
@@ -1700,282 +2365,1018 @@ window.addEventListener('load', () => {
 });
 
 /* ---------- 3D Car Game Logic (Vibe Coded) ---------- */
-let gameLoopId = null;
+const GAME_CARS = {
+  interceptor: {
+    id: 'interceptor', name: 'Interceptor', style: 'sedan',
+    color: 0x00ffff, emissive: 0x003c3c,
+    bodyWidth: 1.2, bodyHeight: 0.6, bodyLength: 2.5,
+    handling: 1, scoreRate: 1, startShields: 0
+  },
+  roadblock: {
+    id: 'roadblock', name: 'Roadblock', style: 'van',
+    color: 0xffb340, emissive: 0x4a2a00,
+    bodyWidth: 1.45, bodyHeight: 0.95, bodyLength: 2.9,
+    handling: 0.82, scoreRate: 0.95, startShields: 1
+  },
+  phantom: {
+    id: 'phantom', name: 'Phantom', style: 'racer',
+    color: 0xff3df5, emissive: 0x4a0044,
+    bodyWidth: 1.1, bodyHeight: 0.45, bodyLength: 2.65,
+    handling: 1.28, scoreRate: 1.12, startShields: 0
+  }
+};
+
+const GAME_BEST_KEY = 'neon_dodge_best';
+const GAME_CAR_KEY = 'neon_dodge_car';
+const GAME_SOUND_KEY = 'neon_dodge_sound';
+const GAME_LANES = [-6, -3, 0, 3, 6];
+
+function getSavedCarId() {
+  try {
+    const saved = localStorage.getItem(GAME_CAR_KEY);
+    if (saved && GAME_CARS[saved]) return saved;
+  } catch (err) { /* storage may be unavailable */ }
+  return 'interceptor';
+}
+
+function getBestScore() {
+  try {
+    const value = parseInt(localStorage.getItem(GAME_BEST_KEY) || '0', 10);
+    return Number.isFinite(value) ? value : 0;
+  } catch (err) {
+    return 0;
+  }
+}
+
+function stopGame() {
+  gameLoadToken++;
+  if (gameLoopId) {
+    cancelAnimationFrame(gameLoopId);
+    gameLoopId = null;
+  }
+  if (activeGame) {
+    try { activeGame.destroy(); } catch (err) { /* ignore teardown errors */ }
+    activeGame = null;
+  }
+}
 
 function initGame() {
+  stopGame();
+
   const container = document.getElementById('game-container');
   const canvas = document.getElementById('game-canvas');
   if (!container || !canvas) return;
 
-  // Setup UI
-  const scoreEl = document.getElementById('game-score');
-  const bestEl = document.getElementById('game-best');
-  const gameOverEl = document.getElementById('game-over');
-  const finalScoreEl = document.getElementById('final-score');
-  const restartBtn = document.getElementById('restart-btn');
-  
-  bestEl.textContent = localStorage.getItem('neon_dodge_best') || '0';
+  const root = container.closest('.window') || document;
+  const scoreEl = root.querySelector('#game-score');
+  const bestEl = root.querySelector('#game-best');
+  const comboEl = root.querySelector('#game-combo');
+  const comboBox = root.querySelector('#game-combo-box');
+  const shieldEl = root.querySelector('#game-shield');
+  const shieldCountEl = root.querySelector('#game-shield-count');
+  const startEl = root.querySelector('#game-start');
+  const pausedEl = root.querySelector('#game-paused');
+  const gameOverEl = root.querySelector('#game-over');
+  const finalScoreEl = root.querySelector('#final-score');
+  const finalBestEl = root.querySelector('#final-best');
+  const finalComboEl = root.querySelector('#final-combo');
+  const startBtn = root.querySelector('#start-game-btn');
+  const restartBtn = root.querySelector('#restart-btn');
+  const resumeBtn = root.querySelector('#resume-game-btn');
+  const pauseBtn = root.querySelector('#game-pause-btn');
+  const soundBtn = root.querySelector('#game-sound-btn');
+  const touchLeft = root.querySelector('#touch-left');
+  const touchRight = root.querySelector('#touch-right');
+  const carNameEl = root.querySelector('#selected-car-name');
+  const carCards = root.querySelectorAll('.car-card');
 
-  // If Three.js is already loaded, start immediately
+  bestEl.textContent = String(getBestScore());
+  if (finalBestEl) finalBestEl.textContent = String(getBestScore());
+
+  function syncGarage() {
+    const selected = getSavedCarId();
+    carCards.forEach((card) => {
+      const isSelected = card.dataset.car === selected;
+      card.classList.toggle('is-selected', isSelected);
+      card.setAttribute('aria-pressed', String(isSelected));
+    });
+    if (carNameEl) carNameEl.textContent = GAME_CARS[selected].name;
+  }
+
+  carCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const id = card.dataset.car;
+      if (!GAME_CARS[id]) return;
+      try { localStorage.setItem(GAME_CAR_KEY, id); } catch (err) { /* storage may be unavailable */ }
+      syncGarage();
+      if (activeGame && activeGame.selectCar) activeGame.selectCar(id);
+    });
+  });
+
+  syncGarage();
+
+  const token = gameLoadToken;
+
+  const bootGame = () => {
+    if (token !== gameLoadToken || !document.body.contains(canvas)) return;
+    try {
+      activeGame = startThreeJSGame({
+        canvas, container, scoreEl, bestEl, comboEl, comboBox, shieldEl, shieldCountEl,
+        startEl, pausedEl, gameOverEl, finalScoreEl, finalBestEl, finalComboEl,
+        startBtn, restartBtn, resumeBtn, pauseBtn, soundBtn, touchLeft, touchRight
+      });
+    } catch (err) {
+      console.error('Unable to start the 3D game:', err);
+      container.innerHTML = '<div class="game-error"><strong>WebGL unavailable</strong><p>This arcade game needs WebGL. Try a different browser or enable hardware acceleration.</p></div>';
+    }
+  };
+
   if (window.THREE) {
-    startThreeJSGame(canvas, container, scoreEl, bestEl, gameOverEl, finalScoreEl, restartBtn);
+    bootGame();
     return;
   }
 
-  // Load Three.js dynamically
   const script = document.createElement('script');
   script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  script.onload = () => {
-    startThreeJSGame(canvas, container, scoreEl, bestEl, gameOverEl, finalScoreEl, restartBtn);
-  };
+  script.onload = bootGame;
   script.onerror = () => {
-    container.innerHTML = '<p style="padding:20px;color:#f88;">Could not load Three.js — check your internet connection.</p>';
+    if (token !== gameLoadToken) return;
+    container.innerHTML = '<div class="game-error"><strong>Could not load Three.js</strong><p>Check your internet connection and reopen the game.</p></div>';
   };
   document.head.appendChild(script);
 }
 
-function startThreeJSGame(canvas, container, scoreEl, bestEl, gameOverEl, finalScoreEl, restartBtn) {
-  if (gameLoopId) cancelAnimationFrame(gameLoopId);
+function startThreeJSGame(refs) {
+  const {
+    canvas, container, scoreEl, bestEl, comboEl, comboBox, shieldEl, shieldCountEl,
+    startEl, pausedEl, gameOverEl, finalScoreEl, finalBestEl, finalComboEl,
+    startBtn, restartBtn, resumeBtn, pauseBtn, soundBtn, touchLeft, touchRight
+  } = refs;
 
-  // --- Scene Setup ---
+  const gameWin = container.closest('.window');
+  let destroyed = false;
+  let state = 'menu'; // menu | playing | paused | over
+  let selectedSpec = GAME_CARS[getSavedCarId()];
+
+  // --- Renderer / Scene ---
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0b0912, 15, 60);
+  scene.background = new THREE.Color(0x05030b);
+  scene.fog = new THREE.Fog(0x0b0912, 18, 62);
 
-  const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
-  camera.position.set(0, 6, 12);
-  camera.lookAt(0, 0, -5);
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 300);
+  camera.position.set(0, 5.4, 10.5);
+  camera.lookAt(0, 0.8, -8);
 
-  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-  renderer.setSize(container.clientWidth, container.clientHeight);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-  // Lighting
-  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
-  const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
-  dirLight.position.set(0, 20, 10);
-  scene.add(dirLight);
+  const road = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 170),
+    new THREE.MeshBasicMaterial({ color: 0x080512 })
+  );
+  road.rotation.x = -Math.PI / 2;
+  road.position.z = -55;
+  scene.add(road);
 
-  // The Road (Neon Grid)
   const gridHelper = new THREE.GridHelper(20, 20, 0xff00ff, 0x00ffff);
-  gridHelper.position.y = 0;
+  gridHelper.position.y = 0.012;
   scene.add(gridHelper);
 
-  // Side Walls (Neon Pillars)
-  const pillarGeo = new THREE.BoxGeometry(1, 2, 1);
-  const pillarMat = new THREE.MeshBasicMaterial({ color: 0xff00ff });
-  const leftPillar = new THREE.Mesh(pillarGeo, pillarMat);
-  const rightPillar = new THREE.Mesh(pillarGeo, pillarMat);
-  leftPillar.position.set(-10.5, 1, 0);
-  rightPillar.position.set(10.5, 1, 0);
-  scene.add(leftPillar, rightPillar);
+  const pillarGeo = new THREE.BoxGeometry(0.45, 2.6, 0.45);
+  const leftPillarMat = new THREE.MeshBasicMaterial({ color: 0xff00ff });
+  const rightPillarMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
+  const pillars = [];
+  for (let i = 0; i < 7; i++) {
+    const z = 7 - i * 8;
+    const left = new THREE.Mesh(pillarGeo, leftPillarMat);
+    const right = new THREE.Mesh(pillarGeo, rightPillarMat);
+    left.position.set(-10.6, 1.3, z);
+    right.position.set(10.6, 1.3, z);
+    scene.add(left, right);
+    pillars.push(left, right);
+  }
+
+  scene.add(new THREE.AmbientLight(0x8899ff, 0.5));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.75);
+  dirLight.position.set(4, 20, 10);
+  scene.add(dirLight);
 
   // --- Player Car ---
-  const carGroup = new THREE.Group();
-  
-  // Body
-  const carBodyGeo = new THREE.BoxGeometry(1.2, 0.6, 2.5);
-  const carBodyMat = new THREE.MeshPhongMaterial({ color: 0x00ffff, emissive: 0x003333, shininess: 100 });
-  const carBody = new THREE.Mesh(carBodyGeo, carBodyMat);
-  carBody.position.y = 0.4;
-  carGroup.add(carBody);
-
-  // Roof
-  const roofGeo = new THREE.BoxGeometry(0.9, 0.4, 1.2);
-  const roofMat = new THREE.MeshPhongMaterial({ color: 0x222222 });
-  const roof = new THREE.Mesh(roofGeo, roofMat);
-  roof.position.set(0, 0.9, -0.2);
-  carGroup.add(roof);
-
-  // Wheels
-  const wheelGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.2, 16);
-  wheelGeo.rotateZ(Math.PI / 2);
-  const wheelMat = new THREE.MeshPhongMaterial({ color: 0x111111 });
-  const wheelPositions = [[-0.7, 0.3, 0.8], [0.7, 0.3, 0.8], [-0.7, 0.3, -0.8], [0.7, 0.3, -0.8]];
-  wheelPositions.forEach(pos => {
-    const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-    wheel.position.set(...pos);
-    carGroup.add(wheel);
-  });
-
-  // Headlights
-  const lightGeo = new THREE.BoxGeometry(0.3, 0.1, 0.1);
-  const lightMat = new THREE.MeshBasicMaterial({ color: 0xffffaa });
-  const leftLight = new THREE.Mesh(lightGeo, lightMat);
-  leftLight.position.set(-0.4, 0.4, -1.26);
-  const rightLight = new THREE.Mesh(lightGeo, lightMat);
-  rightLight.position.set(0.4, 0.4, -1.26);
-  carGroup.add(leftLight, rightLight);
-
+  let carX = 0;
+  let targetX = 0;
+  let carGroup = buildPlayerCar(selectedSpec);
   carGroup.position.set(0, 0, 0);
   scene.add(carGroup);
+
+  const carGlow = new THREE.PointLight(selectedSpec.color, 0.9, 9);
+  carGlow.position.set(0, 0.8, 0);
+  carGroup.add(carGlow);
 
   // --- Game State ---
   let speed = 0.3;
   let score = 0;
+  let combo = 1;
+  let comboTimer = 0;
+  let topCombo = 1;
   let isGameOver = false;
-  let carX = 0;
-  let targetX = 0;
+  let shieldCharges = selectedSpec.startShields;
+  let invulnTimer = 0;
   const keys = { left: false, right: false };
   const enemies = [];
+  const pickups = [];
   let enemySpawnTimer = 0;
+  let pickupTimer = 4;
+  let lastFrame = 0;
+  let dragPointer = null;
 
-  gameOverEl.style.display = 'none';
-  scoreEl.textContent = '0';
+  // --- Sound (small synth, no assets) ---
+  let audioCtx = null;
+  let soundEnabled = true;
+  try { soundEnabled = localStorage.getItem(GAME_SOUND_KEY) !== 'off'; } catch (err) { /* default on */ }
 
-  // --- Controls ---
-  const onKeyDown = (e) => {
-    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
-    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+  function updateSoundButton() {
+    if (!soundBtn) return;
+    soundBtn.innerHTML = soundEnabled ? '🔊 <span>Sound</span>' : '🔇 <span>Muted</span>';
+    soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+  }
+  updateSoundButton();
+
+  function ensureAudio() {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (err) { /* audio is optional */ }
+  }
+
+  function tone(freq, duration, type, gain, slideTo) {
+    if (!soundEnabled || !audioCtx) return;
+    try {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const amp = audioCtx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + duration);
+      amp.gain.setValueAtTime(gain || 0.03, now);
+      amp.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(amp).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch (err) { /* audio is optional */ }
+  }
+
+  // --- Helpers ---
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function makeWheel(x, z, radius) {
+    const geo = new THREE.CylinderGeometry(radius, radius, 0.24, 16);
+    geo.rotateZ(Math.PI / 2);
+    const wheel = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ color: 0x101018, shininess: 35 }));
+    wheel.position.set(x, radius, z);
+    return wheel;
+  }
+
+  function buildPlayerCar(spec) {
+    const group = new THREE.Group();
+    const width = spec.bodyWidth;
+    const height = spec.bodyHeight;
+    const length = spec.bodyLength;
+    const bodyMat = new THREE.MeshPhongMaterial({
+      color: spec.color,
+      emissive: spec.emissive,
+      emissiveIntensity: 0.75,
+      shininess: 120
+    });
+    const darkMat = new THREE.MeshPhongMaterial({ color: 0x15151f, shininess: 55 });
+    const glassMat = new THREE.MeshPhongMaterial({ color: 0x0b2330, emissive: 0x06202a, shininess: 130 });
+
+    if (spec.style === 'van') {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, length), bodyMat);
+      body.position.y = height / 2 + 0.18;
+      group.add(body);
+
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(width * 0.88, height * 0.54, length * 0.4), glassMat);
+      cabin.position.set(0, height + 0.11, -0.42);
+      group.add(cabin);
+
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(width * 0.96, 0.12, length * 0.94), new THREE.MeshPhongMaterial({ color: 0x2a2018, shininess: 40 }));
+      roof.position.set(0, height + 0.42, 0.08);
+      group.add(roof);
+
+      const bumper = new THREE.Mesh(new THREE.BoxGeometry(width * 1.05, 0.2, 0.18), darkMat);
+      bumper.position.set(0, 0.28, -length / 2 - 0.04);
+      group.add(bumper);
+    } else if (spec.style === 'racer') {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, length), bodyMat);
+      body.position.y = height / 2 + 0.18;
+      group.add(body);
+
+      const nose = new THREE.Mesh(new THREE.BoxGeometry(width * 0.68, height * 0.45, length * 0.3), bodyMat);
+      nose.position.set(0, height / 2 + 0.16, -length / 2 - 0.2);
+      group.add(nose);
+
+      const cockpit = new THREE.Mesh(new THREE.BoxGeometry(width * 0.68, height * 0.62, length * 0.38), glassMat);
+      cockpit.position.set(0, height + 0.13, 0.05);
+      group.add(cockpit);
+
+      const spoilerWing = new THREE.Mesh(new THREE.BoxGeometry(width * 1.15, 0.08, 0.34), darkMat);
+      spoilerWing.position.set(0, height + 0.35, length / 2 - 0.05);
+      group.add(spoilerWing);
+      [-1, 1].forEach((side) => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.32, 0.07), darkMat);
+        post.position.set(side * width * 0.4, height + 0.18, length / 2 - 0.05);
+        group.add(post);
+      });
+    } else {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, length), bodyMat);
+      body.position.y = height / 2 + 0.18;
+      group.add(body);
+
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(width * 0.76, height * 0.62, length * 0.46), glassMat);
+      cabin.position.set(0, height + 0.1, -0.08);
+      group.add(cabin);
+
+      const hoodStripe = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.03, length * 0.7), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      hoodStripe.position.set(0, height + 0.2, -0.12);
+      group.add(hoodStripe);
+    }
+
+    const wheelRadius = spec.style === 'van' ? 0.34 : 0.3;
+    const wheelX = width / 2 + 0.02;
+    const wheelZ = length * 0.31;
+    group.add(makeWheel(-wheelX, wheelZ, wheelRadius));
+    group.add(makeWheel(wheelX, wheelZ, wheelRadius));
+    group.add(makeWheel(-wheelX, -wheelZ, wheelRadius));
+    group.add(makeWheel(wheelX, -wheelZ, wheelRadius));
+
+    const lightGeo = new THREE.BoxGeometry(0.28, 0.1, 0.08);
+    const headMat = new THREE.MeshBasicMaterial({ color: 0xfff6c8 });
+    const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2244 });
+    [-1, 1].forEach((side) => {
+      const head = new THREE.Mesh(lightGeo, headMat);
+      head.position.set(side * width * 0.32, 0.5, -length / 2 - 0.04);
+      group.add(head);
+      const tail = new THREE.Mesh(lightGeo, tailMat);
+      tail.position.set(side * width * 0.32, 0.48, length / 2 + 0.04);
+      group.add(tail);
+    });
+
+    const underglow = new THREE.Mesh(
+      new THREE.PlaneGeometry(width * 1.7, length * 1.25),
+      new THREE.MeshBasicMaterial({
+        color: spec.color,
+        transparent: true,
+        opacity: 0.2,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    underglow.rotation.x = -Math.PI / 2;
+    underglow.position.y = 0.025;
+    group.add(underglow);
+
+    return group;
+  }
+
+  const ENEMY_KINDS = [
+    { width: 1.15, height: 0.55, length: 2.4, style: 'sedan' },
+    { width: 1.4, height: 0.82, length: 2.75, style: 'van' },
+    { width: 1.05, height: 0.42, length: 2.15, style: 'racer' }
+  ];
+  const ENEMY_COLORS = [0xff0055, 0xffaa00, 0xff00ff, 0x8cff00];
+
+  function buildTrafficCar(kind, color) {
+    const group = new THREE.Group();
+    const bodyMat = new THREE.MeshPhongMaterial({
+      color,
+      emissive: color,
+      emissiveIntensity: 0.32,
+      shininess: 80
+    });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(kind.width, kind.height, kind.length), bodyMat);
+    body.position.y = kind.height / 2 + 0.22;
+    group.add(body);
+
+    const cabin = new THREE.Mesh(
+      new THREE.BoxGeometry(kind.width * 0.72, kind.height * 0.55, kind.length * 0.46),
+      new THREE.MeshPhongMaterial({ color: 0x090b14, shininess: 90 })
+    );
+    cabin.position.set(0, kind.height + 0.2, 0.1);
+    group.add(cabin);
+
+    const wheelX = kind.width / 2 + 0.01;
+    const wheelZ = kind.length * 0.3;
+    group.add(makeWheel(-wheelX, wheelZ, 0.29));
+    group.add(makeWheel(wheelX, wheelZ, 0.29));
+    group.add(makeWheel(-wheelX, -wheelZ, 0.29));
+    group.add(makeWheel(wheelX, -wheelZ, 0.29));
+
+    const lightGeo = new THREE.BoxGeometry(0.26, 0.09, 0.07);
+    const headMat = new THREE.MeshBasicMaterial({ color: 0xfff0b0 });
+    [-1, 1].forEach((side) => {
+      const light = new THREE.Mesh(lightGeo, headMat);
+      light.position.set(side * kind.width * 0.3, 0.48, kind.length / 2 + 0.04);
+      group.add(light);
+    });
+
+    group.userData = {
+      width: kind.width,
+      length: kind.length,
+      lane: 0,
+      resolved: false
+    };
+    return group;
+  }
+
+  // --- HUD ---
+  function updateScoreHud() {
+    scoreEl.textContent = String(Math.floor(score));
+  }
+
+  function updateComboHud() {
+    comboEl.textContent = 'x' + combo;
+    comboBox.classList.toggle('combo-hot', combo > 1);
+    topCombo = Math.max(topCombo, combo);
+  }
+
+  function updateShieldHud() {
+    shieldCountEl.textContent = shieldCharges > 0 ? String(shieldCharges) : '–';
+    shieldEl.classList.toggle('armed', shieldCharges > 0);
+  }
+
+  function updatePauseButton() {
+    if (!pauseBtn) return;
+    const active = state === 'playing' || state === 'paused';
+    pauseBtn.disabled = !active;
+    pauseBtn.innerHTML = state === 'paused' ? '▶ <span>Resume</span>' : '⏸ <span>Pause</span>';
+  }
+
+  function showToast(text, toneClass) {
+    const toast = document.createElement('div');
+    toast.className = 'game-toast' + (toneClass ? ' ' + toneClass : '');
+    toast.textContent = text;
+    toast.addEventListener('animationend', () => toast.remove(), { once: true });
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 1400);
+  }
+
+  function showOverlay(el, visible) {
+    if (el) el.style.display = visible ? 'flex' : 'none';
+  }
+
+  function renderIdleFrame() {
+    if (destroyed) return;
+    renderer.render(scene, camera);
+  }
+
+  // --- Spawning ---
+  function spawnEnemy() {
+    const freeLanes = GAME_LANES.filter((lane) => !enemies.some((enemy) =>
+      enemy.userData.lane === lane && enemy.position.z < -38
+    ));
+    if (!freeLanes.length) return;
+
+    const lane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
+    const kind = ENEMY_KINDS[Math.floor(Math.random() * ENEMY_KINDS.length)];
+    const color = ENEMY_COLORS[Math.floor(Math.random() * ENEMY_COLORS.length)];
+    const enemy = buildTrafficCar(kind, color);
+    enemy.position.set(lane, 0, -58 - Math.random() * 10);
+    enemy.userData.lane = lane;
+    scene.add(enemy);
+    enemies.push(enemy);
+  }
+
+  function spawnPickup() {
+    const type = Math.random() < 0.55 ? 'shield' : 'gem';
+    const lane = GAME_LANES[Math.floor(Math.random() * GAME_LANES.length)];
+    const group = new THREE.Group();
+
+    if (type === 'shield') {
+      const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.38, 0),
+        new THREE.MeshBasicMaterial({ color: 0x72f9ff })
+      );
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.62, 0.045, 8, 26),
+        new THREE.MeshBasicMaterial({ color: 0xb8ffff })
+      );
+      ring.rotation.x = Math.PI / 2;
+      group.add(core, ring);
+    } else {
+      const gem = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.48, 0),
+        new THREE.MeshPhongMaterial({ color: 0xffd166, emissive: 0xaa6b00, emissiveIntensity: 0.8, shininess: 120 })
+      );
+      gem.scale.y = 1.35;
+      group.add(gem);
+    }
+
+    group.position.set(lane, 1.1, -52);
+    scene.add(group);
+    pickups.push({ mesh: group, type, baseY: 1.1, phase: Math.random() * Math.PI * 2 });
+  }
+
+  // --- Run lifecycle ---
+  function clearObjects(list) {
+    for (let i = list.length - 1; i >= 0; i--) {
+      scene.remove(list[i]);
+      disposeObject(list[i]);
+      list.splice(i, 1);
+    }
+  }
+
+  function clearPickups() {
+    for (let i = pickups.length - 1; i >= 0; i--) {
+      scene.remove(pickups[i].mesh);
+      disposeObject(pickups[i].mesh);
+      pickups.splice(i, 1);
+    }
+  }
+
+  function resetRun() {
+    clearObjects(enemies);
+    clearPickups();
+
+    speed = 0.3;
+    score = 0;
+    combo = 1;
+    comboTimer = 0;
+    topCombo = 1;
+    isGameOver = false;
+    invulnTimer = 0;
+    enemySpawnTimer = 0;
+    pickupTimer = 4;
+    carX = 0;
+    targetX = 0;
+    dragPointer = null;
+    keys.left = false;
+    keys.right = false;
+    shieldCharges = selectedSpec.startShields;
+
+    carGroup.position.set(0, 0, 0);
+    carGroup.rotation.set(0, 0, 0);
+    gridHelper.position.z = 0;
+    pillars.forEach((pillar) => {
+      const isLeft = pillar.position.x < 0;
+      const index = pillars.indexOf(pillar);
+      const pairIndex = Math.floor(index / 2);
+      pillar.position.z = 7 - pairIndex * 8;
+      pillar.position.x = isLeft ? -10.6 : 10.6;
+    });
+
+    updateScoreHud();
+    updateComboHud();
+    updateShieldHud();
+    bestEl.textContent = String(getBestScore());
+  }
+
+  function startRun() {
+    if (destroyed) return;
+    ensureAudio();
+    if (state === 'playing') return;
+    resetRun();
+    state = 'playing';
+    showOverlay(startEl, false);
+    showOverlay(pausedEl, false);
+    showOverlay(gameOverEl, false);
+    updatePauseButton();
+    lastFrame = 0;
+    if (gameLoopId) cancelAnimationFrame(gameLoopId);
+    gameLoopId = requestAnimationFrame(animate);
+  }
+
+  function pauseGame() {
+    if (state !== 'playing') return;
+    state = 'paused';
+    keys.left = false;
+    keys.right = false;
+    dragPointer = null;
+    if (gameLoopId) cancelAnimationFrame(gameLoopId);
+    gameLoopId = null;
+    showOverlay(pausedEl, true);
+    updatePauseButton();
+  }
+
+  function resumeGame() {
+    if (state !== 'paused') return;
+    ensureAudio();
+    state = 'playing';
+    showOverlay(pausedEl, false);
+    updatePauseButton();
+    lastFrame = 0;
+    if (gameLoopId) cancelAnimationFrame(gameLoopId);
+    gameLoopId = requestAnimationFrame(animate);
+  }
+
+  function crash() {
+    if (state === 'over') return;
+    state = 'over';
+    isGameOver = true;
+    if (gameLoopId) cancelAnimationFrame(gameLoopId);
+    gameLoopId = null;
+    keys.left = false;
+    keys.right = false;
+    dragPointer = null;
+
+    const finalScore = Math.floor(score);
+    const best = getBestScore();
+    if (finalScore > best) {
+      try { localStorage.setItem(GAME_BEST_KEY, String(finalScore)); } catch (err) { /* storage may be unavailable */ }
+    }
+    const shownBest = Math.max(best, finalScore);
+    bestEl.textContent = String(shownBest);
+    finalScoreEl.textContent = String(finalScore);
+    finalBestEl.textContent = String(shownBest);
+    finalComboEl.textContent = 'x' + topCombo;
+
+    container.classList.remove('is-hit');
+    void container.offsetWidth;
+    container.classList.add('is-hit');
+    tone(170, 0.45, 'sawtooth', 0.055, 48);
+    showOverlay(gameOverEl, true);
+    updatePauseButton();
+  }
+
+  function registerNearMiss() {
+    combo = Math.min(5, combo + 1);
+    comboTimer = 3.6;
+    score += 20 * combo;
+    updateComboHud();
+    tone(620 + combo * 45, 0.09, 'triangle', 0.022, 920);
+  }
+
+  // --- Input ---
+  function gameIsFocused() {
+    if (!gameWin) return true;
+    return !gameWin.classList.contains('minimized') && Number(gameWin.style.zIndex) === zTop;
+  }
+
+  const onKeyDown = (event) => {
+    const targetTag = event.target && event.target.tagName;
+    const typing = targetTag === 'INPUT' || targetTag === 'TEXTAREA' || targetTag === 'SELECT' ||
+      (event.target && event.target.isContentEditable);
+
+    if ((event.key === 'p' || event.key === 'P') && !typing && gameIsFocused()) {
+      if (state === 'playing' || state === 'paused') {
+        event.preventDefault();
+        if (state === 'playing') pauseGame(); else resumeGame();
+      }
+      return;
+    }
+
+    if (!typing && gameIsFocused()) {
+      if ((event.key === 'Enter' || event.key === ' ') && (state === 'menu' || state === 'over')) {
+        if (event.target && event.target.closest && event.target.closest('button, a')) return;
+        event.preventDefault();
+        startRun();
+        return;
+      }
+    }
+
+    if (state !== 'playing' || !gameIsFocused() || typing) return;
+    if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') {
+      keys.left = true;
+      event.preventDefault();
+    }
+    if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') {
+      keys.right = true;
+      event.preventDefault();
+    }
   };
-  const onKeyUp = (e) => {
-    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
-    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+
+  const onKeyUp = (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') keys.left = false;
+    if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') keys.right = false;
   };
+
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
 
-  // --- Enemy Spawner ---
-  function spawnEnemy() {
-    const enemyGroup = new THREE.Group();
-    const colors = [0xff0055, 0xffaa00, 0xff00ff];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    
-    const bodyGeo = new THREE.BoxGeometry(1.2, 0.6, 2.5);
-    const bodyMat = new THREE.MeshPhongMaterial({ color: color, emissive: color, emissiveIntensity: 0.3 });
-    const body = new THREE.Mesh(bodyGeo, bodyMat);
-    body.position.y = 0.4;
-    enemyGroup.add(body);
+  const onVisibilityChange = () => {
+    if (document.hidden) pauseGame();
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
 
-    // Random lane (-6, -3, 0, 3, 6) -> we'll use 3 lanes for simplicity: -3, 0, 3
-    const lanes = [-3, 0, 3];
-    const lane = lanes[Math.floor(Math.random() * lanes.length)];
-    
-    enemyGroup.position.set(lane, 0, -60); // Spawn far away
-    scene.add(enemyGroup);
-    enemies.push(enemyGroup);
+  const onOutsidePointerDown = (event) => {
+    if (state !== 'playing') return;
+    if (gameWin && gameWin.contains(event.target)) return;
+    pauseGame();
+  };
+  document.addEventListener('pointerdown', onOutsidePointerDown, true);
+
+  function setTargetFromPointer(event) {
+    const rect = container.getBoundingClientRect();
+    if (!rect.width) return;
+    const ratio = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+    targetX = (ratio * 2 - 1) * 7.2;
   }
 
-  // --- Reset Game ---
-  function resetGame() {
-    if (gameLoopId) cancelAnimationFrame(gameLoopId);
-    
-    // Clear enemies
-    enemies.forEach(e => scene.remove(e));
-    enemies.length = 0;
-    
-    // Reset stats
-    speed = 0.3;
-    score = 0;
-    carX = 0;
-    targetX = 0;
-    isGameOver = false;
-    enemySpawnTimer = 0;
-    carGroup.position.x = 0;
-    carGroup.rotation.z = 0;
-    gridHelper.position.z = 0;
-    
-    scoreEl.textContent = '0';
-    gameOverEl.style.display = 'none';
-    
-    // Restart loop
-    animate();
+  const onPointerDown = (event) => {
+    if (state !== 'playing') return;
+    if (event.target && event.target.closest && event.target.closest('button')) return;
+    dragPointer = event.pointerId;
+    setTargetFromPointer(event);
+    if (container.setPointerCapture) {
+      try { container.setPointerCapture(event.pointerId); } catch (err) { /* not fatal */ }
+    }
+    event.preventDefault();
+  };
+
+  const onPointerMove = (event) => {
+    if (dragPointer !== event.pointerId || state !== 'playing') return;
+    setTargetFromPointer(event);
+    event.preventDefault();
+  };
+
+  const onPointerEnd = (event) => {
+    if (dragPointer === event.pointerId) dragPointer = null;
+  };
+
+  container.addEventListener('pointerdown', onPointerDown);
+  container.addEventListener('pointermove', onPointerMove);
+  container.addEventListener('pointerup', onPointerEnd);
+  container.addEventListener('pointercancel', onPointerEnd);
+
+  const holdPointer = (button, side) => {
+    let pressed = false;
+    const press = (event) => {
+      if (state !== 'playing') return;
+      event.preventDefault();
+      event.stopPropagation();
+      pressed = true;
+      keys[side] = true;
+      ensureAudio();
+      if (button.setPointerCapture) {
+        try { button.setPointerCapture(event.pointerId); } catch (err) { /* not fatal */ }
+      }
+    };
+    const release = () => {
+      if (!pressed) return;
+      pressed = false;
+      keys[side] = false;
+    };
+    button.addEventListener('pointerdown', press);
+    button.addEventListener('pointerup', release);
+    button.addEventListener('pointercancel', release);
+    button.addEventListener('pointerleave', release);
+  };
+
+  if (touchLeft) holdPointer(touchLeft, 'left');
+  if (touchRight) holdPointer(touchRight, 'right');
+
+  // --- UI buttons ---
+  startBtn.addEventListener('click', startRun);
+  restartBtn.addEventListener('click', startRun);
+  resumeBtn.addEventListener('click', resumeGame);
+  pauseBtn.addEventListener('click', () => {
+    if (state === 'playing') pauseGame();
+    else if (state === 'paused') resumeGame();
+  });
+  soundBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem(GAME_SOUND_KEY, soundEnabled ? 'on' : 'off'); } catch (err) { /* storage may be unavailable */ }
+    if (soundEnabled) {
+      ensureAudio();
+      tone(760, 0.1, 'sine', 0.03, 980);
+    }
+    updateSoundButton();
+  });
+
+  // --- Car swapping ---
+  function selectCar(id) {
+    const spec = GAME_CARS[id];
+    if (!spec || destroyed) return;
+    selectedSpec = spec;
+
+    const previousPosition = carGroup.position.clone();
+    scene.remove(carGroup);
+    disposeObject(carGroup);
+    carGroup = buildPlayerCar(spec);
+    carGroup.position.copy(previousPosition);
+    carGroup.add(new THREE.PointLight(spec.color, 0.9, 9).translateY(0.8));
+    scene.add(carGroup);
+
+    // Start-of-run armour only applies to a fresh run (or the menu preview).
+    if (state === 'menu' || state === 'over') {
+      shieldCharges = spec.startShields;
+      updateShieldHud();
+    }
+    if (state === 'menu') renderIdleFrame();
+    showToast('RIDE: ' + spec.name.toUpperCase(), 'toast-info');
   }
 
-  restartBtn.addEventListener('click', resetGame);
-
-  // --- Animation Loop ---
-  function animate() {
-    if (isGameOver) return;
-
+  // --- Main loop ---
+  function animate(now) {
+    if (destroyed || state !== 'playing') return;
     gameLoopId = requestAnimationFrame(animate);
 
-    // Increase difficulty over time
-    speed += 0.0001;
-    score += Math.floor(speed * 10);
-    scoreEl.textContent = score;
+    const dtSec = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 1 / 60;
+    const dt = dtSec * 60;
+    lastFrame = now;
 
-    // Player movement
-    if (keys.left) targetX -= 0.2;
-    if (keys.right) targetX += 0.2;
-    targetX = Math.max(-7, Math.min(7, targetX)); // Keep within walls
-    
-    // Smooth lerp
-    carX += (targetX - carX) * 0.15;
+    speed = Math.min(2.3, speed + 0.00016 * dt);
+    score += speed * 10 * dt * selectedSpec.scoreRate * combo;
+    updateScoreHud();
+
+    if (combo > 1) {
+      comboTimer -= dtSec;
+      if (comboTimer <= 0) {
+        combo = 1;
+        updateComboHud();
+      }
+    }
+    if (invulnTimer > 0) invulnTimer -= dtSec;
+
+    // Steering
+    if (keys.left) targetX -= 0.26 * selectedSpec.handling * dt;
+    if (keys.right) targetX += 0.26 * selectedSpec.handling * dt;
+    targetX = clamp(targetX, -7.4, 7.4);
+    const ease = 1 - Math.pow(0.84, dt);
+    carX += (targetX - carX) * ease;
     carGroup.position.x = carX;
-    
-    // Tilt car when steering
-    carGroup.rotation.z = (targetX - carX) * -0.3;
-    carGroup.rotation.y = (targetX - carX) * 0.2;
+    carGroup.rotation.z = (targetX - carX) * -0.32;
+    carGroup.rotation.y = (targetX - carX) * 0.18;
 
-    // Move Grid (simulating speed)
-    gridHelper.position.z += speed;
-    if (gridHelper.position.z > 1) { // Grid size is 20, spacing is 1
-      gridHelper.position.z -= 1;
-    }
+    // Road motion
+    gridHelper.position.z = (gridHelper.position.z + speed * dt) % 1;
+    pillars.forEach((pillar) => {
+      pillar.position.z += speed * dt;
+      if (pillar.position.z > 15) pillar.position.z -= 56;
+    });
 
-    // Move Pillars
-    leftPillar.position.z += speed;
-    rightPillar.position.z += speed;
-    if (leftPillar.position.z > 10) {
-      leftPillar.position.z = -10;
-      rightPillar.position.z = -10;
-    }
-
-    // Enemy Logic
-    enemySpawnTimer += speed;
-    // Spawn a new enemy every ~60 frames (adjust for difficulty)
-    if (enemySpawnTimer > 45) {
+    // Traffic
+    enemySpawnTimer += dtSec;
+    const spawnEvery = Math.max(0.72, 0.75 / Math.max(speed, 0.1));
+    if (enemySpawnTimer > spawnEvery) {
       spawnEnemy();
       enemySpawnTimer = 0;
     }
 
-    // Move and check enemies
     for (let i = enemies.length - 1; i >= 0; i--) {
       const enemy = enemies[i];
-      enemy.position.z += speed * 1.5; // Enemies move towards player
+      enemy.position.z += speed * 1.5 * dt;
 
-      // Check collision (simple bounding box)
       const dx = Math.abs(enemy.position.x - carGroup.position.x);
       const dz = Math.abs(enemy.position.z - carGroup.position.z);
-      
-      if (dx < 1.2 && dz < 2.0) { // Collision threshold
-        isGameOver = true;
-        finalScoreEl.textContent = score;
-        
-        // Save best score
-        const currentBest = parseInt(localStorage.getItem('neon_dodge_best') || '0');
-        if (score > currentBest) {
-          localStorage.setItem('neon_dodge_best', score);
-          bestEl.textContent = score;
+      const hitDistance = selectedSpec.bodyWidth * 0.5 + enemy.userData.width * 0.5 - 0.04;
+
+      if (!enemy.userData.resolved && dz < 2.1) {
+        if (dx < hitDistance) {
+          if (invulnTimer > 0) {
+            enemy.userData.resolved = true;
+          } else if (shieldCharges > 0) {
+            shieldCharges--;
+            invulnTimer = 1.3;
+            updateShieldHud();
+            scene.remove(enemy);
+            disposeObject(enemy);
+            enemies.splice(i, 1);
+            combo = 1;
+            updateComboHud();
+            showToast('SHIELD ABSORBED THE HIT', 'toast-shield');
+            tone(320, 0.3, 'square', 0.045, 110);
+            continue;
+          } else {
+            crash();
+            return;
+          }
+        } else if (dx < hitDistance + 1.9) {
+          registerNearMiss();
         }
-        
-        gameOverEl.style.display = 'flex';
-        cancelAnimationFrame(gameLoopId);
-        break;
+        enemy.userData.resolved = true;
       }
 
-      // Remove enemies that passed the player
       if (enemy.position.z > 15) {
         scene.remove(enemy);
+        disposeObject(enemy);
         enemies.splice(i, 1);
       }
     }
 
-    // Camera follow (subtle sway)
-    camera.position.x += (carGroup.position.x * 0.5 - camera.position.x) * 0.1;
-    camera.lookAt(carGroup.position.x * 0.3, 1, -10);
+    // Power-ups
+    pickupTimer -= dtSec;
+    if (pickupTimer <= 0) {
+      spawnPickup();
+      pickupTimer = 7 + Math.random() * 4;
+    }
+
+    for (let i = pickups.length - 1; i >= 0; i--) {
+      const pickup = pickups[i];
+      pickup.mesh.position.z += speed * 1.05 * dt;
+      pickup.mesh.rotation.y += dtSec * 2.2;
+      pickup.mesh.position.y = pickup.baseY + Math.sin((now / 1000) * 3 + pickup.phase) * 0.18;
+
+      const dx = Math.abs(pickup.mesh.position.x - carGroup.position.x);
+      const dz = Math.abs(pickup.mesh.position.z - carGroup.position.z);
+      if (dx < 1.45 && dz < 2.2) {
+        if (pickup.type === 'shield') {
+          if (shieldCharges < 2) {
+            shieldCharges++;
+            updateShieldHud();
+            showToast('SHIELD ONLINE', 'toast-shield');
+          } else {
+            score += 120 * combo;
+            showToast('+' + (120 * combo) + ' BONUS', 'toast-gold');
+          }
+          tone(440, 0.2, 'sine', 0.04, 880);
+        } else {
+          const bonus = 100 * combo;
+          score += bonus;
+          showToast('+' + bonus + ' ENERGY', 'toast-gold');
+          tone(880, 0.12, 'sine', 0.03, 1320);
+        }
+        scene.remove(pickup.mesh);
+        disposeObject(pickup.mesh);
+        pickups.splice(i, 1);
+        continue;
+      }
+
+      if (pickup.mesh.position.z > 15) {
+        scene.remove(pickup.mesh);
+        disposeObject(pickup.mesh);
+        pickups.splice(i, 1);
+      }
+    }
+
+    // Camera follow
+    camera.position.x += (carGroup.position.x * 0.35 - camera.position.x) * Math.min(1, dtSec * 7);
+    camera.lookAt(carGroup.position.x * 0.22, 1, -10);
 
     renderer.render(scene, camera);
   }
 
-  // Handle Resize
-  const resizeObserver = new ResizeObserver(() => {
-    if (!container.clientWidth || !container.clientHeight) return;
-    camera.aspect = container.clientWidth / container.clientHeight;
+  // --- Resize ---
+  const resize = () => {
+    if (destroyed) return;
+    const width = Math.max(1, container.clientWidth);
+    const height = Math.max(1, container.clientHeight);
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, container.clientHeight);
-  });
-  resizeObserver.observe(container);
+    renderer.setSize(width, height, false);
+    if (state !== 'playing') renderIdleFrame();
+  };
 
-  // Start!
-  animate();
+  const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+  if (resizeObserver) resizeObserver.observe(container);
+  window.addEventListener('resize', resize);
+
+  function disposeObject(object) {
+    if (!object) return;
+    object.traverse((child) => {
+      if (child.geometry) child.geometry.dispose();
+      const materials = Array.isArray(child.material) ? child.material : (child.material ? [child.material] : []);
+      materials.forEach((material) => {
+        if (material.map) material.map.dispose();
+        material.dispose();
+      });
+    });
+  }
+
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    state = 'over';
+    if (gameLoopId) {
+      cancelAnimationFrame(gameLoopId);
+      gameLoopId = null;
+    }
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+    window.removeEventListener('resize', resize);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    document.removeEventListener('pointerdown', onOutsidePointerDown, true);
+    container.removeEventListener('pointerdown', onPointerDown);
+    container.removeEventListener('pointermove', onPointerMove);
+    container.removeEventListener('pointerup', onPointerEnd);
+    container.removeEventListener('pointercancel', onPointerEnd);
+    if (resizeObserver) resizeObserver.disconnect();
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (err) { /* already closed */ }
+      audioCtx = null;
+    }
+    disposeObject(scene);
+    try {
+      renderer.dispose();
+      if (renderer.forceContextLoss) renderer.forceContextLoss();
+    } catch (err) { /* renderer may already be gone */ }
+  }
+
+  // --- Initial state ---
+  updateScoreHud();
+  updateComboHud();
+  updateShieldHud();
+  updatePauseButton();
+  showOverlay(startEl, true);
+  showOverlay(pausedEl, false);
+  showOverlay(gameOverEl, false);
+  resize();
+
+  return { destroy, selectCar, pause: pauseGame };
 }

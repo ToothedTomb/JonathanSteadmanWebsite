@@ -376,6 +376,63 @@ jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
         </div>
       </div>
     `
+  },
+
+  settings: {
+    title: 'Settings',
+    icon: '⚙️',
+    body: `
+      <h1>Settings</h1>
+      <p class="settings-intro">Make Jonathan OS feel like home. Everything here is saved automatically in this browser.</p>
+
+      <div class="settings-group">
+        <h3>🖼️ Wallpaper</h3>
+        <p class="settings-note">Pick a preset, choose a custom colour, or upload your own image.</p>
+        <div class="swatch-grid" id="wallpaper-grid"></div>
+        <div class="settings-row">
+          <span>Custom colour</span>
+          <input type="color" id="wallpaper-color" class="settings-color" value="#1a1030" title="Choose a wallpaper colour">
+        </div>
+        <div class="settings-row">
+          <span>Your own image</span>
+          <label class="settings-file" for="wallpaper-upload">📁 Choose image<input type="file" id="wallpaper-upload" accept="image/*"></label>
+        </div>
+        <div class="settings-actions">
+          <button type="button" class="btn btn-secondary" id="wallpaper-reset">Reset wallpaper</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>🖱️ Cursor</h3>
+        <p class="settings-note">Swap the pointer style and size, or turn on a neon cursor trail.</p>
+        <div class="cursor-grid" id="cursor-grid"></div>
+        <div class="settings-row">
+          <label for="cursor-size">Cursor size</label>
+          <select id="cursor-size" class="settings-select">
+            <option value="24">Normal</option>
+            <option value="32">Large</option>
+            <option value="40">Extra large</option>
+          </select>
+        </div>
+        <label class="settings-toggle" for="cursor-trail">
+          <input type="checkbox" id="cursor-trail">
+          <span>Neon cursor trail</span>
+        </label>
+        <div class="settings-actions">
+          <button type="button" class="btn btn-secondary" id="cursor-reset">Reset cursor</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>⚡ Startup</h3>
+        <p class="settings-note">Jonathan OS takes 20 seconds to boot. You can skip it at any time with Esc or by clicking the screen.</p>
+        <div class="settings-actions">
+          <button type="button" class="btn" id="replay-boot">Replay boot animation</button>
+        </div>
+      </div>
+
+      <div class="settings-status" id="settings-status" aria-live="polite"></div>
+    `
   }
 };
 
@@ -491,6 +548,9 @@ function openApp(appId) {
   }
   if (appId === 'cv') {
     initCVEditor();
+  }
+  if (appId === 'settings') {
+    initSettings();
   }
 
   closeStartMenu();
@@ -707,6 +767,678 @@ function initCVEditor() {
   }
 }
 
+/* ==========================================================
+   Settings, wallpapers & cursors
+   ========================================================== */
+const SETTINGS_KEY = 'jonathanOS.settings.v1';
+const DEFAULT_WALLPAPER_PREVIEW = 'radial-gradient(circle at 25% 30%, #2a163b 0%, transparent 55%), radial-gradient(circle at 75% 70%, #10223a 0%, transparent 50%), linear-gradient(160deg, #0d0a15 0%, #05040a 100%)';
+
+const WALLPAPERS = [
+  {
+    id: 'aurora',
+    name: 'Aurora',
+    css: null
+  },
+  {
+    id: 'nebula',
+    name: 'Nebula',
+    css: 'radial-gradient(circle at 18% 22%, #ff4fa3 0%, transparent 42%), radial-gradient(circle at 82% 28%, #6a5cff 0%, transparent 46%), radial-gradient(circle at 50% 92%, #00d4c8 0%, transparent 44%), linear-gradient(160deg, #12082a 0%, #04030b 100%)'
+  },
+  {
+    id: 'ocean',
+    name: 'Ocean',
+    css: 'radial-gradient(circle at 20% 15%, #0e4d92 0%, transparent 50%), radial-gradient(circle at 80% 80%, #00a8b5 0%, transparent 50%), linear-gradient(160deg, #04121f 0%, #01060c 100%)'
+  },
+  {
+    id: 'sunset',
+    name: 'Sunset',
+    css: 'radial-gradient(circle at 22% 75%, #ff6b6b 0%, transparent 48%), radial-gradient(circle at 78% 22%, #ffb35c 0%, transparent 46%), radial-gradient(circle at 60% 60%, #8f3f8f 0%, transparent 55%), linear-gradient(160deg, #1b0a18 0%, #07030a 100%)'
+  },
+  {
+    id: 'emerald',
+    name: 'Emerald',
+    css: 'radial-gradient(circle at 25% 20%, #1a6b4e 0%, transparent 52%), radial-gradient(circle at 78% 75%, #0f4c5c 0%, transparent 52%), linear-gradient(160deg, #04120d 0%, #020604 100%)'
+  },
+  {
+    id: 'vaporwave',
+    name: 'Vaporwave',
+    css: 'repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,110,199,0.08) 38px 39px), repeating-linear-gradient(90deg, transparent 0 38px, rgba(110,243,255,0.07) 38px 39px), radial-gradient(circle at 50% 115%, #ff4fa3 0%, transparent 55%), linear-gradient(160deg, #1a0b28 0%, #07030f 100%)'
+  },
+  {
+    id: 'carbon',
+    name: 'Carbon',
+    css: 'radial-gradient(circle at 30% 20%, #2c2c36 0%, transparent 60%), linear-gradient(160deg, #111116 0%, #050506 100%)'
+  },
+  {
+    id: 'mint',
+    name: 'Mint',
+    css: 'radial-gradient(circle at 25% 25%, #0f5947 0%, transparent 55%), radial-gradient(circle at 80% 70%, #1c3d35 0%, transparent 55%), linear-gradient(160deg, #06130f 0%, #020605 100%)'
+  }
+];
+
+const CURSOR_THEMES = {
+  default: null,
+  neon:   { accent: '#59f2ff', fill: '#071016' },
+  mint:   { accent: '#6ef3c0', fill: '#061410' },
+  amber:  { accent: '#ffc857', fill: '#1a1204' },
+  sunset: { accent: '#ff7a9c', fill: '#1a0710' },
+  pixel:  { accent: '#c8a2ff', fill: '#c8a2ff', sharp: true }
+};
+
+const CURSOR_OPTIONS = [
+  ['default', 'Default'],
+  ['neon', 'Neon'],
+  ['mint', 'Mint'],
+  ['amber', 'Amber'],
+  ['sunset', 'Sunset'],
+  ['pixel', 'Pixel']
+];
+
+function loadSettings() {
+  let parsed = null;
+  try {
+    parsed = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+  } catch (err) {
+    parsed = null;
+  }
+
+  const saved = parsed && typeof parsed === 'object' ? parsed : {};
+  const wallpaper = saved.wallpaper && typeof saved.wallpaper === 'object' ? saved.wallpaper : {};
+  const cursor = saved.cursor && typeof saved.cursor === 'object' ? saved.cursor : {};
+
+  const wallpaperType = ['preset', 'color', 'image'].includes(wallpaper.type) ? wallpaper.type : 'preset';
+  const cursorSize = Number(cursor.size);
+  const cursorStyle = typeof cursor.style === 'string' &&
+    Object.prototype.hasOwnProperty.call(CURSOR_THEMES, cursor.style) ? cursor.style : 'default';
+
+  return {
+    wallpaper: {
+      type: wallpaperType,
+      id: typeof wallpaper.id === 'string' ? wallpaper.id : 'aurora',
+      color: /^#[0-9a-f]{6}$/i.test(wallpaper.color) ? wallpaper.color : '#1a1030',
+      src: typeof wallpaper.src === 'string' ? wallpaper.src : ''
+    },
+    cursor: {
+      style: cursorStyle,
+      size: [24, 32, 40].includes(cursorSize) ? cursorSize : 24,
+      trail: !!cursor.trail
+    }
+  };
+}
+
+let osSettings = loadSettings();
+
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(osSettings));
+    return true;
+  } catch (err) {
+    console.warn('Jonathan OS: settings could not be saved.', err);
+    return false;
+  }
+}
+
+function getWallpaperPreset(id) {
+  return WALLPAPERS.find((wallpaper) => wallpaper.id === id) || WALLPAPERS[0];
+}
+
+function wallpaperCssValue(wallpaper) {
+  if (wallpaper.type === 'preset') {
+    return getWallpaperPreset(wallpaper.id).css || '';
+  }
+  if (wallpaper.type === 'color') {
+    return `linear-gradient(160deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.58) 100%), ${wallpaper.color}`;
+  }
+  if (wallpaper.type === 'image' && wallpaper.src) {
+    return `url("${wallpaper.src}")`;
+  }
+  return '';
+}
+
+function applyWallpaperSettings() {
+  const desktop = document.querySelector('.desktop');
+  if (!desktop) return;
+
+  const css = wallpaperCssValue(osSettings.wallpaper);
+  if (css) {
+    desktop.style.setProperty('--custom-bg', css);
+    desktop.classList.add('custom-bg');
+  } else {
+    desktop.style.removeProperty('--custom-bg');
+    desktop.classList.remove('custom-bg');
+  }
+}
+
+function buildCursorArrow(theme, size) {
+  const glow = theme.sharp ? '' : '<defs><filter id="cglow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="1.1" flood-color="' + theme.accent + '" flood-opacity="0.9"/></filter></defs>';
+  const filter = theme.sharp ? '' : ' filter="url(#cglow)"';
+  const strokeWidth = theme.sharp ? 2 : 1.7;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32"${theme.sharp ? ' shape-rendering="crispEdges"' : ''}>${glow}<path d="M5 2.5 L5 25.5 L10.7 20.2 L15 29.6 L19.1 27.7 L14.9 18.4 L24.6 18.4 Z" fill="${theme.fill}" stroke="${theme.accent}" stroke-width="${strokeWidth}" stroke-linejoin="round"${filter}/></svg>`;
+}
+
+function buildCursorPointer(theme, size) {
+  if (theme.sharp) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="7" y="7" width="18" height="18" fill="none" stroke="${theme.accent}" stroke-width="2.6"/><rect x="14" y="14" width="4" height="4" fill="${theme.accent}"/></svg>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32"><defs><filter id="cglow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="1.1" flood-color="${theme.accent}" flood-opacity="0.9"/></filter></defs><circle cx="16" cy="16" r="9.3" fill="rgba(4,10,14,0.25)" stroke="${theme.accent}" stroke-width="2.2" filter="url(#cglow)"/><circle cx="16" cy="16" r="2.3" fill="${theme.accent}"/></svg>`;
+}
+
+function svgToCursorUrl(svg) {
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+function buildCursorStyleCss(styleId, size) {
+  const theme = CURSOR_THEMES[styleId];
+  if (!theme) return '';
+
+  const arrowUrl = svgToCursorUrl(buildCursorArrow(theme, size));
+  const ringUrl = svgToCursorUrl(buildCursorPointer(theme, size));
+  const hotspotX = Math.round(5 * size / 32);
+  const hotspotY = Math.round(2.5 * size / 32);
+  const center = Math.round(size / 2);
+
+  return `
+    html, body, body * { cursor: ${arrowUrl} ${hotspotX} ${hotspotY}, auto !important; }
+    a, a *, button, button *, [role="button"], label, select,
+    .desktop-icon, .desktop-icon *, .start-item, .taskbar-app, .swatch,
+    .wallpaper-option, .cursor-option, .settings-file, .boot-screen, .boot-skip,
+    input[type="range"], input[type="color"], input[type="file"],
+    input[type="checkbox"] { cursor: ${ringUrl} ${center} ${center}, pointer !important; }
+    input[type="text"], input[type="search"], input[type="email"], input[type="url"],
+    input[type="password"], textarea, [contenteditable="true"], [contenteditable="true"] * {
+      cursor: text !important;
+    }
+  `;
+}
+
+let trailListenerAttached = false;
+let trailLastSpawn = 0;
+
+function handleCursorTrail(event) {
+  const now = performance.now();
+  if (now - trailLastSpawn < 22) return;
+  trailLastSpawn = now;
+
+  const dot = document.createElement('div');
+  dot.className = 'cursor-trail-dot';
+  dot.style.left = event.clientX + 'px';
+  dot.style.top = event.clientY + 'px';
+  document.body.appendChild(dot);
+  setTimeout(() => dot.remove(), 700);
+}
+
+function applyCursorTrail(enabled) {
+  if (enabled && !trailListenerAttached) {
+    window.addEventListener('pointermove', handleCursorTrail, { passive: true });
+    trailListenerAttached = true;
+  } else if (!enabled && trailListenerAttached) {
+    window.removeEventListener('pointermove', handleCursorTrail);
+    trailListenerAttached = false;
+  }
+  document.body.classList.toggle('cursor-trail-on', !!enabled);
+}
+
+function applyCursorSettings() {
+  const styleId = osSettings.cursor.style;
+  const size = osSettings.cursor.size;
+  const css = buildCursorStyleCss(styleId, size);
+  let styleEl = document.getElementById('os-cursor-style');
+
+  if (!css) {
+    if (styleEl) styleEl.textContent = '';
+  } else {
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'os-cursor-style';
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = css;
+  }
+
+  const theme = CURSOR_THEMES[styleId];
+  document.documentElement.style.setProperty('--trail-color', theme ? theme.accent : '#8ef7ff');
+  applyCursorTrail(osSettings.cursor.trail);
+}
+
+let settingsStatusTimer = null;
+
+function showSettingsStatus(message, isError) {
+  const statusEl = document.getElementById('settings-status');
+  if (!statusEl) return;
+  clearTimeout(settingsStatusTimer);
+  statusEl.textContent = message;
+  statusEl.classList.toggle('error', !!isError);
+  settingsStatusTimer = setTimeout(() => { statusEl.textContent = ''; }, 3200);
+}
+
+function processWallpaperFile(file, done) {
+  if (!file || !file.type || !file.type.startsWith('image/')) {
+    done(null, 'Please choose an image file.');
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onerror = () => done(null, 'That image could not be read.');
+  reader.onload = () => {
+    const img = new Image();
+    img.onerror = () => done(null, 'That image could not be loaded.');
+    img.onload = () => {
+      const maxSize = 1920;
+      const needsResize = img.width > maxSize || img.height > maxSize || file.size > 750 * 1024;
+      if (!needsResize) {
+        done(reader.result, null);
+        return;
+      }
+
+      const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        done(null, 'That image could not be processed.');
+        return;
+      }
+
+      try {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        done(canvas.toDataURL('image/jpeg', 0.85), null);
+      } catch (err) {
+        done(null, 'That image could not be processed.');
+      }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function initSettings() {
+  const wallpaperGrid = document.getElementById('wallpaper-grid');
+  const cursorGrid = document.getElementById('cursor-grid');
+  const colorInput = document.getElementById('wallpaper-color');
+  const uploadInput = document.getElementById('wallpaper-upload');
+  const sizeSelect = document.getElementById('cursor-size');
+  const trailToggle = document.getElementById('cursor-trail');
+  if (!wallpaperGrid || !cursorGrid) return;
+
+  clearTimeout(settingsStatusTimer);
+
+  const refreshWallpaperUI = () => {
+    const activeId = osSettings.wallpaper.type === 'preset' ? osSettings.wallpaper.id : null;
+    wallpaperGrid.querySelectorAll('.wallpaper-option').forEach((button) => {
+      const active = button.dataset.wallpaper === activeId;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      const swatch = button.querySelector('.swatch');
+      if (swatch) swatch.classList.toggle('active', active);
+    });
+  };
+
+  const refreshCursorUI = () => {
+    cursorGrid.querySelectorAll('.cursor-option').forEach((button) => {
+      const active = button.dataset.cursor === osSettings.cursor.style;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (sizeSelect) sizeSelect.value = String(osSettings.cursor.size);
+    if (trailToggle) trailToggle.checked = !!osSettings.cursor.trail;
+  };
+
+  wallpaperGrid.innerHTML = '';
+  WALLPAPERS.forEach((wallpaper) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'wallpaper-option';
+    button.dataset.wallpaper = wallpaper.id;
+    button.title = wallpaper.name + ' wallpaper';
+
+    const swatch = document.createElement('span');
+    swatch.className = 'swatch';
+    swatch.style.background = wallpaper.css || DEFAULT_WALLPAPER_PREVIEW;
+
+    const name = document.createElement('span');
+    name.className = 'wallpaper-name';
+    name.textContent = wallpaper.name;
+
+    button.append(swatch, name);
+    button.addEventListener('click', () => {
+      osSettings.wallpaper = { type: 'preset', id: wallpaper.id, color: osSettings.wallpaper.color, src: '' };
+      applyWallpaperSettings();
+      if (!saveSettings()) {
+        showSettingsStatus('Could not save your wallpaper.', true);
+      } else {
+        showSettingsStatus(wallpaper.name + ' wallpaper applied.');
+      }
+      refreshWallpaperUI();
+    });
+
+    wallpaperGrid.appendChild(button);
+  });
+
+  if (colorInput) {
+    if (osSettings.wallpaper.type === 'color') {
+      colorInput.value = osSettings.wallpaper.color;
+    }
+    colorInput.addEventListener('input', () => {
+      osSettings.wallpaper = { type: 'color', color: colorInput.value, id: 'aurora', src: '' };
+      applyWallpaperSettings();
+      refreshWallpaperUI();
+    });
+    colorInput.addEventListener('change', () => {
+      if (!saveSettings()) {
+        showSettingsStatus('Could not save your wallpaper colour.', true);
+      } else {
+        showSettingsStatus('Custom colour wallpaper applied.');
+      }
+    });
+  }
+
+  if (uploadInput) {
+    uploadInput.addEventListener('change', () => {
+      const file = uploadInput.files && uploadInput.files[0];
+      if (!file) return;
+      showSettingsStatus('Preparing your wallpaper…');
+      processWallpaperFile(file, (src, error) => {
+        uploadInput.value = '';
+        if (error) {
+          showSettingsStatus(error, true);
+          return;
+        }
+
+        const previous = osSettings.wallpaper;
+        osSettings.wallpaper = { type: 'image', src };
+        applyWallpaperSettings();
+        if (!saveSettings()) {
+          osSettings.wallpaper = previous;
+          applyWallpaperSettings();
+          showSettingsStatus('That image is too large to save. Try a smaller image.', true);
+          return;
+        }
+        refreshWallpaperUI();
+        showSettingsStatus('Custom wallpaper applied.');
+      });
+    });
+  }
+
+  const resetWallpaperBtn = document.getElementById('wallpaper-reset');
+  if (resetWallpaperBtn) {
+    resetWallpaperBtn.addEventListener('click', () => {
+      osSettings.wallpaper = { type: 'preset', id: 'aurora', color: '#1a1030', src: '' };
+      applyWallpaperSettings();
+      saveSettings();
+      refreshWallpaperUI();
+      showSettingsStatus('Wallpaper reset to Aurora.');
+    });
+  }
+
+  cursorGrid.innerHTML = '';
+  CURSOR_OPTIONS.forEach(([id, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cursor-option';
+    button.dataset.cursor = id;
+    button.title = label + ' cursor';
+
+    const preview = document.createElement('span');
+    preview.className = 'cursor-preview';
+    preview.innerHTML = buildCursorArrow(CURSOR_THEMES[id] || { accent: '#d8d8e8', fill: '#15151f' }, 30);
+
+    const name = document.createElement('span');
+    name.textContent = label;
+
+    button.append(preview, name);
+    button.addEventListener('click', () => {
+      osSettings.cursor.style = id;
+      applyCursorSettings();
+      if (!saveSettings()) {
+        showSettingsStatus('Could not save cursor settings.', true);
+      } else {
+        showSettingsStatus(label + ' cursor applied.');
+      }
+      refreshCursorUI();
+    });
+
+    cursorGrid.appendChild(button);
+  });
+
+  if (sizeSelect) {
+    sizeSelect.value = String(osSettings.cursor.size);
+    sizeSelect.addEventListener('change', () => {
+      const size = Number(sizeSelect.value);
+      osSettings.cursor.size = [24, 32, 40].includes(size) ? size : 24;
+      applyCursorSettings();
+      if (!saveSettings()) {
+        showSettingsStatus('Could not save cursor size.', true);
+      } else {
+        showSettingsStatus('Cursor size updated.');
+      }
+    });
+  }
+
+  if (trailToggle) {
+    trailToggle.checked = !!osSettings.cursor.trail;
+    trailToggle.addEventListener('change', () => {
+      osSettings.cursor.trail = trailToggle.checked;
+      applyCursorSettings();
+      saveSettings();
+      showSettingsStatus(trailToggle.checked ? 'Neon cursor trail enabled.' : 'Cursor trail disabled.');
+    });
+  }
+
+  const resetCursorBtn = document.getElementById('cursor-reset');
+  if (resetCursorBtn) {
+    resetCursorBtn.addEventListener('click', () => {
+      osSettings.cursor = { style: 'default', size: 24, trail: false };
+      applyCursorSettings();
+      saveSettings();
+      refreshCursorUI();
+      showSettingsStatus('Cursor reset to system default.');
+    });
+  }
+
+  const replayBtn = document.getElementById('replay-boot');
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      closeStartMenu();
+      runBootSequence();
+    });
+  }
+
+  refreshWallpaperUI();
+  refreshCursorUI();
+}
+
+/* ==========================================================
+   Boot sequence — 20 seconds, skippable
+   ========================================================== */
+const BOOT_DURATION = 20000;
+
+const BOOT_LOG_ENTRIES = [
+  [400, 'Started Journal Service.'],
+  [1500, 'Started Load Kernel Modules.'],
+  [2600, 'Mounted Kernel File System.'],
+  [3800, 'Reached target Basic System.'],
+  [5000, 'Started D-Bus System Message Bus.'],
+  [6300, 'Started Network Manager.'],
+  [7600, 'Initialised NVIDIA GeForce GTX 750.'],
+  [8900, 'Started Bluetooth Service.'],
+  [10200, 'Started CUPS Scheduler.'],
+  [11500, 'Started Power Profiles daemon.'],
+  [12800, 'Mounted /home — 572.8 GiB used.'],
+  [14100, 'Started Light Display Manager.'],
+  [15400, 'Loaded user preferences — wallpaper · cursor.'],
+  [16700, 'Started Cinnamon Session.'],
+  [18000, 'Started Jonathan OS Desktop.'],
+  [19300, 'Reached target Graphical Interface.']
+];
+
+let bootComplete = true;
+let bootRafId = null;
+let bootTimers = [];
+const bootWaiters = [];
+
+function bootStatusFor(percent) {
+  if (percent < 10) return 'Loading kernel modules…';
+  if (percent < 25) return 'Mounting file systems…';
+  if (percent < 45) return 'Starting system services…';
+  if (percent < 62) return 'Detecting hardware…';
+  if (percent < 78) return 'Starting display manager…';
+  if (percent < 92) return 'Launching desktop environment…';
+  if (percent < 100) return 'Almost ready…';
+  return 'Desktop ready';
+}
+
+function appendBootLog(message, kind) {
+  const log = document.getElementById('boot-log');
+  if (!log) return;
+
+  const line = document.createElement('div');
+  line.className = 'boot-log-line';
+
+  const badge = document.createElement('span');
+  badge.className = kind === 'skip' ? 'skip' : 'ok';
+  badge.textContent = kind === 'skip' ? '[ SKIP ]' : '[  OK  ]';
+
+  const msg = document.createElement('span');
+  msg.className = 'msg';
+  msg.textContent = message;
+
+  line.append(badge, msg);
+  log.appendChild(line);
+}
+
+function clearBootTimers() {
+  if (bootRafId) {
+    cancelAnimationFrame(bootRafId);
+    bootRafId = null;
+  }
+  bootTimers.forEach((timer) => clearTimeout(timer));
+  bootTimers = [];
+}
+
+function bootKeyHandler(event) {
+  if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    event.stopPropagation();
+    finishBootSequence(true);
+  }
+}
+
+function bootClickHandler() {
+  finishBootSequence(true);
+}
+
+function finishBootSequence(skipped) {
+  const screen = document.getElementById('boot-screen');
+  if (!screen || screen.classList.contains('boot-exit')) return;
+
+  clearBootTimers();
+  window.removeEventListener('keydown', bootKeyHandler, true);
+  screen.removeEventListener('click', bootClickHandler);
+
+  const fill = document.getElementById('boot-progress-fill');
+  const percent = document.getElementById('boot-percent');
+  const status = document.getElementById('boot-status-text');
+  const progress = document.getElementById('boot-progress');
+
+  if (fill) fill.style.width = '100%';
+  if (percent) percent.textContent = '100%';
+  if (status) status.textContent = 'Desktop ready';
+  if (progress) progress.setAttribute('aria-valuenow', '100');
+  if (skipped) appendBootLog('Boot skipped — starting desktop.', 'skip');
+
+  screen.classList.add('boot-exit');
+  document.body.classList.add('booted');
+
+  bootComplete = true;
+  bootWaiters.splice(0).forEach((callback) => {
+    try {
+      callback();
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
+  bootTimers.push(setTimeout(() => screen.classList.add('boot-hidden'), 900));
+}
+
+function runBootSequence() {
+  const screen = document.getElementById('boot-screen');
+  if (!screen) return;
+
+  clearBootTimers();
+  window.removeEventListener('keydown', bootKeyHandler, true);
+  screen.removeEventListener('click', bootClickHandler);
+  screen.classList.remove('boot-exit', 'boot-hidden');
+
+  const log = document.getElementById('boot-log');
+  const fill = document.getElementById('boot-progress-fill');
+  const percent = document.getElementById('boot-percent');
+  const status = document.getElementById('boot-status-text');
+  const progress = document.getElementById('boot-progress');
+
+  if (log) log.innerHTML = '';
+  if (fill) fill.style.width = '0%';
+  if (percent) percent.textContent = '0%';
+  if (status) status.textContent = 'Starting system…';
+  if (progress) progress.setAttribute('aria-valuenow', '0');
+
+  const startedAt = performance.now();
+  let lastPercent = -1;
+  let lastStatus = '';
+
+  const frame = (now) => {
+    const ratio = Math.min((now - startedAt) / BOOT_DURATION, 1);
+    const pct = Math.floor(ratio * 100);
+
+    if (pct !== lastPercent) {
+      lastPercent = pct;
+      if (fill) fill.style.width = (ratio * 100) + '%';
+      if (percent) percent.textContent = pct + '%';
+      if (progress) progress.setAttribute('aria-valuenow', String(pct));
+    }
+
+    const statusText = bootStatusFor(pct);
+    if (status && statusText !== lastStatus) {
+      status.textContent = statusText;
+      lastStatus = statusText;
+    }
+
+    if (ratio < 1) {
+      bootRafId = requestAnimationFrame(frame);
+    } else {
+      finishBootSequence(false);
+    }
+  };
+
+  bootRafId = requestAnimationFrame(frame);
+
+  BOOT_LOG_ENTRIES.forEach(([time, message]) => {
+    bootTimers.push(setTimeout(() => appendBootLog(message), time));
+  });
+
+  window.addEventListener('keydown', bootKeyHandler, true);
+  screen.addEventListener('click', bootClickHandler);
+}
+
+function whenBootReady(callback) {
+  if (bootComplete) {
+    callback();
+  } else {
+    bootWaiters.push(callback);
+  }
+}
+
+applyWallpaperSettings();
+applyCursorSettings();
+
+(function initBootSequence() {
+  const screen = document.getElementById('boot-screen');
+  if (!screen) return;
+  bootComplete = false;
+  runBootSequence();
+})();
+
 /* ---------- Initialization & Setup ---------- */
 window.addEventListener('load', () => {
   // 1. Setup Desktop Icons
@@ -744,7 +1476,7 @@ window.addEventListener('load', () => {
     if (path.includes('education')) autoOpen = 'education';
     if (path.includes('MySystemInfo')) autoOpen = 'sysinfo';
   }
-  openApp(autoOpen);
+  whenBootReady(() => openApp(autoOpen));
 });
 
 /* ---------- 3D Car Game Logic (Vibe Coded) ---------- */

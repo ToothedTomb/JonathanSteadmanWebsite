@@ -333,6 +333,454 @@ html, body {
   width: 100%; height: 100%; border: none; padding: 0;
 }
 
+/* Wallpaper picker */
+.settings-intro {
+  color: #a9a9bb;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+.settings-note {
+  color: #8f8fa5;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+  color: #d7d7e4;
+}
+.settings-row + .settings-row { padding-top: 11px; }
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.settings-group button { font-family: inherit; }
+.btn-secondary {
+  background: #23232e;
+  border-color: rgba(255,255,255,0.14);
+  color: #d9d9e6 !important;
+}
+.btn-secondary:hover { filter: brightness(1.3); }
+
+.wallpaper-option {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #a7a7bb;
+  font: inherit;
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+}
+.wallpaper-option .swatch {
+  display: block;
+  width: 100%;
+  height: 58px;
+}
+.wallpaper-option .wallpaper-name { transition: color 0.15s; }
+.wallpaper-option.active .wallpaper-name { color: #c8a2ff; }
+.wallpaper-option.active .swatch { border-color: #c8a2ff; box-shadow: 0 0 0 3px rgba(200,162,255,0.28); }
+
+.settings-color {
+  width: 72px;
+  height: 34px;
+  padding: 3px;
+  background: #0f0f17;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.settings-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px dashed rgba(200,162,255,0.42);
+  border-radius: 8px;
+  color: #d9bcff;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.settings-file:hover { background: rgba(200,162,255,0.09); border-color: #c8a2ff; }
+.settings-file input { display: none; }
+
+/* Cursor picker */
+.cursor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+.cursor-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 8px 11px;
+  background: #101018;
+  border: 1px solid #26263a;
+  border-radius: 10px;
+  color: #bfbfd2;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.cursor-option:hover {
+  background: #161622;
+  border-color: rgba(200,162,255,0.5);
+  transform: translateY(-1px);
+}
+.cursor-option.active {
+  background: #1b1726;
+  border-color: #c8a2ff;
+  color: #f0d6ff;
+  box-shadow: 0 0 0 3px rgba(200,162,255,0.14);
+}
+.cursor-preview {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  background: radial-gradient(circle at 35% 30%, #202034, #0b0b12);
+}
+.cursor-preview svg { width: 28px; height: 28px; }
+
+.settings-select {
+  padding: 6px 10px;
+  background: #23232e;
+  color: #e6e6ef;
+  border: 1px solid #3a3a4c;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.settings-select:hover { background: #2c2c3a; }
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  color: #d7d7e4;
+  font-size: 13px;
+  cursor: pointer;
+}
+.settings-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #7b3fa0;
+  cursor: pointer;
+}
+.settings-status {
+  min-height: 18px;
+  margin-top: 10px;
+  color: #6ef3c0;
+  font-size: 12px;
+  transition: color 0.2s;
+}
+.settings-status.error { color: #ff7a9c; }
+
+/* Cursor trail */
+.cursor-trail-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(circle, var(--trail-color, #8ef7ff) 0%, rgba(142,247,255,0) 72%);
+  animation: trailFade 0.65s ease-out forwards;
+}
+@keyframes trailFade {
+  0%   { opacity: 0.75; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.15); }
+}
+
+/* ================= Boot screen ================= */
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #e8fff5;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(110,243,192,0.10) 0%, transparent 46%),
+    radial-gradient(circle at 78% 16%, rgba(123,63,160,0.22) 0%, transparent 48%),
+    linear-gradient(160deg, #07070d 0%, #0b0912 55%, #050409 100%);
+  transition: opacity 0.8s ease;
+}
+.boot-screen.boot-exit { opacity: 0; pointer-events: none; }
+.boot-screen.boot-hidden { display: none; }
+.boot-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.boot-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(140,247,205,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140,247,205,0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+}
+.boot-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 28px;
+  font-size: 10.5px;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  color: #5f736f;
+}
+.boot-brand { color: #9fe8cf; font-weight: 700; }
+
+.boot-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(460px, 86vw);
+  text-align: center;
+}
+.boot-logo {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 26px;
+}
+.boot-logo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(110,243,192,0.05) 45deg, #6ef3c0 120deg, #c8a2ff 210deg, transparent 300deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: bootSpin 2.8s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(110,243,192,0.45));
+}
+.boot-logo-core {
+  position: absolute;
+  inset: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1a2a27 0%, #080a10 72%);
+  border: 1px solid rgba(140,247,205,0.22);
+  box-shadow: inset 0 0 28px rgba(110,243,192,0.12), 0 0 36px rgba(110,243,192,0.16);
+  font-size: 52px;
+  line-height: 1;
+}
+.boot-title {
+  margin: 0 0 8px;
+  color: #eafff5;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(100deg, #f2fff9 10%, #8ef7cf 45%, #c8a2ff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.boot-subtitle {
+  margin: 0 0 30px;
+  color: #7f9690;
+  font-size: 10.5px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+}
+.boot-progress {
+  width: 100%;
+  height: 6px;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.07);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+.boot-progress-fill {
+  position: relative;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6ef3c0 0%, #8ab4f8 48%, #c8a2ff 100%);
+  box-shadow: 0 0 16px rgba(110,243,192,0.55);
+  overflow: hidden;
+  transition: width 0.18s linear;
+}
+.boot-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+  animation: bootShimmer 1.6s ease-in-out infinite;
+}
+.boot-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  color: #8ba39d;
+  font-family: 'Courier New', Menlo, monospace;
+  font-size: 11.5px;
+}
+#boot-status-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#boot-percent {
+  margin-left: auto;
+  color: #c9f8e7;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.boot-spinner {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.15);
+  border-top-color: #6ef3c0;
+  border-radius: 50%;
+  animation: bootSpin 0.9s linear infinite;
+}
+.boot-log {
+  position: absolute;
+  left: 28px;
+  bottom: 82px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  width: min(540px, 58vw);
+  max-height: 196px;
+  overflow: hidden;
+  font-family: 'Courier New', Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+}
+.boot-log-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: bootLogIn 0.32s ease forwards;
+}
+.boot-log-line .ok { flex: 0 0 auto; color: #6ef3c0; font-weight: 700; }
+.boot-log-line .skip { flex: 0 0 auto; color: #f5b041; font-weight: 700; }
+.boot-log-line .msg {
+  overflow: hidden;
+  color: #8da6a0;
+  text-overflow: ellipsis;
+}
+.boot-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 58px;
+  padding: 0 28px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: rgba(4,6,10,0.55);
+  backdrop-filter: blur(8px);
+}
+.boot-hint { color: #6c817c; font-size: 11px; letter-spacing: 0.2px; }
+.boot-hint kbd {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 6px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-bottom-color: rgba(255,255,255,0.3);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  color: #c8e8df;
+  font-family: inherit;
+  font-size: 10px;
+}
+.boot-skip {
+  padding: 8px 16px;
+  border: 1px solid rgba(110,243,192,0.32);
+  border-radius: 8px;
+  background: rgba(110,243,192,0.08);
+  color: #bfffe8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.boot-skip:hover { background: rgba(110,243,192,0.18); box-shadow: 0 0 22px rgba(110,243,192,0.22); }
+.boot-skip:active { transform: translateY(1px); }
+
+body.booted .desktop { animation: desktopReveal 0.9s ease-out; }
+
+@keyframes bootSpin { to { transform: rotate(360deg); } }
+@keyframes bootShimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes bootLogIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes desktopReveal {
+  from { opacity: 0.35; filter: brightness(0.6) saturate(0.6); }
+  to   { opacity: 1; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen { transition: none; }
+  .boot-logo-ring,
+  .boot-spinner,
+  .boot-progress-fill::after { animation: none; }
+  .boot-log-line { animation-duration: 0.01s; }
+  body.booted .desktop { animation: none; }
+}
+
 /* ================= CV / LibreOffice Writer ================= */
 .cv-editor {
   display: flex; flex-direction: column; height: 100%;
@@ -434,5 +882,11 @@ html, body {
     resize: none;
   }
   #taskbar-clock .clock-date { display: none; }
-}
+
+  .boot-log { display: none; }
+  .boot-main { width: 84vw; }
+  .boot-title { font-size: 28px; }
+  .boot-topbar { padding: 16px 18px; font-size: 9.5px; letter-spacing: 1.2px; }
+  .boot-footer { height: 54px; padding: 0 18px; }
+  .boot-hint { font-size: 10px; }
 }

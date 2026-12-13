@@ -707,6 +707,9 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
+clockEl.title = 'Open clock and calendar';
+clockEl.addEventListener('click', toggleClockWidget);
+
 /* ---------- Launch Triggers ---------- */
 function launchFromTrigger(el) {
   const app = el.dataset.app;
@@ -1247,6 +1250,223 @@ function initSettings() {
   refreshWallpaperUI();
   refreshCursorUI();
 }
+
+/* ==========================================================
+   Clock widget & calendar
+   ========================================================== */
+let clockIntervalId = null;
+let calendarCursor = null;
+let clockWidget = null;
+let clockWidgetOpen = false;
+
+const CLOCK_WIDGET_MARKUP = `
+  <div class="clock-widget-head">
+    <span class="clock-widget-title">Clock</span>
+    <button type="button" class="clock-widget-close" id="clock-widget-close" title="Close clock" aria-label="Close clock">✕</button>
+  </div>
+  <div class="clock-widget-body">
+    <div class="clock-face" aria-hidden="true">
+      <div class="clock-numerals" id="clock-numerals"></div>
+      <div class="clock-hand clock-hand--hour" id="clock-hour-hand"></div>
+      <div class="clock-hand clock-hand--minute" id="clock-minute-hand"></div>
+      <div class="clock-hand clock-hand--second" id="clock-second-hand"></div>
+      <div class="clock-center"></div>
+    </div>
+    <div class="clock-digital" id="clock-digital">--:--:--</div>
+    <div class="clock-full-date" id="clock-full-date">Loading date…</div>
+    <div class="clock-timezone" id="clock-timezone">Local time</div>
+    <div class="clock-calendar">
+      <div class="calendar-head">
+        <button type="button" class="calendar-nav" id="calendar-prev" title="Previous month" aria-label="Previous month">‹</button>
+        <span class="calendar-title" id="calendar-title">Month</span>
+        <button type="button" class="calendar-nav" id="calendar-next" title="Next month" aria-label="Next month">›</button>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+  </div>
+`;
+
+function updateClockWidget() {
+  const now = new Date();
+  const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+  const minutes = now.getMinutes() + seconds / 60;
+  const hours = (now.getHours() % 12) + minutes / 60;
+
+  const hourHand = document.getElementById('clock-hour-hand');
+  const minuteHand = document.getElementById('clock-minute-hand');
+  const secondHand = document.getElementById('clock-second-hand');
+  const digital = document.getElementById('clock-digital');
+  const fullDate = document.getElementById('clock-full-date');
+  const timezone = document.getElementById('clock-timezone');
+
+  if (hourHand) hourHand.style.transform = `rotate(${hours * 30}deg)`;
+  if (minuteHand) minuteHand.style.transform = `rotate(${minutes * 6}deg)`;
+  if (secondHand) secondHand.style.transform = `rotate(${seconds * 6}deg)`;
+
+  if (digital) {
+    digital.textContent = now.toLocaleTimeString([], {
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+  }
+  if (fullDate) {
+    fullDate.textContent = now.toLocaleDateString([], {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+  }
+  if (timezone) {
+    let zoneName = 'Local time';
+    try {
+      zoneName = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time';
+    } catch (err) {
+      zoneName = 'Local time';
+    }
+    const offset = -now.getTimezoneOffset();
+    const sign = offset >= 0 ? '+' : '-';
+    const offsetHours = String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0');
+    const offsetMinutes = String(Math.abs(offset) % 60).padStart(2, '0');
+    timezone.textContent = `${zoneName} · UTC${sign}${offsetHours}:${offsetMinutes}`;
+  }
+}
+
+function renderClockCalendar() {
+  const grid = document.getElementById('calendar-grid');
+  const title = document.getElementById('calendar-title');
+  if (!grid || !title || !calendarCursor) return;
+
+  const year = calendarCursor.getFullYear();
+  const month = calendarCursor.getMonth();
+  title.textContent = calendarCursor.toLocaleDateString([], { month: 'long', year: 'numeric' });
+
+  const today = new Date();
+  const startOffset = new Date(year, month, 1).getDay();
+  const gridStart = new Date(year, month, 1 - startOffset);
+
+  grid.innerHTML = '';
+  ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach((day) => {
+    const cell = document.createElement('span');
+    cell.className = 'calendar-dow';
+    cell.textContent = day;
+    grid.appendChild(cell);
+  });
+
+  for (let i = 0; i < 42; i++) {
+    const date = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+    const cell = document.createElement('span');
+    cell.className = 'calendar-day';
+    if (date.getMonth() !== month) cell.classList.add('other');
+    if (date.getFullYear() === today.getFullYear() &&
+        date.getMonth() === today.getMonth() &&
+        date.getDate() === today.getDate()) {
+      cell.classList.add('today');
+    }
+    cell.textContent = String(date.getDate());
+    grid.appendChild(cell);
+  }
+}
+
+function openClockWidget() {
+  if (!clockWidget) return;
+  clockWidgetOpen = true;
+  clockWidget.classList.add('open');
+  clockWidget.setAttribute('aria-hidden', 'false');
+  clockEl.setAttribute('aria-expanded', 'true');
+
+  const now = new Date();
+  calendarCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+  renderClockCalendar();
+  updateClockWidget();
+}
+
+function closeClockWidget() {
+  if (!clockWidget) return;
+  clockWidgetOpen = false;
+  clockWidget.classList.remove('open');
+  clockWidget.setAttribute('aria-hidden', 'true');
+  clockEl.setAttribute('aria-expanded', 'false');
+}
+
+function toggleClockWidget() {
+  if (clockWidgetOpen) {
+    closeClockWidget();
+  } else {
+    openClockWidget();
+  }
+}
+
+function initClockWidget() {
+  if (!clockEl) return;
+
+  clockWidget = document.createElement('div');
+  clockWidget.className = 'clock-widget';
+  clockWidget.id = 'clock-widget';
+  clockWidget.setAttribute('role', 'dialog');
+  clockWidget.setAttribute('aria-label', 'Clock and calendar');
+  clockWidget.setAttribute('aria-hidden', 'true');
+  clockWidget.innerHTML = CLOCK_WIDGET_MARKUP;
+  document.body.appendChild(clockWidget);
+
+  clockEl.setAttribute('aria-haspopup', 'dialog');
+  clockEl.setAttribute('aria-expanded', 'false');
+
+  const numerals = document.getElementById('clock-numerals');
+  if (numerals) {
+    numerals.innerHTML = '';
+    for (let i = 1; i <= 12; i++) {
+      const angle = i * 30;
+      const wrapper = document.createElement('span');
+      wrapper.className = 'clock-numeral';
+      wrapper.style.setProperty('--angle', angle + 'deg');
+      wrapper.style.setProperty('--counter', (-angle) + 'deg');
+
+      const label = document.createElement('span');
+      label.textContent = String(i);
+      wrapper.appendChild(label);
+      numerals.appendChild(wrapper);
+    }
+  }
+
+  const now = new Date();
+  calendarCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+  renderClockCalendar();
+  updateClockWidget();
+
+  if (clockIntervalId) clearInterval(clockIntervalId);
+  clockIntervalId = setInterval(updateClockWidget, 1000);
+
+  const closeButton = document.getElementById('clock-widget-close');
+  const prevButton = document.getElementById('calendar-prev');
+  const nextButton = document.getElementById('calendar-next');
+
+  if (closeButton) closeButton.addEventListener('click', closeClockWidget);
+
+  if (prevButton) {
+    prevButton.addEventListener('click', () => {
+      calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
+      renderClockCalendar();
+    });
+  }
+  if (nextButton) {
+    nextButton.addEventListener('click', () => {
+      calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1);
+      renderClockCalendar();
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!clockWidgetOpen) return;
+    if (clockWidget.contains(e.target) || clockEl.contains(e.target)) return;
+    closeClockWidget();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && clockWidgetOpen) {
+      closeClockWidget();
+      clockEl.focus();
+    }
+  });
+}
+
+initClockWidget();
 
 /* ==========================================================
    Boot sequence — 20 seconds, skippable

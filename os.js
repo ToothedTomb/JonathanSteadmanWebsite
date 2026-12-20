@@ -31,102 +31,66 @@ const APPS = {
     title: 'My System Information',
     icon: '🖥️',
     body: `
-      <h1>My System Information — 25/03/26</h1>
-      <pre>System:
-  Kernel: 6.17.0-19-generic arch: x86_64 bits: 64 compiler: gcc v: 13.3.0 clocksource: tsc
-  Desktop: Cinnamon v: 6.6.7 tk: GTK v: 3.24.41 wm: Muffin v: 6.6.3 vt: 7 dm: LightDM v: 1.30.0
-  Distro: Linux Mint 22.3 Zena base: Ubuntu 24.04 noble
+      <h1>My System Information</h1>
+      <p class="sysinfo-updated">Fastfetch snapshot · 20/12/26</p>
 
-Machine:
-  Type: Desktop Mobo: INTEL model: B75 serial: &lt;superuser required&gt; uuid: &lt;superuser required&gt;
-  UEFI: American Megatrends v: 4.6.5 date: 08/17/2022
-
-CPU:
-  Info: dual core model: Intel Core i3-3240 bits: 64 type: MT MCP smt: enabled arch: Ivy Bridge
-  rev: 9 cache: L1: 128 KiB L2: 512 KiB L3: 3 MiB
-  Speed (MHz): avg: 3392 min/max: 1600/3400 cores: 1: 3392 2: 3392 3: 3392 4: 3392
-  bogomips: 27137
-  Flags: avx ht lm nx pae sse sse2 sse3 sse4_1 sse4_2 ssse3 vmx
-
-Graphics:
-  Device-1: NVIDIA GM107 [GeForce GTX 750] driver: nvidia v: 535.288.01 arch: Maxwell pcie:
-  speed: 5 GT/s lanes: 8 ports: active: none off: HDMI-A-1 empty: DVI-D-1,VGA-1 bus-ID: 01:00.0
-  chip-ID: 10de:1381 class-ID: 0300
-  Display: x11 server: X.Org v: 21.1.11 with: Xwayland v: 23.2.6 driver: X: loaded: nvidia
-  unloaded: fbdev,modesetting,nouveau,vesa gpu: nvidia,nvidia-nvswitch display-ID: :0 screens: 1
-  Screen-1: 0 s-res: 1920x1080 s-dpi: 93 s-size: 524x312mm (20.63x12.28") s-diag: 610mm (24.01")
-  Monitor-1: HDMI-0 res: 1920x1080 hz: 60 dpi: 93 size: 527x296mm (20.75x11.65")
-  diag: 604mm (23.8") modes: N/A
-  API: OpenGL v: 4.6.0 vendor: nvidia v: 535.288.01 glx-v: 1.4 direct-render: yes renderer: NVIDIA
-  GeForce GTX 750/PCIe/SSE2
-
-Audio:
-  Device-1: Intel 7 Series/C216 Family High Definition Audio driver: snd_hda_intel v: kernel
-  bus-ID: 00:1b.0 chip-ID: 8086:1e20 class-ID: 0403
-  Device-2: NVIDIA GM107 High Definition Audio [GeForce 940MX] driver: snd_hda_intel v: kernel
-  pcie: speed: 5 GT/s lanes: 8 bus-ID: 01:00.1 chip-ID: 10de:0fbc class-ID: 0403
-  API: ALSA v: k6.17.0-19-generic status: kernel-api
-  Server-1: PipeWire v: 1.0.5 status: active
-
-Network:
-  Device-1: Realtek RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet driver: r8169 v: kernel
-  pcie: speed: 2.5 GT/s lanes: 1 port: d000 bus-ID: 03:00.0 chip-ID: 10ec:8168 class-ID: 0200
-  IF: enp3s0 state: up speed: 100 Mbps duplex: full mac: &lt;filter&gt;
-  Device-2: TP-Link Archer T2U PLUS [RTL8821AU] driver: rtw88_8821au type: USB rev: 2.1
-  speed: 480 Mb/s lanes: 1 bus-ID: 2-1.6:3 chip-ID: 2357:0120 class-ID: 0000
-  IF: wlx0cef156c2d08 state: up mac: &lt;filter&gt;
-
-Drives:
-  Local Storage: total: 1.86 TiB used: 604.29 GiB (31.7%)
-  ID-1: /dev/sda vendor: Fanxiang model: S101 1TB MX size: 953.87 GiB speed: 6.0 Gb/s tech: SSD
-  scheme: GPT
-  ID-2: /dev/sdb vendor: Addlink model: SATA SSD size: 953.87 GiB type: USB tech: SSD
-
-Partition:
-  ID-1: / size: 937.33 GiB used: 572.85 GiB (61.1%) fs: ext4 dev: /dev/sda2
-  ID-2: /boot/efi size: 511 MiB used: 6.1 MiB (1.2%) fs: vfat dev: /dev/sda1
-
-Swap:
-  ID-1: swap-1 type: file size: 2 GiB used: 8 KiB (0.0%) priority: -2 file: /swapfile
-
-Sensors:
-  System Temperatures: cpu: 41.0°C mobo: N/A gpu: nvidia temp: 29°C
-  Fan Speeds: gpu: nvidia fan: 40%
-
-Info:
-  Memory: total: 8 GiB available: 7.71 GiB used: 4.15 GiB (53.8%)
-  Processes: 280 Uptime: 4h 30m
-  Packages: dpkg: 2793
-  Init: systemd v: 255 target: graphical (5)
-  Compilers: gcc: 13.3.0</pre>
-
-      <h2>Fastfetch</h2>
-      <pre>Welcome to fish, the friendly interactive shell
-jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
-             ...-:::::-...                  jonathansteadman@jonathansteadman-desktop
-          .-MMMMMMMMMMMMMMM-.               -----------------------------------------
-      .-MMMM\`..-:::::::-..\`MMMM-.           OS: Linux Mint 22.3 x86_64
-    .:MMMM.:MMMMMMMMMMMMMMM:.MMMM:.         Kernel: Linux 6.17.0-19-generic
-   -MMM-M---MMMMMMMMMMMMMMMMMMM.MMM-        Uptime: 4 hours, 51 mins
- \`:MMM:MM\`  :MMMM:....::-...-MMMM:MMM:\`     Packages: 2792 (dpkg)
- :MMM:MMM\`  :MM:\`  \`\`    \`\`  \`:MMM:MMM:     Shell: fish 3.7.0
-.MMM.MMMM\`  :MM.  -MM.  .MM-  \`MMMM.MMM.    Display (H238): 1920x1080 in 24", 60 Hz [External]
-:MMM:MMMM\`  :MM.  -MM-  .MM:  \`MMMM-MMM:    DE: Cinnamon 6.6.7
-:MMM:MMMM\`  :MM.  -MM-  .MM:  \`MMMM:MMM:    WM: Muffin (X11)
-.MMM.MMMM\`  :MM:--:MM:--:MM:  \`MMMM.MMM.    WM Theme: Mint-Y-Dark-Pink (Mint-Y)
- :MMM:MMM-  \`-MMMMMMMMMMMM-\`  -MMM-MMM:     Theme: Mint-Y-Dark-Pink [GTK2/3/4]
-  :MMM:MMM:\`                \`:MMM:MMM:      Icons: Mint-Y-Pink [GTK2/3/4]
-   .MMM.MMMM:--------------:MMMM.MMM.       Font: Ubuntu (10pt) [GTK2/3/4]
-     '-MMMM.-MMMMMMMMMMMMMMM-.MMMM-'        Cursor: breeze (24px)
-       '.-MMMM\`\`--:::::--\`\`MMMM-.'          Terminal: GNOME Terminal 3.52.0
-            '-MMMMMMMMMMMMM-'               Terminal Font: DejaVu Sans Mono (10pt)
-               \`\`-:::::-\`\`                  CPU: Intel(R) Core(TM) i3-3240 (4) @ 3.40 GHz
-                                            GPU: NVIDIA GeForce GTX 750 [Discrete]
-                                            Memory: 4.56 GiB / 7.71 GiB (59%)
-                                            Swap: 76.00 MiB / 2.00 GiB (4%)
-                                            Disk (/): 572.84 GiB / 937.33 GiB (61%) - ext4
-                                            Local IP (enp3s0): 192.168.0.106/24
-                                            Locale: en_US.UTF-8</pre>
+      <div class="sysinfo-fastfetch">
+        <div class="ff-prompt">
+          <div>Welcome to fish, the friendly interactive shell</div>
+          <div>Type <strong>help</strong> for instructions on how to use fish</div>
+          <div class="ff-command"><span class="ff-user">jonathansteadman@jonathansteadman-desktop</span> <span class="ff-path">~&gt;</span> fastfetch</div>
+        </div>
+        <div class="ff-main">
+          <pre class="ff-logo" aria-hidden="true">             ...-:::::-...
+          .-MMMMMMMMMMMMMMM-.
+      .-MMMM&#96;..-:::::::-..&#96;MMMM-.
+    .:MMMM.:MMMMMMMMMMMMMMM:.MMMM:.
+   -MMM-M---MMMMMMMMMMMMMMMMMMM.MMM-
+ &#96;:MMM:MM&#96;  :MMMM:....::-...-MMMM:MMM:&#96;
+ :MMM:MMM&#96;  :MM:&#96;  &#96;&#96;    &#96;&#96;  &#96;:MMM:MMM:
+.MMM.MMMM&#96;  :MM.  -MM.  .MM-  &#96;MMMM.MMM.
+:MMM:MMMM&#96;  :MM.  -MM-  .MM:  &#96;MMMM-MMM:
+:MMM:MMMM&#96;  :MM.  -MM-  .MM:  &#96;MMMM:MMM:
+.MMM.MMMM&#96;  :MM:--:MM:--:MM:  &#96;MMMM.MMM.
+ :MMM:MMM-  &#96;-MMMMMMMMMMMM-&#96;  -MMM-MMM:
+  :MMM:MMM:&#96;                &#96;:MMM:MMM:
+   .MMM.MMMM:--------------:MMMM.MMM.
+     '-MMMM.-MMMMMMMMMMMMMMM-.MMMM-'
+       '.-MMMM&#96;&#96;--:::::--&#96;&#96;MMMM-.'
+            '-MMMMMMMMMMMMM-'
+               &#96;&#96;-:::::-&#96;&#96;</pre>
+          <div class="ff-right">
+            <div class="ff-info">
+              <div class="ff-head">jonathansteadman@jonathansteadman-desktop</div>
+              <div class="ff-rule">-----------------------------------------</div>
+              <span class="ff-key">OS:</span><span class="ff-val">Linux Mint 27 x86_64</span>
+              <span class="ff-key">Kernel:</span><span class="ff-val">Linux 7.0.0-48-generic</span>
+              <span class="ff-key">Uptime:</span><span class="ff-val">3 hours, 17 mins</span>
+              <span class="ff-key">Packages:</span><span class="ff-val">3730 (dpkg), 13 (flatpak-system), 7 (flatpak)</span>
+              <span class="ff-key">Shell:</span><span class="ff-val">fish 4.2.1</span>
+              <span class="ff-key">Display (H238):</span><span class="ff-val">1920x1080 in 24", 60 Hz [External]</span>
+              <span class="ff-key">DE:</span><span class="ff-val">Cinnamon 6.8.7</span>
+              <span class="ff-key">WM:</span><span class="ff-val">Muffin (X11)</span>
+              <span class="ff-key">WM Theme:</span><span class="ff-val">Mint-Y-Dark-Pink (Mint-Y)</span>
+              <span class="ff-key">Theme:</span><span class="ff-val">Mint-Y-Dark-Pink [GTK2/3/4]</span>
+              <span class="ff-key">Icons:</span><span class="ff-val">Yaru-magenta-dark [GTK2/3/4]</span>
+              <span class="ff-key">Font:</span><span class="ff-val">Ubuntu (10pt) [GTK2/3/4]</span>
+              <span class="ff-key">Cursor:</span><span class="ff-val">Bibata-Modern-Classic (24px)</span>
+              <span class="ff-key">Terminal:</span><span class="ff-val">velocity</span>
+              <span class="ff-key">CPU:</span><span class="ff-val">Intel(R) Core(TM) i3-3240 (4) @ 3.40 GHz</span>
+              <span class="ff-key">GPU:</span><span class="ff-val">NVIDIA GeForce GTX 750 [Discrete]</span>
+              <span class="ff-key">Memory:</span><span class="ff-val">4.44 GiB / 7.71 GiB (58%)</span>
+              <span class="ff-key">Swap:</span><span class="ff-val">2.00 GiB / 2.00 GiB (100%)</span>
+              <span class="ff-key">Disk (/):</span><span class="ff-val">767.55 GiB / 937.33 GiB (82%) - ext4</span>
+              <span class="ff-key">Local IP (enp3s0):</span><span class="ff-val">192.168.0.107/24</span>
+              <span class="ff-key">Locale:</span><span class="ff-val">en_US.UTF-8</span>
+            </div>
+            <div class="ff-palette" aria-hidden="true">
+              <span style="background:#4b4b52"></span><span style="background:#e06c75"></span><span style="background:#98c379"></span><span style="background:#e5c07b"></span><span style="background:#61afef"></span><span style="background:#c678dd"></span><span style="background:#56b6c2"></span><span style="background:#dcdfe4"></span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <h2>My future upgrade plans</h2>
       <ul>
@@ -144,9 +108,13 @@ jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
       <p>The computing education I have gained prepares me to work as a qualified IT professional.</p>
 
       <h2>It Academy — Belarus</h2>
-      <p>I have successfully completed the Development of web applications in Python course. In the future, I want to pursue Linux System Administration.</p>
+      <p>I have successfully completed the Development of web applications in Python course, and I am also studying AI in Development. In the future, I want to pursue Linux System Administration.</p>
       <p><a class="btn" href="https://www.it-academy.by/course/python-developer/pt-python-developer/" target="_blank" rel="noopener">Development of web applications in Python</a></p>
       <img src="Assets/Pythondegree.png" alt="Python Degree from IT Academy" class="cert-image">
+
+      <h3>AI in Development (ИИ в разработке)</h3>
+      <p>An applied, remote course covering how to use AI and large language models in everyday software development: prompt engineering, AI-assisted code and API generation, debugging and log analysis, unit and integration test generation, technical documentation, local LLMs with Ollama and LM Studio, and building RAG systems for documentation and codebases.</p>
+      <p><a class="btn" href="https://www.it-academy.by/course/ii-v-razrabotke/ii-v-razrabotke/" target="_blank" rel="noopener">AI in Development</a></p>
 
       <h2>Bath College — England</h2>
 
@@ -195,14 +163,14 @@ jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
   },
 
   game: {
-    title: 'Vibe Coded 3D Car Game',
-    icon: '🏎️',
+    title: 'Vibe Coded 3D Cow Simulator',
+    icon: '🐄',
     body: `
-      <div class="game-app">
+      <div class="game-app cow-app">
         <header class="game-header">
           <div>
-            <h1 class="game-title">Neon Traffic Dodger</h1>
-            <p class="game-tagline">Outrun the night. Chain near-misses. Grab power-ups.</p>
+            <h1 class="game-title">Moo Meadows</h1>
+            <p class="game-tagline">Vibe Coded 3D Cow Simulator · Munch. Moo. Repeat.</p>
           </div>
           <div class="game-header-actions">
             <button type="button" id="game-sound-btn" class="game-chip" aria-pressed="true" title="Toggle sound">🔊 <span>Sound</span></button>
@@ -210,66 +178,60 @@ jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
           </div>
         </header>
 
-        <div class="game-garage">
-          <span class="garage-label">Garage</span>
-          <div class="garage-cars" role="group" aria-label="Choose your car">
-            <button type="button" class="car-card is-selected" data-car="interceptor" aria-pressed="true" style="--car-color:#00ffff;">
-              <span class="car-dot"></span>
-              <span class="car-card-text"><strong>Interceptor</strong><small>Balanced all-rounder</small></span>
-            </button>
-            <button type="button" class="car-card" data-car="roadblock" aria-pressed="false" style="--car-color:#ffb340;">
-              <span class="car-dot"></span>
-              <span class="car-card-text"><strong>Roadblock</strong><small>Armoured van · starts shielded</small></span>
-            </button>
-            <button type="button" class="car-card" data-car="phantom" aria-pressed="false" style="--car-color:#ff3df5;">
-              <span class="car-dot"></span>
-              <span class="car-card-text"><strong>Phantom</strong><small>Fast · twitchy · +12% score</small></span>
-            </button>
-          </div>
+        <div class="cow-bar" aria-hidden="true">
+          <span class="cow-badge">🐄 Bella the cow</span>
+          <span class="cow-badge">🌾 Munch glowing grass</span>
+          <span class="cow-badge">📣 Space to moo-boost</span>
         </div>
 
         <div id="game-container" class="game-stage">
           <canvas id="game-canvas"></canvas>
 
           <div id="game-ui" class="game-hud">
-            <div class="hud-item"><span class="hud-label">Score</span><strong id="game-score">0</strong></div>
-            <div class="hud-item"><span class="hud-label">Best</span><strong id="game-best">0</strong></div>
+            <div class="hud-item hud-score"><span class="hud-label">Score</span><strong id="game-score">0</strong></div>
+            <div class="hud-item hud-best"><span class="hud-label">Best</span><strong id="game-best">0</strong></div>
             <div class="hud-item hud-combo" id="game-combo-box"><span class="hud-label">Combo</span><strong id="game-combo">x1</strong></div>
-            <div class="hud-item hud-shield" id="game-shield"><span class="hud-label">Shield</span><strong id="game-shield-count">–</strong></div>
+            <div class="hud-item hud-moo"><span class="hud-label">Moo</span><strong id="game-moo">Ready</strong></div>
+            <div class="hud-item hud-time"><span class="hud-label">Sunset</span><strong id="game-time">1:00</strong></div>
           </div>
 
           <div id="game-touch" class="game-touch">
-            <button type="button" id="touch-left" class="touch-btn" aria-label="Steer left">◀</button>
-            <span class="touch-hint">swipe to steer</span>
-            <button type="button" id="touch-right" class="touch-btn" aria-label="Steer right">▶</button>
+            <div class="touch-pad" role="group" aria-label="Move the cow">
+              <button type="button" id="touch-up" class="touch-btn touch-up" aria-label="Walk forward">▲</button>
+              <button type="button" id="touch-left" class="touch-btn touch-left" aria-label="Turn left">◀</button>
+              <button type="button" id="touch-down" class="touch-btn touch-down" aria-label="Walk backward">▼</button>
+              <button type="button" id="touch-right" class="touch-btn touch-right" aria-label="Turn right">▶</button>
+            </div>
+            <button type="button" id="touch-moo" class="touch-btn touch-moo" aria-label="Moo boost">MOO</button>
           </div>
 
           <div id="game-start" class="game-overlay">
-            <span class="overlay-kicker">Arcade Mode</span>
-            <h2>Ready to burn rubber?</h2>
-            <p>Dodge traffic, grab shields and shave past cars to build your combo multiplier.</p>
+            <span class="overlay-kicker">Moo Meadows</span>
+            <h2>Ready to graze?</h2>
+            <p>Help Bella explore Sunny Pasture in this vibe-coded 3D cow simulator. Munch glowing grass and golden clover before sunset — chain snacks to grow your combo!</p>
             <div class="overlay-controls">
-              <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span>
-              <span>Swipe or hold the pedals on touch</span>
+              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move</span>
+              <span><kbd>Space</kbd> moo boost</span>
               <span><kbd>P</kbd> pause</span>
             </div>
-            <button id="start-game-btn" class="btn game-btn" type="button">▶ Start Engine</button>
-            <p class="overlay-car">Selected ride: <strong id="selected-car-name">Interceptor</strong></p>
+            <button id="start-game-btn" class="btn game-btn" type="button">🌱 Start Grazing</button>
+            <p class="overlay-note">Golden clover is worth extra points. Mooing gives a burst of speed!</p>
           </div>
 
           <div id="game-paused" class="game-overlay" style="display:none;">
-            <span class="overlay-kicker">Pit Stop</span>
+            <span class="overlay-kicker">Hay Break</span>
             <h2>Paused</h2>
-            <p>Take a breath. The traffic will wait.</p>
-            <button id="resume-game-btn" class="btn game-btn" type="button">▶ Resume</button>
+            <p>The pasture will wait. Bella is probably thinking about grass.</p>
+            <button id="resume-game-btn" class="btn game-btn" type="button">▶ Resume Grazing</button>
           </div>
 
           <div id="game-over" class="game-overlay" style="display:none;">
-            <span class="overlay-kicker">Run Ended</span>
-            <h2 class="crash-title">CRASHED!</h2>
+            <span class="overlay-kicker">Sunset</span>
+            <h2>Time’s Up!</h2>
             <p class="final-line">Score <strong id="final-score">0</strong> · Best <strong id="final-best">0</strong></p>
+            <p class="final-grass">Grass munched: <strong id="final-grass">0</strong></p>
             <p class="final-combo">Top combo <strong id="final-combo">x1</strong></p>
-            <button id="restart-btn" class="btn game-btn" type="button">↻ Play Again</button>
+            <button id="restart-btn" class="btn game-btn" type="button">↻ Moo Again</button>
           </div>
         </div>
       </div>
@@ -497,6 +459,29 @@ jonathansteadman@jonathansteadman-desktop ~&gt; fastfetch
       </div>
 
       <div class="settings-group">
+        <h3>🧭 Taskbar</h3>
+        <p class="settings-note">Move the taskbar to any edge of the screen, just like a Linux panel.</p>
+        <div class="taskbar-position-grid" id="taskbar-position-grid" role="group" aria-label="Taskbar position">
+          <button type="button" class="taskbar-position" data-taskbar-position="top" aria-pressed="false">
+            <span class="taskbar-position-preview preview-top" aria-hidden="true"></span>
+            <span>Top</span>
+          </button>
+          <button type="button" class="taskbar-position" data-taskbar-position="bottom" aria-pressed="false">
+            <span class="taskbar-position-preview preview-bottom" aria-hidden="true"></span>
+            <span>Bottom</span>
+          </button>
+          <button type="button" class="taskbar-position" data-taskbar-position="left" aria-pressed="false">
+            <span class="taskbar-position-preview preview-left" aria-hidden="true"></span>
+            <span>Left</span>
+          </button>
+          <button type="button" class="taskbar-position" data-taskbar-position="right" aria-pressed="false">
+            <span class="taskbar-position-preview preview-right" aria-hidden="true"></span>
+            <span>Right</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-group">
         <h3>⚡ Startup</h3>
         <p class="settings-note">Jonathan OS takes 20 seconds to boot. You can skip it at any time with Esc or by clicking the screen.</p>
         <div class="settings-actions">
@@ -557,8 +542,10 @@ function openApp(appId) {
   win.dataset.appId = appId;
 
   const offset = (winCount++ % 6) * 28;
-  win.style.left = (140 + offset) + 'px';
-  win.style.top  = (80  + offset) + 'px';
+  const layerWidth = layer.clientWidth || window.innerWidth;
+  const layerHeight = layer.clientHeight || window.innerHeight;
+  win.style.left = Math.max(12, Math.min(140 + offset, layerWidth - 340)) + 'px';
+  win.style.top  = Math.max(12, Math.min(80 + offset, layerHeight - 240)) + 'px';
 
   if (appId === 'education') {
     win.style.width = '900px';
@@ -601,7 +588,14 @@ function openApp(appId) {
 
   const taskBtn = document.createElement('div');
   taskBtn.className = 'taskbar-app';
-  taskBtn.textContent = `${app.icon} ${app.title}`;
+  taskBtn.title = app.title;
+  const taskIcon = document.createElement('span');
+  taskIcon.className = 'taskbar-app-icon';
+  taskIcon.textContent = app.icon;
+  const taskLabel = document.createElement('span');
+  taskLabel.className = 'taskbar-app-label';
+  taskLabel.textContent = app.title;
+  taskBtn.append(taskIcon, taskLabel);
   taskbarApps.appendChild(taskBtn);
 
   const info = { el: win, taskBtn, minimized: false, maximized: false };
@@ -730,8 +724,8 @@ function makeWindowDraggable(win) {
     const dy = clientY - startY;
     let newLeft = startLeft + dx;
     let newTop  = startTop  + dy;
-    const maxLeft = window.innerWidth - 100;
-    const maxTop  = window.innerHeight - 100;
+    const maxLeft = layer.clientWidth - 100;
+    const maxTop  = layer.clientHeight - 100;
     newLeft = Math.max(-win.offsetWidth + 100, Math.min(newLeft, maxLeft));
     newTop  = Math.max(0, Math.min(newTop, maxTop));
     win.style.left = newLeft + 'px';
@@ -762,6 +756,34 @@ function makeWindowDraggable(win) {
   window.addEventListener('touchend', () => { dragging = false; });
 }
 
+/* ---------- Taskbar layout helpers ---------- */
+function getTaskbarInsets() {
+  const position = document.body.dataset.taskbarPosition || 'bottom';
+  if (position === 'top') return { top: 52, bottom: 0, left: 0, right: 0 };
+  if (position === 'left') return { top: 0, bottom: 0, left: 64, right: 0 };
+  if (position === 'right') return { top: 0, bottom: 0, left: 0, right: 64 };
+  return { top: 0, bottom: 52, left: 0, right: 0 };
+}
+
+function layoutDesktopIcons() {
+  const icons = Array.from(document.querySelectorAll('.desktop-icon'));
+  if (!icons.length) return;
+
+  const insets = getTaskbarInsets();
+  const iconStep = 104;
+  const columnWidth = 100;
+  const padding = 20;
+  const availableHeight = window.innerHeight - insets.top - insets.bottom - padding * 2;
+  const iconRows = Math.max(3, Math.floor(availableHeight / iconStep));
+  const startLeft = insets.left + padding;
+  const startTop = insets.top + padding;
+
+  icons.forEach((el, index) => {
+    el.style.top = (startTop + (index % iconRows) * iconStep) + 'px';
+    el.style.left = (startLeft + Math.floor(index / iconRows) * columnWidth) + 'px';
+  });
+}
+
 /* ---------- Drag support (Desktop Icons) ---------- */
 function makeIconDraggable(icon) {
   let dragging = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
@@ -780,8 +802,9 @@ function makeIconDraggable(icon) {
     const dy = clientY - startY;
     let newLeft = startLeft + dx;
     let newTop  = startTop  + dy;
-    newLeft = Math.max(0, Math.min(newLeft, window.innerWidth - 100));
-    newTop  = Math.max(0, Math.min(newTop, window.innerHeight - 150));
+    const insets = getTaskbarInsets();
+    newLeft = Math.max(insets.left, Math.min(newLeft, window.innerWidth - insets.right - 100));
+    newTop  = Math.max(insets.top, Math.min(newTop, window.innerHeight - insets.bottom - 100));
     icon.style.left = newLeft + 'px';
     icon.style.top  = newTop  + 'px';
   };
@@ -903,6 +926,7 @@ function initCVEditor() {
    Settings, wallpapers & cursors
    ========================================================== */
 const SETTINGS_KEY = 'jonathanOS.settings.v1';
+const TASKBAR_POSITIONS = ['bottom', 'top', 'left', 'right'];
 const DEFAULT_WALLPAPER_PREVIEW = 'radial-gradient(circle at 25% 30%, #2a163b 0%, transparent 55%), radial-gradient(circle at 75% 70%, #10223a 0%, transparent 50%), linear-gradient(160deg, #0d0a15 0%, #05040a 100%)';
 
 const WALLPAPERS = [
@@ -977,11 +1001,13 @@ function loadSettings() {
   const saved = parsed && typeof parsed === 'object' ? parsed : {};
   const wallpaper = saved.wallpaper && typeof saved.wallpaper === 'object' ? saved.wallpaper : {};
   const cursor = saved.cursor && typeof saved.cursor === 'object' ? saved.cursor : {};
+  const taskbar = saved.taskbar && typeof saved.taskbar === 'object' ? saved.taskbar : {};
 
   const wallpaperType = ['preset', 'color', 'image'].includes(wallpaper.type) ? wallpaper.type : 'preset';
   const cursorSize = Number(cursor.size);
   const cursorStyle = typeof cursor.style === 'string' &&
     Object.prototype.hasOwnProperty.call(CURSOR_THEMES, cursor.style) ? cursor.style : 'default';
+  const taskbarPosition = TASKBAR_POSITIONS.includes(taskbar.position) ? taskbar.position : 'bottom';
 
   return {
     wallpaper: {
@@ -994,6 +1020,9 @@ function loadSettings() {
       style: cursorStyle,
       size: [24, 32, 40].includes(cursorSize) ? cursorSize : 24,
       trail: !!cursor.trail
+    },
+    taskbar: {
+      position: taskbarPosition
     }
   };
 }
@@ -1025,6 +1054,10 @@ function wallpaperCssValue(wallpaper) {
     return `url("${wallpaper.src}")`;
   }
   return '';
+}
+
+function applyTaskbarSettings() {
+  document.body.dataset.taskbarPosition = osSettings.taskbar.position;
 }
 
 function applyWallpaperSettings() {
@@ -1073,7 +1106,7 @@ function buildCursorStyleCss(styleId, size) {
     html, body, body * { cursor: ${arrowUrl} ${hotspotX} ${hotspotY}, auto !important; }
     a, a *, button, button *, [role="button"], label, select,
     .desktop-icon, .desktop-icon *, .start-item, .taskbar-app, .swatch,
-    .wallpaper-option, .cursor-option, .settings-file, .boot-screen, .boot-skip,
+    .wallpaper-option, .cursor-option, .taskbar-position, .settings-file, .boot-screen, .boot-skip,
     input[type="range"], input[type="color"], input[type="file"],
     input[type="checkbox"] { cursor: ${ringUrl} ${center} ${center}, pointer !important; }
     input[type="text"], input[type="search"], input[type="email"], input[type="url"],
@@ -1191,6 +1224,7 @@ function initSettings() {
   const uploadInput = document.getElementById('wallpaper-upload');
   const sizeSelect = document.getElementById('cursor-size');
   const trailToggle = document.getElementById('cursor-trail');
+  const taskbarGrid = document.getElementById('taskbar-position-grid');
   if (!wallpaperGrid || !cursorGrid) return;
 
   clearTimeout(settingsStatusTimer);
@@ -1214,6 +1248,15 @@ function initSettings() {
     });
     if (sizeSelect) sizeSelect.value = String(osSettings.cursor.size);
     if (trailToggle) trailToggle.checked = !!osSettings.cursor.trail;
+  };
+
+  const refreshTaskbarUI = () => {
+    if (!taskbarGrid) return;
+    taskbarGrid.querySelectorAll('.taskbar-position').forEach((button) => {
+      const active = button.dataset.taskbarPosition === osSettings.taskbar.position;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
   };
 
   wallpaperGrid.innerHTML = '';
@@ -1376,8 +1419,29 @@ function initSettings() {
     });
   }
 
+  if (taskbarGrid) {
+    taskbarGrid.querySelectorAll('.taskbar-position').forEach((button) => {
+      button.addEventListener('click', () => {
+        const position = button.dataset.taskbarPosition;
+        if (!TASKBAR_POSITIONS.includes(position)) return;
+        osSettings.taskbar.position = position;
+        applyTaskbarSettings();
+        layoutDesktopIcons();
+        closeStartMenu();
+        closeClockWidget();
+        if (!saveSettings()) {
+          showSettingsStatus('Could not save taskbar position.', true);
+        } else {
+          showSettingsStatus('Taskbar moved to the ' + position + '.');
+        }
+        refreshTaskbarUI();
+      });
+    });
+  }
+
   refreshWallpaperUI();
   refreshCursorUI();
+  refreshTaskbarUI();
 }
 
 /* ==========================================================
@@ -1385,7 +1449,7 @@ function initSettings() {
    ========================================================== */
 const TERM_USER = 'jonathan';
 const TERM_HOST = 'jonathan-os';
-const TERM_KERNEL = '6.17.0-19-generic';
+const TERM_KERNEL = '7.0.0-48-generic';
 const TERM_SESSION_START = Date.now();
 
 const TERM_COMMANDS = [
@@ -1434,14 +1498,15 @@ Try these commands:
     'projects': { type: 'dir' }
   },
   '~/projects': {
-    'neon-dodge.txt': {
+    'moo-meadows.txt': {
       type: 'file',
-      content: `Neon Dodge — a Vibe Coded Car Game
-==================================
-A small Three.js driving game built for Jonathan OS. Dodge the traffic,
-collect points, and try to beat your best score.
+      content: `Moo Meadows — a Vibe Coded 3D Cow Simulator
+===========================================
+A small Three.js cow simulator built for Jonathan OS. Wander a sunny
+pasture as Bella the cow, munch glowing grass and golden clover, and
+moo-boost your way to a new meadow high score before sunset.
 
-Open it from the Start menu: 🏎️ Vibe Coded Car Game`
+Open it from the Start menu: 🐄 Vibe Coded 3D Cow Simulator`
     },
     'nemos.txt': {
       type: 'file',
@@ -1475,7 +1540,7 @@ const TERM_COW_THINK = String.raw`        o   ^__^
                 ||     ||`;
 
 function terminalUptime() {
-  const totalMinutes = 4 * 60 + 51 + Math.floor((Date.now() - TERM_SESSION_START) / 60000);
+  const totalMinutes = 3 * 60 + 17 + Math.floor((Date.now() - TERM_SESSION_START) / 60000);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
   return `${hours} hour${hours === 1 ? '' : 's'}, ${minutes} min${minutes === 1 ? '' : 's'}`;
@@ -1647,19 +1712,27 @@ function initTerminal() {
     info.textContent = [
       `${TERM_USER}@${TERM_HOST}`,
       '-'.repeat(TERM_USER.length + TERM_HOST.length + 1),
-      'OS: Jonathan OS 22.3 "Zena" x86_64',
+      'OS: Jonathan OS 27 x86_64',
       'Host: INTEL B75 Desktop',
       `Kernel: ${TERM_KERNEL}`,
       `Uptime: ${terminalUptime()}`,
-      'Packages: 2792 (dpkg)',
+      'Packages: 3730 (dpkg), 13 (flatpak-system), 7 (flatpak)',
       'Shell: bash 5.2.26',
-      'DE: Cinnamon 6.6.7',
+      'Display (H238): 1920x1080 in 24", 60 Hz [External]',
+      'DE: Cinnamon 6.8.7',
       'WM: Muffin (X11)',
+      'WM Theme: Mint-Y-Dark-Pink (Mint-Y)',
+      'Theme: Mint-Y-Dark-Pink [GTK2/3/4]',
+      'Icons: Yaru-magenta-dark [GTK2/3/4]',
+      'Font: Ubuntu (10pt) [GTK2/3/4]',
+      'Cursor: Bibata-Modern-Classic (24px)',
       'Terminal: Jonathan Terminal',
-      'CPU: Intel Core i3-3240 (4) @ 3.40 GHz',
-      'GPU: NVIDIA GeForce GTX 750',
-      'Memory: 4.15 GiB / 7.71 GiB (54%)',
-      'Disk (/): 572.85 GiB / 937.33 GiB (61%)',
+      'CPU: Intel(R) Core(TM) i3-3240 (4) @ 3.40 GHz',
+      'GPU: NVIDIA GeForce GTX 750 [Discrete]',
+      'Memory: 4.44 GiB / 7.71 GiB (58%)',
+      'Swap: 2.00 GiB / 2.00 GiB (100%)',
+      'Disk (/): 767.55 GiB / 937.33 GiB (82%) - ext4',
+      'Local IP (enp3s0): 192.168.0.107/24',
       'Locale: en_US.UTF-8'
     ].join('\n');
 
@@ -1811,7 +1884,7 @@ function initTerminal() {
 
       case 'uname':
         if (!args) printLine('Linux');
-        else if (args === '-a') printLine(`Linux ${TERM_HOST} ${TERM_KERNEL} #19-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux`);
+        else if (args === '-a') printLine(`Linux ${TERM_HOST} ${TERM_KERNEL} #48-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux`);
         else if (args === '-r') printLine(TERM_KERNEL);
         else if (args === '-n') printLine(TERM_HOST);
         else if (args === '-m') printLine('x86_64');
@@ -1906,7 +1979,7 @@ function initTerminal() {
   });
 
   updatePrompt();
-  printLine('Jonathan OS 22.3 "Zena" — bash 5.2.26', 'term-line--success');
+  printLine('Jonathan OS 27 — bash 5.2.26', 'term-line--success');
   printLine(`Welcome, ${TERM_USER}. This is a simulated Linux terminal running in your browser.`, 'term-line--muted');
   printLine("Type 'help' for a list of commands, or try 'fastfetch' and 'cowsay hello'.", 'term-line--muted');
   printLine('');
@@ -2147,9 +2220,9 @@ const BOOT_LOG_ENTRIES = [
   [8900, 'Started Bluetooth Service.'],
   [10200, 'Started CUPS Scheduler.'],
   [11500, 'Started Power Profiles daemon.'],
-  [12800, 'Mounted /home — 572.8 GiB used.'],
+  [12800, 'Mounted /home — 767.5 GiB used.'],
   [14100, 'Started Light Display Manager.'],
-  [15400, 'Loaded user preferences — wallpaper · cursor.'],
+  [15400, 'Loaded user preferences — wallpaper · cursor · taskbar.'],
   [16700, 'Started Cinnamon Session.'],
   [18000, 'Started Jonathan OS Desktop.'],
   [19300, 'Reached target Graphical Interface.']
@@ -2314,6 +2387,7 @@ function whenBootReady(callback) {
 
 applyWallpaperSettings();
 applyCursorSettings();
+applyTaskbarSettings();
 
 (function initBootSequence() {
   const screen = document.getElementById('boot-screen');
@@ -2325,12 +2399,7 @@ applyCursorSettings();
 /* ---------- Initialization & Setup ---------- */
 window.addEventListener('load', () => {
   // 1. Setup Desktop Icons
-  const iconStep = 104;
-  const iconRows = Math.max(3, Math.floor((window.innerHeight - 100) / iconStep));
-  document.querySelectorAll('.desktop-icon').forEach((el, index) => {
-    el.style.top = (24 + (index % iconRows) * iconStep) + 'px';
-    el.style.left = (24 + Math.floor(index / iconRows) * 100) + 'px';
-
+  document.querySelectorAll('.desktop-icon').forEach((el) => {
     makeIconDraggable(el);
 
     let wasDragged = false;
@@ -2344,6 +2413,7 @@ window.addEventListener('load', () => {
       }
     });
   });
+  layoutDesktopIcons();
 
   // 2. Setup Start Menu Items
   document.querySelectorAll('.start-item').forEach((el) => {
@@ -2364,44 +2434,20 @@ window.addEventListener('load', () => {
   whenBootReady(() => openApp(autoOpen));
 });
 
-/* ---------- 3D Car Game Logic (Vibe Coded) ---------- */
-const GAME_CARS = {
-  interceptor: {
-    id: 'interceptor', name: 'Interceptor', style: 'sedan',
-    color: 0x00ffff, emissive: 0x003c3c,
-    bodyWidth: 1.2, bodyHeight: 0.6, bodyLength: 2.5,
-    handling: 1, scoreRate: 1, startShields: 0
-  },
-  roadblock: {
-    id: 'roadblock', name: 'Roadblock', style: 'van',
-    color: 0xffb340, emissive: 0x4a2a00,
-    bodyWidth: 1.45, bodyHeight: 0.95, bodyLength: 2.9,
-    handling: 0.82, scoreRate: 0.95, startShields: 1
-  },
-  phantom: {
-    id: 'phantom', name: 'Phantom', style: 'racer',
-    color: 0xff3df5, emissive: 0x4a0044,
-    bodyWidth: 1.1, bodyHeight: 0.45, bodyLength: 2.65,
-    handling: 1.28, scoreRate: 1.12, startShields: 0
-  }
-};
+/* ---------- 3D Cow Simulator Logic (Vibe Coded) ---------- */
+const COW_BEST_KEY = 'moo_meadows_best';
+const COW_SOUND_KEY = 'moo_meadows_sound';
+const COW_RUN_SECONDS = 60;
+const COW_START = { x: 0, z: 3 };
+const COW_BOUNDS = { x: 37, z: 25 };
+const COW_TUFT_COUNT = 12;
+const COW_COMBO_WINDOW = 4;
+const COW_MOO_BOOST_TIME = 2.4;
+const COW_MOO_COOLDOWN = 5;
 
-const GAME_BEST_KEY = 'neon_dodge_best';
-const GAME_CAR_KEY = 'neon_dodge_car';
-const GAME_SOUND_KEY = 'neon_dodge_sound';
-const GAME_LANES = [-6, -3, 0, 3, 6];
-
-function getSavedCarId() {
+function getCowBestScore() {
   try {
-    const saved = localStorage.getItem(GAME_CAR_KEY);
-    if (saved && GAME_CARS[saved]) return saved;
-  } catch (err) { /* storage may be unavailable */ }
-  return 'interceptor';
-}
-
-function getBestScore() {
-  try {
-    const value = parseInt(localStorage.getItem(GAME_BEST_KEY) || '0', 10);
+    const value = parseInt(localStorage.getItem(COW_BEST_KEY) || '0', 10);
     return Number.isFinite(value) ? value : 0;
   } catch (err) {
     return 0;
@@ -2430,64 +2476,46 @@ function initGame() {
   const root = container.closest('.window') || document;
   const scoreEl = root.querySelector('#game-score');
   const bestEl = root.querySelector('#game-best');
+  const timeEl = root.querySelector('#game-time');
   const comboEl = root.querySelector('#game-combo');
   const comboBox = root.querySelector('#game-combo-box');
-  const shieldEl = root.querySelector('#game-shield');
-  const shieldCountEl = root.querySelector('#game-shield-count');
+  const mooEl = root.querySelector('#game-moo');
   const startEl = root.querySelector('#game-start');
   const pausedEl = root.querySelector('#game-paused');
   const gameOverEl = root.querySelector('#game-over');
   const finalScoreEl = root.querySelector('#final-score');
   const finalBestEl = root.querySelector('#final-best');
+  const finalGrassEl = root.querySelector('#final-grass');
   const finalComboEl = root.querySelector('#final-combo');
   const startBtn = root.querySelector('#start-game-btn');
   const restartBtn = root.querySelector('#restart-btn');
   const resumeBtn = root.querySelector('#resume-game-btn');
   const pauseBtn = root.querySelector('#game-pause-btn');
   const soundBtn = root.querySelector('#game-sound-btn');
+  const touchUp = root.querySelector('#touch-up');
+  const touchDown = root.querySelector('#touch-down');
   const touchLeft = root.querySelector('#touch-left');
   const touchRight = root.querySelector('#touch-right');
-  const carNameEl = root.querySelector('#selected-car-name');
-  const carCards = root.querySelectorAll('.car-card');
+  const touchMoo = root.querySelector('#touch-moo');
 
-  bestEl.textContent = String(getBestScore());
-  if (finalBestEl) finalBestEl.textContent = String(getBestScore());
-
-  function syncGarage() {
-    const selected = getSavedCarId();
-    carCards.forEach((card) => {
-      const isSelected = card.dataset.car === selected;
-      card.classList.toggle('is-selected', isSelected);
-      card.setAttribute('aria-pressed', String(isSelected));
-    });
-    if (carNameEl) carNameEl.textContent = GAME_CARS[selected].name;
-  }
-
-  carCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const id = card.dataset.car;
-      if (!GAME_CARS[id]) return;
-      try { localStorage.setItem(GAME_CAR_KEY, id); } catch (err) { /* storage may be unavailable */ }
-      syncGarage();
-      if (activeGame && activeGame.selectCar) activeGame.selectCar(id);
-    });
-  });
-
-  syncGarage();
+  const savedBest = getCowBestScore();
+  if (bestEl) bestEl.textContent = String(savedBest);
+  if (finalBestEl) finalBestEl.textContent = String(savedBest);
 
   const token = gameLoadToken;
 
   const bootGame = () => {
     if (token !== gameLoadToken || !document.body.contains(canvas)) return;
     try {
-      activeGame = startThreeJSGame({
-        canvas, container, scoreEl, bestEl, comboEl, comboBox, shieldEl, shieldCountEl,
-        startEl, pausedEl, gameOverEl, finalScoreEl, finalBestEl, finalComboEl,
-        startBtn, restartBtn, resumeBtn, pauseBtn, soundBtn, touchLeft, touchRight
+      activeGame = startThreeJSCowGame({
+        canvas, container, scoreEl, bestEl, timeEl, comboEl, comboBox, mooEl,
+        startEl, pausedEl, gameOverEl, finalScoreEl, finalBestEl, finalGrassEl, finalComboEl,
+        startBtn, restartBtn, resumeBtn, pauseBtn, soundBtn,
+        touchUp, touchDown, touchLeft, touchRight, touchMoo
       });
     } catch (err) {
-      console.error('Unable to start the 3D game:', err);
-      container.innerHTML = '<div class="game-error"><strong>WebGL unavailable</strong><p>This arcade game needs WebGL. Try a different browser or enable hardware acceleration.</p></div>';
+      console.error('Unable to start the 3D cow simulator:', err);
+      container.innerHTML = '<div class="game-error"><strong>Could not start Moo Meadows</strong><p>This vibe-coded 3D cow simulator needs WebGL. Try a different browser or enable hardware acceleration.</p></div>';
     }
   };
 
@@ -2501,98 +2529,705 @@ function initGame() {
   script.onload = bootGame;
   script.onerror = () => {
     if (token !== gameLoadToken) return;
-    container.innerHTML = '<div class="game-error"><strong>Could not load Three.js</strong><p>Check your internet connection and reopen the game.</p></div>';
+    container.innerHTML = '<div class="game-error"><strong>Could not load Three.js</strong><p>Check your internet connection and reopen Moo Meadows.</p></div>';
   };
   document.head.appendChild(script);
 }
 
-function startThreeJSGame(refs) {
+function startThreeJSCowGame(refs) {
   const {
-    canvas, container, scoreEl, bestEl, comboEl, comboBox, shieldEl, shieldCountEl,
-    startEl, pausedEl, gameOverEl, finalScoreEl, finalBestEl, finalComboEl,
-    startBtn, restartBtn, resumeBtn, pauseBtn, soundBtn, touchLeft, touchRight
+    canvas, container, scoreEl, bestEl, timeEl, comboEl, comboBox, mooEl,
+    startEl, pausedEl, gameOverEl, finalScoreEl, finalBestEl, finalGrassEl, finalComboEl,
+    startBtn, restartBtn, resumeBtn, pauseBtn, soundBtn,
+    touchUp, touchDown, touchLeft, touchRight, touchMoo
   } = refs;
 
   const gameWin = container.closest('.window');
+  const mooBox = mooEl ? mooEl.closest('.hud-item') : null;
+  const timeBox = timeEl ? timeEl.closest('.hud-item') : null;
   let destroyed = false;
   let state = 'menu'; // menu | playing | paused | over
-  let selectedSpec = GAME_CARS[getSavedCarId()];
 
-  // --- Renderer / Scene ---
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05030b);
-  scene.fog = new THREE.Fog(0x0b0912, 18, 62);
+  let cowX = COW_START.x;
+  let cowZ = COW_START.z;
+  let cowYaw = 0;
+  let cowModel = null;
+  let cowRefs = null;
 
-  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 300);
-  camera.position.set(0, 5.4, 10.5);
-  camera.lookAt(0, 0.8, -8);
-
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-  const road = new THREE.Mesh(
-    new THREE.PlaneGeometry(24, 170),
-    new THREE.MeshBasicMaterial({ color: 0x080512 })
-  );
-  road.rotation.x = -Math.PI / 2;
-  road.position.z = -55;
-  scene.add(road);
-
-  const gridHelper = new THREE.GridHelper(20, 20, 0xff00ff, 0x00ffff);
-  gridHelper.position.y = 0.012;
-  scene.add(gridHelper);
-
-  const pillarGeo = new THREE.BoxGeometry(0.45, 2.6, 0.45);
-  const leftPillarMat = new THREE.MeshBasicMaterial({ color: 0xff00ff });
-  const rightPillarMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
-  const pillars = [];
-  for (let i = 0; i < 7; i++) {
-    const z = 7 - i * 8;
-    const left = new THREE.Mesh(pillarGeo, leftPillarMat);
-    const right = new THREE.Mesh(pillarGeo, rightPillarMat);
-    left.position.set(-10.6, 1.3, z);
-    right.position.set(10.6, 1.3, z);
-    scene.add(left, right);
-    pillars.push(left, right);
-  }
-
-  scene.add(new THREE.AmbientLight(0x8899ff, 0.5));
-  const dirLight = new THREE.DirectionalLight(0xffffff, 0.75);
-  dirLight.position.set(4, 20, 10);
-  scene.add(dirLight);
-
-  // --- Player Car ---
-  let carX = 0;
-  let targetX = 0;
-  let carGroup = buildPlayerCar(selectedSpec);
-  carGroup.position.set(0, 0, 0);
-  scene.add(carGroup);
-
-  const carGlow = new THREE.PointLight(selectedSpec.color, 0.9, 9);
-  carGlow.position.set(0, 0.8, 0);
-  carGroup.add(carGlow);
-
-  // --- Game State ---
-  let speed = 0.3;
   let score = 0;
+  let grassEaten = 0;
   let combo = 1;
   let comboTimer = 0;
   let topCombo = 1;
-  let isGameOver = false;
-  let shieldCharges = selectedSpec.startShields;
-  let invulnTimer = 0;
-  const keys = { left: false, right: false };
-  const enemies = [];
-  const pickups = [];
-  let enemySpawnTimer = 0;
-  let pickupTimer = 4;
+  let timeLeft = COW_RUN_SECONDS;
+  let mooCooldown = 0;
+  let mooBoostTimer = 0;
+  let mouthGrassTimer = 0;
+  let walkPhase = 0;
   let lastFrame = 0;
-  let dragPointer = null;
+  let elapsed = 0;
 
-  // --- Sound (small synth, no assets) ---
+  const keys = { forward: false, backward: false, left: false, right: false };
+  const obstacles = [];
+  const clouds = [];
+  const tufts = [];
+  const particles = [];
+  const shockwaves = [];
+
+  // --- Renderer / Scene ---
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9dd7f2);
+  scene.fog = new THREE.Fog(0xc5e9f7, 58, 125);
+
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 220);
+  camera.position.set(0, 6.6, 13.5);
+  camera.lookAt(0, 2.0, 1.5);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  // --- Lighting ---
+  scene.add(new THREE.HemisphereLight(0xdaf4ff, 0x5d883c, 0.85));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+
+  const sunLight = new THREE.DirectionalLight(0xfff3d4, 0.95);
+  sunLight.position.set(-28, 38, 20);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.left = -48;
+  sunLight.shadow.camera.right = 48;
+  sunLight.shadow.camera.top = 46;
+  sunLight.shadow.camera.bottom = -46;
+  sunLight.shadow.camera.near = 1;
+  sunLight.shadow.camera.far = 110;
+  sunLight.shadow.bias = -0.0008;
+  scene.add(sunLight);
+
+  const sunDisc = new THREE.Mesh(
+    new THREE.SphereGeometry(4.5, 16, 12),
+    new THREE.MeshBasicMaterial({ color: 0xfff2a8 })
+  );
+  sunDisc.position.set(-46, 42, -78);
+  scene.add(sunDisc);
+
+  // --- Ground & meadow patches ---
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(220, 170),
+    new THREE.MeshLambertMaterial({ color: 0x7ec850 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const patchGeo = new THREE.CircleGeometry(1, 24);
+  const patchColors = [0x83d155, 0x74be49, 0x8bd85e, 0x6eb544];
+  const patchSpots = [
+    [-12, 6, 13, 0.8, 0], [16, -8, 11, 0.7, 1], [4, 16, 10, 0.6, 2],
+    [-22, -12, 9, 0.8, 3], [24, 12, 12, 0.7, 2], [-4, -16, 12, 0.6, 0],
+    [10, 4, 8, 0.9, 1], [-28, 2, 8, 0.7, 2]
+  ];
+  patchSpots.forEach(([x, z, sx, sz, ci]) => {
+    const patch = new THREE.Mesh(patchGeo, new THREE.MeshLambertMaterial({ color: patchColors[ci] }));
+    patch.rotation.x = -Math.PI / 2;
+    patch.position.set(x, 0.012, z);
+    patch.scale.set(sx, sz, 1);
+    patch.receiveShadow = true;
+    scene.add(patch);
+  });
+
+  const pathMat = new THREE.MeshLambertMaterial({ color: 0xd0ac70 });
+  const pathGeo = new THREE.CircleGeometry(1, 14);
+  for (let i = 0; i < 14; i++) {
+    const t = i / 13;
+    const px = (1 - t) * (1 - t) * 26.5 + 2 * (1 - t) * t * 12 + t * t * (-6);
+    const pz = (1 - t) * (1 - t) * (-15) + 2 * (1 - t) * t * (-8) + t * t * 15;
+    const piece = new THREE.Mesh(pathGeo, pathMat);
+    piece.rotation.x = -Math.PI / 2;
+    piece.position.set(px, 0.016, pz);
+    piece.scale.set(1.4 + (i % 3) * 0.25, 0.95 + (i % 2) * 0.2, 1);
+    piece.receiveShadow = true;
+    scene.add(piece);
+  }
+
+  // --- Distant hills ---
+  const hillMats = [
+    new THREE.MeshLambertMaterial({ color: 0x6fae57 }),
+    new THREE.MeshLambertMaterial({ color: 0x5c9b4b })
+  ];
+  const hillSpecs = [
+    [-70, -55, 26, 9, 0], [0, -78, 32, 10, 1], [68, -50, 24, 8, 0],
+    [86, 10, 22, 7, 1], [-86, 5, 24, 8, 0], [-65, 65, 28, 9, 1], [72, 62, 26, 8, 0]
+  ];
+  hillSpecs.forEach(([hx, hz, hr, hh, mi]) => {
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), hillMats[mi]);
+    hill.scale.set(hr, hh, hr * 0.8);
+    hill.position.set(hx, -1.5, hz);
+    scene.add(hill);
+  });
+
+  // --- Clouds ---
+  const cloudMat = new THREE.MeshLambertMaterial({
+    color: 0xffffff,
+    emissive: 0x8fa9bc,
+    emissiveIntensity: 0.3
+  });
+  const cloudGeo = new THREE.SphereGeometry(1, 10, 8);
+  const cloudSpecs = [
+    [-35, 22, -45, 1.5], [8, 26, -55, 1.8], [40, 21, -35, 1.3],
+    [-15, 24, -20, 1.2], [25, 25, 5, 1.4], [-45, 23, 20, 1.3]
+  ];
+  cloudSpecs.forEach(([cx, cy, cz, cs], idx) => {
+    const cloud = new THREE.Group();
+    [[0, 0, 0, 1.3], [-1.4, -0.2, 0.1, 0.95], [1.45, -0.15, -0.1, 1.0], [0.4, 0.45, 0, 0.85]].forEach(([dx, dy, dz, bs]) => {
+      const puff = new THREE.Mesh(cloudGeo, cloudMat);
+      puff.position.set(dx, dy, dz);
+      puff.scale.set(bs * 1.4, bs * 0.75, bs);
+      cloud.add(puff);
+    });
+    cloud.position.set(cx, cy, cz);
+    cloud.scale.setScalar(cs);
+    cloud.userData.speed = 0.35 + (idx % 3) * 0.22;
+    scene.add(cloud);
+    clouds.push(cloud);
+  });
+
+  // --- Fence around the pasture ---
+  (function buildFence() {
+    const wood = new THREE.MeshLambertMaterial({ color: 0x8b5a34 });
+    const woodDark = new THREE.MeshLambertMaterial({ color: 0x6f4526 });
+    const postGeo = new THREE.BoxGeometry(0.28, 1.5, 0.28);
+    const railXGeo = new THREE.BoxGeometry(80, 0.16, 0.14);
+    const railZGeo = new THREE.BoxGeometry(0.14, 0.16, 56);
+    const addPost = (x, z) => {
+      const post = new THREE.Mesh(postGeo, wood);
+      post.position.set(x, 0.75, z);
+      scene.add(post);
+    };
+    for (let x = -40; x <= 40; x += 5) { addPost(x, -28); addPost(x, 28); }
+    for (let z = -25; z <= 25; z += 5) { addPost(-40, z); addPost(40, z); }
+    [0.55, 1.15].forEach((y) => {
+      [-28, 28].forEach((z) => {
+        const rail = new THREE.Mesh(railXGeo, woodDark);
+        rail.position.set(0, y, z);
+        scene.add(rail);
+      });
+      [-40, 40].forEach((x) => {
+        const rail = new THREE.Mesh(railZGeo, woodDark);
+        rail.position.set(x, y, 0);
+        scene.add(rail);
+      });
+    });
+  })();
+
+  // --- Trees ---
+  const trunkGeo = new THREE.CylinderGeometry(0.26, 0.4, 2.6, 8);
+  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x7a5230 });
+  const leafGeo = new THREE.IcosahedronGeometry(1.35, 1);
+  const leafMats = [0x3f9142, 0x4fa64a, 0x367d3b].map((c) => new THREE.MeshLambertMaterial({ color: c }));
+  function makeTree(x, z, scale, background) {
+    const group = new THREE.Group();
+    const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+    trunk.position.y = 1.3;
+    trunk.castShadow = !background;
+    group.add(trunk);
+    const blobs = [
+      [0, 3.1, 0, 1.45],
+      [-1.05, 2.55, 0.2, 1.0],
+      [1.0, 2.7, -0.15, 1.05],
+      [0.15, 3.8, 0.1, 0.95]
+    ];
+    blobs.forEach(([bx, by, bz, bs], i) => {
+      const leaf = new THREE.Mesh(leafGeo, leafMats[(i + Math.abs(Math.round(x + z))) % leafMats.length]);
+      leaf.position.set(bx, by, bz);
+      leaf.scale.setScalar(bs);
+      leaf.castShadow = !background;
+      group.add(leaf);
+    });
+    group.position.set(x, 0, z);
+    group.scale.setScalar(scale);
+    group.rotation.y = x * 0.37 + z * 0.71;
+    scene.add(group);
+    if (!background) obstacles.push({ x, z, r: 1.0 * scale });
+  }
+  [
+    [-33, -20, 1.15], [-18, -21, 1.0], [8, -22, 1.15], [34.5, -4, 1.0],
+    [-34.5, -2.5, 1.05], [34, 17, 1.1], [-10, 22, 1.0], [15, 22, 1.1], [-8, -10, 1.25]
+  ].forEach(([x, z, s]) => makeTree(x, z, s, false));
+  [
+    [-48, 15, 1.4], [-50, -14, 1.6], [-38, -36, 1.3], [-16, -40, 1.5],
+    [12, -42, 1.4], [37, -37, 1.5], [50, -18, 1.4], [51, 12, 1.6],
+    [38, 38, 1.4], [14, 41, 1.5], [-15, 41, 1.4], [-40, 36, 1.6]
+  ].forEach(([x, z, s]) => makeTree(x, z, s, true));
+
+  // --- Rocks ---
+  const rockGeo = new THREE.DodecahedronGeometry(0.85, 0);
+  const rockMat = new THREE.MeshLambertMaterial({ color: 0x8e9387 });
+  [[16, 8, 1], [-13, 6, 1.05], [6, 16, 0.85], [25, 3, 0.95]].forEach(([x, z, s]) => {
+    const rock = new THREE.Mesh(rockGeo, rockMat);
+    rock.position.set(x, 0.38 * s, z);
+    rock.scale.set(s, s * 0.62, s * 0.9);
+    rock.rotation.set(0.2, x + z, 0.1);
+    rock.castShadow = true;
+    rock.receiveShadow = true;
+    scene.add(rock);
+    obstacles.push({ x, z, r: 0.8 * s });
+  });
+
+  // --- Barn ---
+  (function buildBarn() {
+    const group = new THREE.Group();
+    const wallMat = new THREE.MeshLambertMaterial({ color: 0xb64036 });
+    const roofMat = new THREE.MeshLambertMaterial({ color: 0x4a3f3a });
+    const trimMat = new THREE.MeshLambertMaterial({ color: 0xf4efe2 });
+    const doorMat = new THREE.MeshLambertMaterial({ color: 0x6b3c20 });
+    const darkMat = new THREE.MeshLambertMaterial({ color: 0x2c2520 });
+
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(10, 5.5, 8), wallMat);
+    walls.position.y = 2.75;
+    walls.castShadow = true;
+    walls.receiveShadow = true;
+    group.add(walls);
+
+    [[-5.02, -4.02], [5.02, -4.02], [-5.02, 4.02], [5.02, 4.02]].forEach(([x, z]) => {
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.25, 5.5, 0.25), trimMat);
+      trim.position.set(x, 2.75, z);
+      group.add(trim);
+    });
+
+    const roofAngle = Math.atan2(1.8, 5);
+    const roofLen = Math.sqrt(25 + 3.24) + 0.45;
+    [-1, 1].forEach((side) => {
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.28, 8.9), roofMat);
+      panel.position.set(side * 2.5, 6.4, 0);
+      panel.rotation.z = -side * roofAngle;
+      panel.castShadow = true;
+      group.add(panel);
+    });
+
+    const gableShape = new THREE.Shape();
+    gableShape.moveTo(-5, 0);
+    gableShape.lineTo(5, 0);
+    gableShape.lineTo(0, 1.8);
+    gableShape.closePath();
+    const gableGeo = new THREE.ShapeGeometry(gableShape);
+    const frontGable = new THREE.Mesh(gableGeo, wallMat);
+    frontGable.position.set(0, 5.5, 4.01);
+    group.add(frontGable);
+    const backGable = new THREE.Mesh(gableGeo, wallMat);
+    backGable.position.set(0, 5.5, -4.01);
+    backGable.rotation.y = Math.PI;
+    group.add(backGable);
+
+    const door = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.4, 0.14), doorMat);
+    door.position.set(0, 1.7, 4.06);
+    group.add(door);
+    [-1.55, 1.55].forEach((x) => {
+      const side = new THREE.Mesh(new THREE.BoxGeometry(0.22, 3.6, 0.16), trimMat);
+      side.position.set(x, 1.75, 4.07);
+      group.add(side);
+    });
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.22, 0.16), trimMat);
+    lintel.position.set(0, 3.6, 4.07);
+    group.add(lintel);
+    [-0.62, 0.62].forEach((rot) => {
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.7, 0.1), trimMat);
+      plank.position.set(0, 1.7, 4.16);
+      plank.rotation.z = rot;
+      group.add(plank);
+    });
+
+    const loftFrame = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 0.14), trimMat);
+    loftFrame.position.set(0, 4.65, 4.04);
+    group.add(loftFrame);
+    const loftGlass = new THREE.Mesh(new THREE.BoxGeometry(1.12, 1.12, 0.16), darkMat);
+    loftGlass.position.set(0, 4.65, 4.07);
+    group.add(loftGlass);
+
+    group.position.set(29, 0, -20);
+    group.rotation.y = -0.35;
+    scene.add(group);
+    obstacles.push({ x: 29, z: -20, r: 6.6 });
+  })();
+
+  // --- Hay bales near the barn ---
+  const hayMat = new THREE.MeshLambertMaterial({ color: 0xd9b24c });
+  [[21.5, -14.2, 0], [23.4, -12.8, 0.5], [21.9, -12.2, 0.9]].forEach(([x, z, ry]) => {
+    const bale = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.4, 12), hayMat);
+    bale.rotation.z = Math.PI / 2;
+    bale.rotation.y = ry;
+    bale.position.set(x, 0.75, z);
+    bale.castShadow = true;
+    bale.receiveShadow = true;
+    scene.add(bale);
+  });
+  obstacles.push({ x: 22.3, z: -13.2, r: 2.2 });
+
+  // --- Pond ---
+  const pondRim = new THREE.Mesh(
+    new THREE.CircleGeometry(5.6, 36),
+    new THREE.MeshLambertMaterial({ color: 0xc7b386 })
+  );
+  pondRim.rotation.x = -Math.PI / 2;
+  pondRim.scale.set(1.3, 0.85, 1);
+  pondRim.position.set(-27, 0.018, 12);
+  pondRim.receiveShadow = true;
+  scene.add(pondRim);
+
+  const pondMat = new THREE.MeshPhongMaterial({ color: 0x4aa8de, shininess: 110, specular: 0xbfe9ff });
+  const pond = new THREE.Mesh(new THREE.CircleGeometry(5, 36), pondMat);
+  pond.rotation.x = -Math.PI / 2;
+  pond.scale.set(1.3, 0.85, 1);
+  pond.position.set(-27, 0.03, 12);
+  scene.add(pond);
+
+  const lilyMat = new THREE.MeshLambertMaterial({ color: 0x4f9e45 });
+  [[-29, 10.5, 0.55], [-25, 13.2, 0.42], [-28.5, 13.4, 0.34]].forEach(([x, z, s]) => {
+    const pad = new THREE.Mesh(new THREE.CircleGeometry(1, 12), lilyMat);
+    pad.rotation.x = -Math.PI / 2;
+    pad.position.set(x, 0.04, z);
+    pad.scale.setScalar(s);
+    scene.add(pad);
+  });
+  obstacles.push({ x: -27, z: 12, r: 0, rx: 6.5, rz: 4.25 });
+
+  function isFreeSpot(x, z, margin) {
+    if (Math.abs(x) > COW_BOUNDS.x - margin || Math.abs(z) > COW_BOUNDS.z - margin) return false;
+    for (let i = 0; i < obstacles.length; i++) {
+      const o = obstacles[i];
+      if (o.rx) {
+        const dx = (x - o.x) / (o.rx + margin);
+        const dz = (z - o.z) / (o.rz + margin);
+        if (dx * dx + dz * dz < 1) return false;
+      } else {
+        const dx = x - o.x;
+        const dz = z - o.z;
+        const rr = o.r + margin;
+        if (dx * dx + dz * dz < rr * rr) return false;
+      }
+    }
+    return true;
+  }
+
+  function canCowStand(x, z) {
+    if (Math.abs(x) > COW_BOUNDS.x || Math.abs(z) > COW_BOUNDS.z) return false;
+    for (let i = 0; i < obstacles.length; i++) {
+      const o = obstacles[i];
+      if (o.rx) {
+        const dx = (x - o.x) / (o.rx + 0.9);
+        const dz = (z - o.z) / (o.rz + 0.9);
+        if (dx * dx + dz * dz < 1) return false;
+      } else {
+        const dx = x - o.x;
+        const dz = z - o.z;
+        const rr = o.r + 0.9;
+        if (dx * dx + dz * dz < rr * rr) return false;
+      }
+    }
+    return true;
+  }
+
+  // --- Ambient grass & wildflowers ---
+  const ambientGrassGeo = new THREE.ConeGeometry(0.12, 0.5, 4);
+  const ambientGrassMat = new THREE.MeshLambertMaterial({ color: 0x3f9a3c });
+  for (let i = 0; i < 28; i++) {
+    let x = 0;
+    let z = 0;
+    for (let tries = 0; tries < 30; tries++) {
+      x = (Math.random() * 2 - 1) * 35;
+      z = (Math.random() * 2 - 1) * 23;
+      if (isFreeSpot(x, z, 1)) break;
+    }
+    const clump = new THREE.Group();
+    for (let j = 0; j < 3; j++) {
+      const blade = new THREE.Mesh(ambientGrassGeo, ambientGrassMat);
+      blade.position.set((j - 1) * 0.14, 0.25, (j % 2 ? 0.1 : -0.08));
+      blade.rotation.z = (j - 1) * 0.25;
+      clump.add(blade);
+    }
+    clump.position.set(x, 0, z);
+    scene.add(clump);
+  }
+
+  const flowerStemGeo = new THREE.CylinderGeometry(0.025, 0.03, 0.45, 5);
+  const flowerStemMat = new THREE.MeshLambertMaterial({ color: 0x4a9c47 });
+  const flowerHeadGeo = new THREE.SphereGeometry(0.11, 6, 5);
+  const flowerMats = [0xfff1a8, 0xffffff, 0xffb7d5, 0xc9b6ff, 0xffd166]
+    .map((c) => new THREE.MeshLambertMaterial({ color: c }));
+  for (let i = 0; i < 16; i++) {
+    let x = 0;
+    let z = 0;
+    for (let tries = 0; tries < 30; tries++) {
+      x = (Math.random() * 2 - 1) * 34;
+      z = (Math.random() * 2 - 1) * 22;
+      if (isFreeSpot(x, z, 1)) break;
+    }
+    const stem = new THREE.Mesh(flowerStemGeo, flowerStemMat);
+    stem.position.set(x, 0.22, z);
+    scene.add(stem);
+    const head = new THREE.Mesh(flowerHeadGeo, flowerMats[i % flowerMats.length]);
+    head.position.set(x, 0.48, z);
+    scene.add(head);
+  }
+
+  // --- Collectible glowing grass tufts ---
+  const tuftBladeGeo = new THREE.ConeGeometry(0.15, 0.9, 4);
+  const tuftHaloGeo = new THREE.CircleGeometry(0.95, 20);
+  const tuftBlossomGeo = new THREE.SphereGeometry(0.14, 8, 6);
+  const tuftGreenMats = {
+    blade: new THREE.MeshLambertMaterial({ color: 0x6fe65d, emissive: 0x1d6b12, emissiveIntensity: 0.65 }),
+    halo: new THREE.MeshBasicMaterial({ color: 0x8dff73, transparent: true, opacity: 0.22, depthWrite: false }),
+    blossom: new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x99aaff, emissiveIntensity: 0.4 })
+  };
+  const tuftGoldMats = {
+    blade: new THREE.MeshLambertMaterial({ color: 0xffd84a, emissive: 0x8a5200, emissiveIntensity: 0.8 }),
+    halo: new THREE.MeshBasicMaterial({ color: 0xffe57a, transparent: true, opacity: 0.25, depthWrite: false }),
+    blossom: new THREE.MeshLambertMaterial({ color: 0xfff6c2, emissive: 0xffcc44, emissiveIntensity: 0.6 })
+  };
+
+  function setTuftType(tuftGroup, golden) {
+    const mats = golden ? tuftGoldMats : tuftGreenMats;
+    tuftGroup.userData.golden = golden;
+    tuftGroup.userData.blades.forEach((blade) => { blade.material = mats.blade; });
+    tuftGroup.userData.halo.material = mats.halo;
+    tuftGroup.userData.blossoms.forEach((blossom) => { blossom.material = mats.blossom; });
+    tuftGroup.scale.setScalar(golden ? 1.16 : 1);
+  }
+
+  function makeTuft(golden) {
+    const group = new THREE.Group();
+    const mats = golden ? tuftGoldMats : tuftGreenMats;
+    const blades = [];
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2;
+      const blade = new THREE.Mesh(tuftBladeGeo, mats.blade);
+      const radius = i === 0 ? 0 : 0.28;
+      blade.position.set(Math.cos(angle) * radius, 0.5, Math.sin(angle) * radius);
+      if (i > 0) {
+        blade.rotation.z = Math.cos(angle) * 0.35;
+        blade.rotation.x = Math.sin(angle) * 0.35;
+      }
+      blade.scale.y = 0.85 + (i % 2) * 0.25;
+      blades.push(blade);
+      group.add(blade);
+    }
+    const halo = new THREE.Mesh(tuftHaloGeo, mats.halo);
+    halo.rotation.x = -Math.PI / 2;
+    halo.position.y = 0.035;
+    group.add(halo);
+    const blossomA = new THREE.Mesh(tuftBlossomGeo, mats.blossom);
+    blossomA.position.set(0.05, 1.05, 0.02);
+    group.add(blossomA);
+    const blossomB = new THREE.Mesh(tuftBlossomGeo, mats.blossom);
+    blossomB.position.set(-0.25, 0.8, 0.18);
+    blossomB.scale.setScalar(0.8);
+    group.add(blossomB);
+    group.userData = { golden, blades, halo, blossoms: [blossomA, blossomB] };
+    group.scale.setScalar(golden ? 1.16 : 1);
+    return group;
+  }
+
+  for (let i = 0; i < COW_TUFT_COUNT; i++) {
+    const mesh = makeTuft(false);
+    scene.add(mesh);
+    tufts.push({ mesh, phase: Math.random() * Math.PI * 2 });
+  }
+
+  function findFreeTuftSpot(minDistFromCow, ignoreMesh) {
+    for (let tries = 0; tries < 90; tries++) {
+      const x = (Math.random() * 2 - 1) * (COW_BOUNDS.x - 4);
+      const z = (Math.random() * 2 - 1) * (COW_BOUNDS.z - 4);
+      if (!isFreeSpot(x, z, 1.5)) continue;
+      if (minDistFromCow > 0) {
+        const dcx = x - cowX;
+        const dcz = z - cowZ;
+        if (dcx * dcx + dcz * dcz < minDistFromCow * minDistFromCow) continue;
+      }
+      let closeToTuft = false;
+      for (let j = 0; j < tufts.length; j++) {
+        const other = tufts[j].mesh;
+        if (other === ignoreMesh) continue;
+        const ox = other.position.x - x;
+        const oz = other.position.z - z;
+        if (ox * ox + oz * oz < 16) {
+          closeToTuft = true;
+          break;
+        }
+      }
+      if (closeToTuft) continue;
+      return { x, z };
+    }
+    for (let tries = 0; tries < 40; tries++) {
+      const x = (Math.random() * 2 - 1) * (COW_BOUNDS.x - 4);
+      const z = (Math.random() * 2 - 1) * (COW_BOUNDS.z - 4);
+      if (isFreeSpot(x, z, 1.5)) return { x, z };
+    }
+    return { x: 0, z: -6 };
+  }
+
+  function respawnTuft(tuft, minDistFromCow) {
+    const spot = findFreeTuftSpot(minDistFromCow, tuft.mesh);
+    tuft.mesh.position.set(spot.x, 0, spot.z);
+    tuft.phase = Math.random() * Math.PI * 2;
+    setTuftType(tuft.mesh, Math.random() < 0.18);
+    tuft.mesh.visible = true;
+  }
+
+  // --- Build Bella the cow ---
+  (function buildCow() {
+    const cow = new THREE.Group();
+    const whiteMat = new THREE.MeshLambertMaterial({ color: 0xf7f2e6 });
+    const blackMat = new THREE.MeshLambertMaterial({ color: 0x24242c });
+    const pinkMat = new THREE.MeshLambertMaterial({ color: 0xf4a6b8 });
+    const hornMat = new THREE.MeshLambertMaterial({ color: 0xf1dfae });
+    const hoofMat = new THREE.MeshLambertMaterial({ color: 0x2c2620 });
+
+    const body = new THREE.Mesh(new THREE.SphereGeometry(1.05, 16, 12), whiteMat);
+    body.scale.set(1.0, 1.0, 1.5);
+    body.position.y = 2.1;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    cow.add(body);
+
+    const spotGeo = new THREE.SphereGeometry(0.5, 9, 7);
+    const addSpot = (x, y, z, sx, sy, sz, parent) => {
+      const spot = new THREE.Mesh(spotGeo, blackMat);
+      spot.position.set(x, y, z);
+      spot.scale.set(sx, sy, sz);
+      parent.add(spot);
+    };
+    addSpot(-1.0, 2.15, 0.2, 0.22, 0.95, 1.35, cow);
+    addSpot(-0.94, 2.1, 0.72, 0.16, 0.62, 0.72, cow);
+    addSpot(1.02, 2.2, -0.4, 0.22, 0.88, 1.2, cow);
+    addSpot(0.91, 1.9, 0.75, 0.16, 0.55, 0.7, cow);
+    addSpot(0.1, 3.1, 0.35, 0.95, 0.15, 1.15, cow);
+    addSpot(-0.35, 2.91, -0.8, 0.55, 0.14, 0.7, cow);
+
+    const neck = new THREE.Mesh(new THREE.SphereGeometry(0.72, 12, 10), whiteMat);
+    neck.scale.set(0.9, 0.85, 1.15);
+    neck.position.set(0, 2.7, -1.45);
+    neck.castShadow = true;
+    cow.add(neck);
+
+    const head = new THREE.Group();
+    head.position.set(0, 2.82, -1.78);
+    cow.add(head);
+
+    const headBall = new THREE.Mesh(new THREE.SphereGeometry(0.62, 14, 11), whiteMat);
+    headBall.scale.set(0.95, 0.95, 1.0);
+    headBall.castShadow = true;
+    head.add(headBall);
+    addSpot(0.55, 0.1, 0.02, 0.14, 0.55, 0.75, head);
+
+    const snout = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 9), pinkMat);
+    snout.scale.set(1.0, 0.68, 0.72);
+    snout.position.set(0, -0.16, -0.62);
+    head.add(snout);
+
+    const nostrilGeo = new THREE.SphereGeometry(0.07, 6, 5);
+    [-0.19, 0.19].forEach((x) => {
+      const nostril = new THREE.Mesh(nostrilGeo, blackMat);
+      nostril.position.set(x, -0.12, -0.97);
+      nostril.scale.set(1, 0.8, 0.6);
+      head.add(nostril);
+    });
+
+    const eyeGeo = new THREE.SphereGeometry(0.11, 8, 6);
+    const glintGeo = new THREE.SphereGeometry(0.035, 5, 4);
+    const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    [-1, 1].forEach((side) => {
+      const eye = new THREE.Mesh(eyeGeo, blackMat);
+      eye.position.set(side * 0.29, 0.18, -0.52);
+      head.add(eye);
+      const glint = new THREE.Mesh(glintGeo, glintMat);
+      glint.position.set(side * 0.27, 0.22, -0.6);
+      head.add(glint);
+    });
+
+    const ears = [];
+    const earGeo = new THREE.SphereGeometry(0.25, 8, 6);
+    [-1, 1].forEach((side) => {
+      const ear = new THREE.Mesh(earGeo, whiteMat);
+      ear.scale.set(0.95, 0.35, 0.65);
+      ear.position.set(side * 0.62, 0.32, 0.02);
+      ear.rotation.z = side * 0.35;
+      head.add(ear);
+      const inner = new THREE.Mesh(earGeo, pinkMat);
+      inner.scale.set(0.72, 0.55, 0.55);
+      inner.position.set(side * 0.66, 0.32, -0.04);
+      inner.rotation.z = side * 0.35;
+      head.add(inner);
+      ears.push(ear);
+    });
+
+    const hornGeo = new THREE.ConeGeometry(0.11, 0.42, 6);
+    [-1, 1].forEach((side) => {
+      const horn = new THREE.Mesh(hornGeo, hornMat);
+      horn.position.set(side * 0.3, 0.6, -0.08);
+      horn.rotation.z = -side * 0.22;
+      head.add(horn);
+    });
+
+    const mouthGrass = new THREE.Group();
+    const mouthBladeMat = new THREE.MeshLambertMaterial({ color: 0x5ecf4a, emissive: 0x164d0a, emissiveIntensity: 0.5 });
+    const mouthBladeGeo = new THREE.ConeGeometry(0.05, 0.45, 4);
+    [-0.08, 0.03, 0.1].forEach((x, i) => {
+      const blade = new THREE.Mesh(mouthBladeGeo, mouthBladeMat);
+      blade.position.set(x, -0.31, -0.92);
+      blade.rotation.z = (i - 1) * 0.35;
+      blade.rotation.x = -0.4;
+      mouthGrass.add(blade);
+    });
+    mouthGrass.visible = false;
+    head.add(mouthGrass);
+
+    const tail = new THREE.Group();
+    tail.position.set(0, 2.55, 1.48);
+    cow.add(tail);
+    const tailStick = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.08, 1.25, 6), whiteMat);
+    tailStick.position.y = -0.55;
+    tail.add(tailStick);
+    const tailTuft = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), blackMat);
+    tailTuft.scale.set(0.75, 1.25, 0.75);
+    tailTuft.position.y = -1.22;
+    tail.add(tailTuft);
+    tail.rotation.x = -0.4;
+
+    const legs = [];
+    const legGeo = new THREE.CylinderGeometry(0.17, 0.15, 1.25, 8);
+    const hoofGeo = new THREE.BoxGeometry(0.38, 0.2, 0.44);
+    [[-0.58, -0.85, 0], [0.58, -0.85, Math.PI], [-0.58, 0.82, Math.PI], [0.58, 0.82, 0]].forEach(([x, z, phase]) => {
+      const leg = new THREE.Group();
+      leg.position.set(x, 1.45, z);
+      const upper = new THREE.Mesh(legGeo, whiteMat);
+      upper.position.y = -0.62;
+      upper.castShadow = true;
+      leg.add(upper);
+      const hoof = new THREE.Mesh(hoofGeo, hoofMat);
+      hoof.position.y = -1.35;
+      leg.add(hoof);
+      leg.userData.phase = phase;
+      cow.add(leg);
+      legs.push(leg);
+    });
+
+    const udder = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), pinkMat);
+    udder.scale.set(1.25, 0.85, 1.0);
+    udder.position.set(0, 1.28, 0.7);
+    cow.add(udder);
+
+    cow.position.set(cowX, 0, cowZ);
+    cow.rotation.y = cowYaw;
+    scene.add(cow);
+    cowModel = cow;
+    cowRefs = { legs, head, tail, ears, mouthGrass };
+  })();
+
+  // --- Audio (small WebAudio synth, no assets) ---
   let audioCtx = null;
   let soundEnabled = true;
-  try { soundEnabled = localStorage.getItem(GAME_SOUND_KEY) !== 'off'; } catch (err) { /* default on */ }
+  try { soundEnabled = localStorage.getItem(COW_SOUND_KEY) !== 'off'; } catch (err) { /* default on */ }
 
   function updateSoundButton() {
     if (!soundBtn) return;
@@ -2613,7 +3248,7 @@ function startThreeJSGame(refs) {
     } catch (err) { /* audio is optional */ }
   }
 
-  function tone(freq, duration, type, gain, slideTo) {
+  function playTone(freq, duration, type, gain, slideTo) {
     if (!soundEnabled || !audioCtx) return;
     try {
       const now = audioCtx.currentTime;
@@ -2630,185 +3265,86 @@ function startThreeJSGame(refs) {
     } catch (err) { /* audio is optional */ }
   }
 
-  // --- Helpers ---
-  function clamp(value, min, max) {
-    return Math.max(min, Math.min(max, value));
+  function playMooSound() {
+    if (!soundEnabled || !audioCtx) return;
+    try {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const sub = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const amp = audioCtx.createGain();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(700, now);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(155, now);
+      osc.frequency.linearRampToValueAtTime(210, now + 0.12);
+      osc.frequency.linearRampToValueAtTime(105, now + 0.72);
+      sub.type = 'triangle';
+      sub.frequency.setValueAtTime(77, now);
+      sub.frequency.linearRampToValueAtTime(53, now + 0.72);
+      amp.gain.setValueAtTime(0.0001, now);
+      amp.gain.linearRampToValueAtTime(0.075, now + 0.06);
+      amp.gain.setValueAtTime(0.065, now + 0.45);
+      amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+      osc.connect(filter);
+      sub.connect(filter);
+      filter.connect(amp).connect(audioCtx.destination);
+      osc.start(now);
+      sub.start(now);
+      osc.stop(now + 0.85);
+      sub.stop(now + 0.85);
+    } catch (err) { /* audio is optional */ }
   }
 
-  function makeWheel(x, z, radius) {
-    const geo = new THREE.CylinderGeometry(radius, radius, 0.24, 16);
-    geo.rotateZ(Math.PI / 2);
-    const wheel = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ color: 0x101018, shininess: 35 }));
-    wheel.position.set(x, radius, z);
-    return wheel;
+  function playMunchSound(golden) {
+    playTone(golden ? 620 : 250, 0.08, 'square', 0.026, golden ? 920 : 150);
+    setTimeout(() => {
+      playTone(golden ? 780 : 210, 0.07, 'triangle', 0.02, golden ? 1080 : 135);
+    }, 70);
   }
 
-  function buildPlayerCar(spec) {
-    const group = new THREE.Group();
-    const width = spec.bodyWidth;
-    const height = spec.bodyHeight;
-    const length = spec.bodyLength;
-    const bodyMat = new THREE.MeshPhongMaterial({
-      color: spec.color,
-      emissive: spec.emissive,
-      emissiveIntensity: 0.75,
-      shininess: 120
+  function playStartJingle() {
+    [523, 659, 784].forEach((freq, i) => {
+      setTimeout(() => playTone(freq, 0.12, 'triangle', 0.025), i * 90);
     });
-    const darkMat = new THREE.MeshPhongMaterial({ color: 0x15151f, shininess: 55 });
-    const glassMat = new THREE.MeshPhongMaterial({ color: 0x0b2330, emissive: 0x06202a, shininess: 130 });
-
-    if (spec.style === 'van') {
-      const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, length), bodyMat);
-      body.position.y = height / 2 + 0.18;
-      group.add(body);
-
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(width * 0.88, height * 0.54, length * 0.4), glassMat);
-      cabin.position.set(0, height + 0.11, -0.42);
-      group.add(cabin);
-
-      const roof = new THREE.Mesh(new THREE.BoxGeometry(width * 0.96, 0.12, length * 0.94), new THREE.MeshPhongMaterial({ color: 0x2a2018, shininess: 40 }));
-      roof.position.set(0, height + 0.42, 0.08);
-      group.add(roof);
-
-      const bumper = new THREE.Mesh(new THREE.BoxGeometry(width * 1.05, 0.2, 0.18), darkMat);
-      bumper.position.set(0, 0.28, -length / 2 - 0.04);
-      group.add(bumper);
-    } else if (spec.style === 'racer') {
-      const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, length), bodyMat);
-      body.position.y = height / 2 + 0.18;
-      group.add(body);
-
-      const nose = new THREE.Mesh(new THREE.BoxGeometry(width * 0.68, height * 0.45, length * 0.3), bodyMat);
-      nose.position.set(0, height / 2 + 0.16, -length / 2 - 0.2);
-      group.add(nose);
-
-      const cockpit = new THREE.Mesh(new THREE.BoxGeometry(width * 0.68, height * 0.62, length * 0.38), glassMat);
-      cockpit.position.set(0, height + 0.13, 0.05);
-      group.add(cockpit);
-
-      const spoilerWing = new THREE.Mesh(new THREE.BoxGeometry(width * 1.15, 0.08, 0.34), darkMat);
-      spoilerWing.position.set(0, height + 0.35, length / 2 - 0.05);
-      group.add(spoilerWing);
-      [-1, 1].forEach((side) => {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.32, 0.07), darkMat);
-        post.position.set(side * width * 0.4, height + 0.18, length / 2 - 0.05);
-        group.add(post);
-      });
-    } else {
-      const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, length), bodyMat);
-      body.position.y = height / 2 + 0.18;
-      group.add(body);
-
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(width * 0.76, height * 0.62, length * 0.46), glassMat);
-      cabin.position.set(0, height + 0.1, -0.08);
-      group.add(cabin);
-
-      const hoodStripe = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.03, length * 0.7), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-      hoodStripe.position.set(0, height + 0.2, -0.12);
-      group.add(hoodStripe);
-    }
-
-    const wheelRadius = spec.style === 'van' ? 0.34 : 0.3;
-    const wheelX = width / 2 + 0.02;
-    const wheelZ = length * 0.31;
-    group.add(makeWheel(-wheelX, wheelZ, wheelRadius));
-    group.add(makeWheel(wheelX, wheelZ, wheelRadius));
-    group.add(makeWheel(-wheelX, -wheelZ, wheelRadius));
-    group.add(makeWheel(wheelX, -wheelZ, wheelRadius));
-
-    const lightGeo = new THREE.BoxGeometry(0.28, 0.1, 0.08);
-    const headMat = new THREE.MeshBasicMaterial({ color: 0xfff6c8 });
-    const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2244 });
-    [-1, 1].forEach((side) => {
-      const head = new THREE.Mesh(lightGeo, headMat);
-      head.position.set(side * width * 0.32, 0.5, -length / 2 - 0.04);
-      group.add(head);
-      const tail = new THREE.Mesh(lightGeo, tailMat);
-      tail.position.set(side * width * 0.32, 0.48, length / 2 + 0.04);
-      group.add(tail);
-    });
-
-    const underglow = new THREE.Mesh(
-      new THREE.PlaneGeometry(width * 1.7, length * 1.25),
-      new THREE.MeshBasicMaterial({
-        color: spec.color,
-        transparent: true,
-        opacity: 0.2,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
-    underglow.rotation.x = -Math.PI / 2;
-    underglow.position.y = 0.025;
-    group.add(underglow);
-
-    return group;
   }
 
-  const ENEMY_KINDS = [
-    { width: 1.15, height: 0.55, length: 2.4, style: 'sedan' },
-    { width: 1.4, height: 0.82, length: 2.75, style: 'van' },
-    { width: 1.05, height: 0.42, length: 2.15, style: 'racer' }
-  ];
-  const ENEMY_COLORS = [0xff0055, 0xffaa00, 0xff00ff, 0x8cff00];
-
-  function buildTrafficCar(kind, color) {
-    const group = new THREE.Group();
-    const bodyMat = new THREE.MeshPhongMaterial({
-      color,
-      emissive: color,
-      emissiveIntensity: 0.32,
-      shininess: 80
+  function playEndJingle() {
+    [392, 330, 262].forEach((freq, i) => {
+      setTimeout(() => playTone(freq, 0.18, 'triangle', 0.025), i * 120);
     });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(kind.width, kind.height, kind.length), bodyMat);
-    body.position.y = kind.height / 2 + 0.22;
-    group.add(body);
-
-    const cabin = new THREE.Mesh(
-      new THREE.BoxGeometry(kind.width * 0.72, kind.height * 0.55, kind.length * 0.46),
-      new THREE.MeshPhongMaterial({ color: 0x090b14, shininess: 90 })
-    );
-    cabin.position.set(0, kind.height + 0.2, 0.1);
-    group.add(cabin);
-
-    const wheelX = kind.width / 2 + 0.01;
-    const wheelZ = kind.length * 0.3;
-    group.add(makeWheel(-wheelX, wheelZ, 0.29));
-    group.add(makeWheel(wheelX, wheelZ, 0.29));
-    group.add(makeWheel(-wheelX, -wheelZ, 0.29));
-    group.add(makeWheel(wheelX, -wheelZ, 0.29));
-
-    const lightGeo = new THREE.BoxGeometry(0.26, 0.09, 0.07);
-    const headMat = new THREE.MeshBasicMaterial({ color: 0xfff0b0 });
-    [-1, 1].forEach((side) => {
-      const light = new THREE.Mesh(lightGeo, headMat);
-      light.position.set(side * kind.width * 0.3, 0.48, kind.length / 2 + 0.04);
-      group.add(light);
-    });
-
-    group.userData = {
-      width: kind.width,
-      length: kind.length,
-      lane: 0,
-      resolved: false
-    };
-    return group;
   }
 
-  // --- HUD ---
+  // --- HUD & overlays ---
   function updateScoreHud() {
-    scoreEl.textContent = String(Math.floor(score));
+    if (scoreEl) scoreEl.textContent = String(Math.floor(score));
   }
 
   function updateComboHud() {
-    comboEl.textContent = 'x' + combo;
-    comboBox.classList.toggle('combo-hot', combo > 1);
-    topCombo = Math.max(topCombo, combo);
+    if (comboEl) comboEl.textContent = 'x' + combo;
+    if (comboBox) comboBox.classList.toggle('combo-hot', combo > 1);
   }
 
-  function updateShieldHud() {
-    shieldCountEl.textContent = shieldCharges > 0 ? String(shieldCharges) : '–';
-    shieldEl.classList.toggle('armed', shieldCharges > 0);
+  function updateTimeHud() {
+    const secs = Math.max(0, Math.ceil(timeLeft));
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    if (timeEl) timeEl.textContent = m + ':' + String(s).padStart(2, '0');
+    if (timeBox) timeBox.classList.toggle('urgent', state === 'playing' && timeLeft <= 10 && timeLeft > 0);
+  }
+
+  function updateMooHud() {
+    if (!mooEl) return;
+    let label = 'Ready';
+    let cooling = false;
+    if (mooBoostTimer > 0) {
+      label = 'Boost';
+    } else if (mooCooldown > 0) {
+      label = Math.ceil(mooCooldown) + 's';
+      cooling = true;
+    }
+    mooEl.textContent = label;
+    if (mooBox) mooBox.classList.toggle('cooling', cooling);
   }
 
   function updatePauseButton() {
@@ -2831,110 +3367,253 @@ function startThreeJSGame(refs) {
     if (el) el.style.display = visible ? 'flex' : 'none';
   }
 
-  function renderIdleFrame() {
-    if (destroyed) return;
-    renderer.render(scene, camera);
-  }
+  // --- Particles, shockwaves & grass tufts ---
+  const particleGeo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
+  const particleGreenMat = new THREE.MeshBasicMaterial({ color: 0x8cff6b });
+  const particleGoldMat = new THREE.MeshBasicMaterial({ color: 0xffe26b });
 
-  // --- Spawning ---
-  function spawnEnemy() {
-    const freeLanes = GAME_LANES.filter((lane) => !enemies.some((enemy) =>
-      enemy.userData.lane === lane && enemy.position.z < -38
-    ));
-    if (!freeLanes.length) return;
-
-    const lane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
-    const kind = ENEMY_KINDS[Math.floor(Math.random() * ENEMY_KINDS.length)];
-    const color = ENEMY_COLORS[Math.floor(Math.random() * ENEMY_COLORS.length)];
-    const enemy = buildTrafficCar(kind, color);
-    enemy.position.set(lane, 0, -58 - Math.random() * 10);
-    enemy.userData.lane = lane;
-    scene.add(enemy);
-    enemies.push(enemy);
-  }
-
-  function spawnPickup() {
-    const type = Math.random() < 0.55 ? 'shield' : 'gem';
-    const lane = GAME_LANES[Math.floor(Math.random() * GAME_LANES.length)];
-    const group = new THREE.Group();
-
-    if (type === 'shield') {
-      const core = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.38, 0),
-        new THREE.MeshBasicMaterial({ color: 0x72f9ff })
-      );
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(0.62, 0.045, 8, 26),
-        new THREE.MeshBasicMaterial({ color: 0xb8ffff })
-      );
-      ring.rotation.x = Math.PI / 2;
-      group.add(core, ring);
-    } else {
-      const gem = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.48, 0),
-        new THREE.MeshPhongMaterial({ color: 0xffd166, emissive: 0xaa6b00, emissiveIntensity: 0.8, shininess: 120 })
-      );
-      gem.scale.y = 1.35;
-      group.add(gem);
-    }
-
-    group.position.set(lane, 1.1, -52);
-    scene.add(group);
-    pickups.push({ mesh: group, type, baseY: 1.1, phase: Math.random() * Math.PI * 2 });
-  }
-
-  // --- Run lifecycle ---
-  function clearObjects(list) {
-    for (let i = list.length - 1; i >= 0; i--) {
-      scene.remove(list[i]);
-      disposeObject(list[i]);
-      list.splice(i, 1);
+  function spawnBurst(x, z, golden, count) {
+    const total = count || 8;
+    for (let i = 0; i < total; i++) {
+      const mesh = new THREE.Mesh(particleGeo, golden ? particleGoldMat : particleGreenMat);
+      mesh.position.set(x + (Math.random() - 0.5) * 0.5, 0.8 + Math.random() * 0.4, z + (Math.random() - 0.5) * 0.5);
+      mesh.scale.setScalar(0.6 + Math.random() * 0.8);
+      scene.add(mesh);
+      particles.push({
+        mesh,
+        vx: (Math.random() - 0.5) * 5,
+        vy: 2.5 + Math.random() * 3.5,
+        vz: (Math.random() - 0.5) * 5,
+        life: 0.65 + Math.random() * 0.25,
+        maxLife: 0.9
+      });
     }
   }
 
-  function clearPickups() {
-    for (let i = pickups.length - 1; i >= 0; i--) {
-      scene.remove(pickups[i].mesh);
-      disposeObject(pickups[i].mesh);
-      pickups.splice(i, 1);
+  function updateParticles(dtSec) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dtSec;
+      if (p.life <= 0) {
+        scene.remove(p.mesh);
+        particles.splice(i, 1);
+        continue;
+      }
+      p.vy -= 11 * dtSec;
+      p.mesh.position.x += p.vx * dtSec;
+      p.mesh.position.y += p.vy * dtSec;
+      p.mesh.position.z += p.vz * dtSec;
+      p.mesh.rotation.x += dtSec * 6;
+      p.mesh.rotation.y += dtSec * 5;
+      const s = Math.max(0.05, p.life / p.maxLife);
+      p.mesh.scale.setScalar(s * 1.2);
     }
+  }
+
+  const shockGeo = new THREE.RingGeometry(0.5, 0.72, 40);
+
+  function spawnMooRing() {
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0xffe57a,
+      transparent: true,
+      opacity: 0.8,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const ring = new THREE.Mesh(shockGeo, mat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(cowX, 0.12, cowZ);
+    scene.add(ring);
+    shockwaves.push({ mesh: ring, age: 0, max: 0.65 });
+  }
+
+  function updateShockwaves(dtSec) {
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const wave = shockwaves[i];
+      wave.age += dtSec;
+      if (wave.age >= wave.max) {
+        scene.remove(wave.mesh);
+        wave.mesh.material.dispose();
+        shockwaves.splice(i, 1);
+        continue;
+      }
+      const t = wave.age / wave.max;
+      wave.mesh.scale.setScalar(1 + t * 7);
+      wave.mesh.material.opacity = 0.8 * (1 - t);
+    }
+  }
+
+  function updateScenery(dtSec, clock) {
+    clouds.forEach((cloud) => {
+      cloud.position.x += cloud.userData.speed * dtSec;
+      if (cloud.position.x > 85) cloud.position.x = -85;
+    });
+    tufts.forEach((tuft) => {
+      const mesh = tuft.mesh;
+      mesh.rotation.y += dtSec * 0.6;
+      mesh.position.y = Math.sin(clock * 2.2 + tuft.phase) * 0.07;
+      const halo = mesh.userData.halo;
+      if (halo) halo.scale.setScalar(1 + Math.sin(clock * 3 + tuft.phase) * 0.12);
+    });
+  }
+
+  function updateCowAnimation(dtSec, step, now, boosting) {
+    if (!cowModel || !cowRefs) return;
+    const moving = Math.abs(step) > 0.0001;
+    const direction = step < 0 ? -1 : 1;
+    walkPhase += dtSec * (moving ? 9.5 : 1.6);
+    cowRefs.legs.forEach((leg) => {
+      const phase = leg.userData.phase || 0;
+      const swing = moving
+        ? Math.sin(walkPhase + phase) * 0.55 * direction
+        : Math.sin(walkPhase * 0.7 + phase) * 0.015;
+      leg.rotation.x = swing;
+    });
+    cowModel.position.y = moving ? Math.abs(Math.sin(walkPhase)) * 0.07 : Math.sin(now / 700) * 0.025;
+    if (cowRefs.head) {
+      cowRefs.head.rotation.x = (boosting ? -0.18 : (moving ? -0.06 : 0)) + Math.sin(walkPhase * 2) * (moving ? 0.03 : 0.015);
+      cowRefs.head.rotation.y = Math.sin(now / 1900) * 0.07;
+    }
+    if (cowRefs.tail) {
+      cowRefs.tail.rotation.z = Math.sin(now / 380) * 0.3;
+      cowRefs.tail.rotation.x = -0.4 + Math.sin(now / 650) * 0.08;
+    }
+    if (cowRefs.ears) {
+      cowRefs.ears.forEach((ear, i) => {
+        ear.rotation.z = (i === 0 ? -1 : 1) * 0.35 + Math.sin(now / 850 + i) * 0.06;
+      });
+    }
+    if (cowRefs.mouthGrass) {
+      cowRefs.mouthGrass.visible = mouthGrassTimer > 0;
+      if (mouthGrassTimer > 0) mouthGrassTimer = Math.max(0, mouthGrassTimer - dtSec);
+    }
+  }
+
+  // --- Gameplay ---
+  function eatTuft(tuft) {
+    const golden = !!tuft.mesh.userData.golden;
+    const base = golden ? 25 : 10;
+    combo = comboTimer > 0 ? Math.min(5, combo + 1) : 1;
+    comboTimer = COW_COMBO_WINDOW;
+    topCombo = Math.max(topCombo, combo);
+    const gained = base * combo;
+    score += gained;
+    grassEaten++;
+    updateScoreHud();
+    updateComboHud();
+    spawnBurst(tuft.mesh.position.x, tuft.mesh.position.z, golden, golden ? 14 : 8);
+    showToast('+' + gained + (combo > 1 ? '  x' + combo : ''), golden ? 'toast-gold' : 'toast-green');
+    mouthGrassTimer = 1.0;
+    playMunchSound(golden);
+    respawnTuft(tuft, 8);
+  }
+
+  function doMoo() {
+    if (state !== 'playing' || destroyed) return;
+    if (mooCooldown > 0) {
+      playTone(170, 0.1, 'sine', 0.018, 125);
+      return;
+    }
+    ensureAudio();
+    mooCooldown = COW_MOO_COOLDOWN;
+    mooBoostTimer = COW_MOO_BOOST_TIME;
+    spawnMooRing();
+    showToast('MOOO! 🐄', 'toast-gold');
+    playMooSound();
+    updateMooHud();
+  }
+
+  function updatePlaying(dtSec, now) {
+    timeLeft -= dtSec;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateTimeHud();
+      endRun();
+      return;
+    }
+
+    if (mooCooldown > 0) mooCooldown = Math.max(0, mooCooldown - dtSec);
+    if (mooBoostTimer > 0) mooBoostTimer = Math.max(0, mooBoostTimer - dtSec);
+
+    const turn = (keys.left ? 1 : 0) - (keys.right ? 1 : 0);
+    cowYaw += turn * 2.2 * dtSec;
+
+    const moveInput = (keys.forward ? 1 : 0) - (keys.backward ? 1 : 0);
+    const boosting = mooBoostTimer > 0;
+    const speed = 7.0 * (boosting ? 1.55 : 1) * (moveInput < 0 ? 0.55 : 1);
+    const step = moveInput * speed * dtSec;
+    if (moveInput !== 0) {
+      const fx = -Math.sin(cowYaw);
+      const fz = -Math.cos(cowYaw);
+      const nextX = cowX + fx * step;
+      const nextZ = cowZ + fz * step;
+      if (canCowStand(nextX, cowZ)) cowX = nextX;
+      if (canCowStand(cowX, nextZ)) cowZ = nextZ;
+    }
+
+    cowModel.position.x = cowX;
+    cowModel.position.z = cowZ;
+    cowModel.rotation.y = cowYaw;
+    updateCowAnimation(dtSec, step, now, boosting);
+
+    if (comboTimer > 0) {
+      comboTimer -= dtSec;
+      if (comboTimer <= 0) {
+        comboTimer = 0;
+        if (combo !== 1) {
+          combo = 1;
+          updateComboHud();
+        }
+      }
+    }
+
+    for (let i = 0; i < tufts.length; i++) {
+      const t = tufts[i];
+      const dx = t.mesh.position.x - cowX;
+      const dz = t.mesh.position.z - cowZ;
+      if (dx * dx + dz * dz < 1.9 * 1.9) eatTuft(t);
+    }
+
+    updateTimeHud();
+    updateMooHud();
   }
 
   function resetRun() {
-    clearObjects(enemies);
-    clearPickups();
-
-    speed = 0.3;
+    while (particles.length) {
+      const p = particles.pop();
+      scene.remove(p.mesh);
+    }
+    while (shockwaves.length) {
+      const w = shockwaves.pop();
+      scene.remove(w.mesh);
+      w.mesh.material.dispose();
+    }
     score = 0;
+    grassEaten = 0;
     combo = 1;
     comboTimer = 0;
     topCombo = 1;
-    isGameOver = false;
-    invulnTimer = 0;
-    enemySpawnTimer = 0;
-    pickupTimer = 4;
-    carX = 0;
-    targetX = 0;
-    dragPointer = null;
+    timeLeft = COW_RUN_SECONDS;
+    mooCooldown = 0;
+    mooBoostTimer = 0;
+    mouthGrassTimer = 0;
+    cowX = COW_START.x;
+    cowZ = COW_START.z;
+    cowYaw = 0;
+    keys.forward = false;
+    keys.backward = false;
     keys.left = false;
     keys.right = false;
-    shieldCharges = selectedSpec.startShields;
-
-    carGroup.position.set(0, 0, 0);
-    carGroup.rotation.set(0, 0, 0);
-    gridHelper.position.z = 0;
-    pillars.forEach((pillar) => {
-      const isLeft = pillar.position.x < 0;
-      const index = pillars.indexOf(pillar);
-      const pairIndex = Math.floor(index / 2);
-      pillar.position.z = 7 - pairIndex * 8;
-      pillar.position.x = isLeft ? -10.6 : 10.6;
-    });
-
+    cowModel.position.set(cowX, 0, cowZ);
+    cowModel.rotation.set(0, cowYaw, 0);
+    if (cowRefs && cowRefs.mouthGrass) cowRefs.mouthGrass.visible = false;
+    tufts.forEach((tuft) => respawnTuft(tuft, 5));
     updateScoreHud();
     updateComboHud();
-    updateShieldHud();
-    bestEl.textContent = String(getBestScore());
+    updateMooHud();
+    updateTimeHud();
+    if (bestEl) bestEl.textContent = String(getCowBestScore());
+    updateCamera(1, true);
   }
 
   function startRun() {
@@ -2947,19 +3626,25 @@ function startThreeJSGame(refs) {
     showOverlay(pausedEl, false);
     showOverlay(gameOverEl, false);
     updatePauseButton();
+    updateMooHud();
+    updateTimeHud();
     lastFrame = 0;
     if (gameLoopId) cancelAnimationFrame(gameLoopId);
     gameLoopId = requestAnimationFrame(animate);
+    playStartJingle();
   }
 
   function pauseGame() {
     if (state !== 'playing') return;
     state = 'paused';
+    keys.forward = false;
+    keys.backward = false;
     keys.left = false;
     keys.right = false;
-    dragPointer = null;
-    if (gameLoopId) cancelAnimationFrame(gameLoopId);
-    gameLoopId = null;
+    if (gameLoopId) {
+      cancelAnimationFrame(gameLoopId);
+      gameLoopId = null;
+    }
     showOverlay(pausedEl, true);
     updatePauseButton();
   }
@@ -2968,6 +3653,10 @@ function startThreeJSGame(refs) {
     if (state !== 'paused') return;
     ensureAudio();
     state = 'playing';
+    keys.forward = false;
+    keys.backward = false;
+    keys.left = false;
+    keys.right = false;
     showOverlay(pausedEl, false);
     updatePauseButton();
     lastFrame = 0;
@@ -2975,41 +3664,29 @@ function startThreeJSGame(refs) {
     gameLoopId = requestAnimationFrame(animate);
   }
 
-  function crash() {
-    if (state === 'over') return;
+  function endRun() {
+    if (state !== 'playing') return;
     state = 'over';
-    isGameOver = true;
-    if (gameLoopId) cancelAnimationFrame(gameLoopId);
-    gameLoopId = null;
+    keys.forward = false;
+    keys.backward = false;
     keys.left = false;
     keys.right = false;
-    dragPointer = null;
-
     const finalScore = Math.floor(score);
-    const best = getBestScore();
+    const best = getCowBestScore();
     if (finalScore > best) {
-      try { localStorage.setItem(GAME_BEST_KEY, String(finalScore)); } catch (err) { /* storage may be unavailable */ }
+      try { localStorage.setItem(COW_BEST_KEY, String(finalScore)); } catch (err) { /* storage may be unavailable */ }
     }
     const shownBest = Math.max(best, finalScore);
-    bestEl.textContent = String(shownBest);
-    finalScoreEl.textContent = String(finalScore);
-    finalBestEl.textContent = String(shownBest);
-    finalComboEl.textContent = 'x' + topCombo;
-
-    container.classList.remove('is-hit');
-    void container.offsetWidth;
-    container.classList.add('is-hit');
-    tone(170, 0.45, 'sawtooth', 0.055, 48);
+    if (bestEl) bestEl.textContent = String(shownBest);
+    if (finalScoreEl) finalScoreEl.textContent = String(finalScore);
+    if (finalBestEl) finalBestEl.textContent = String(shownBest);
+    if (finalGrassEl) finalGrassEl.textContent = String(grassEaten);
+    if (finalComboEl) finalComboEl.textContent = 'x' + topCombo;
+    if (timeEl) timeEl.textContent = '0:00';
+    if (timeBox) timeBox.classList.remove('urgent');
     showOverlay(gameOverEl, true);
     updatePauseButton();
-  }
-
-  function registerNearMiss() {
-    combo = Math.min(5, combo + 1);
-    comboTimer = 3.6;
-    score += 20 * combo;
-    updateComboHud();
-    tone(620 + combo * 45, 0.09, 'triangle', 0.022, 920);
+    playEndJingle();
   }
 
   // --- Input ---
@@ -3019,11 +3696,13 @@ function startThreeJSGame(refs) {
   }
 
   const onKeyDown = (event) => {
-    const targetTag = event.target && event.target.tagName;
+    const target = event.target;
+    const targetTag = target && target.tagName;
     const typing = targetTag === 'INPUT' || targetTag === 'TEXTAREA' || targetTag === 'SELECT' ||
-      (event.target && event.target.isContentEditable);
+      (target && target.isContentEditable);
+    if (typing) return;
 
-    if ((event.key === 'p' || event.key === 'P') && !typing && gameIsFocused()) {
+    if ((event.key === 'p' || event.key === 'P') && gameIsFocused()) {
       if (state === 'playing' || state === 'paused') {
         event.preventDefault();
         if (state === 'playing') pauseGame(); else resumeGame();
@@ -3031,33 +3710,52 @@ function startThreeJSGame(refs) {
       return;
     }
 
-    if (!typing && gameIsFocused()) {
-      if ((event.key === 'Enter' || event.key === ' ') && (state === 'menu' || state === 'over')) {
-        if (event.target && event.target.closest && event.target.closest('button, a')) return;
-        event.preventDefault();
-        startRun();
-        return;
-      }
+    if (!gameIsFocused()) return;
+
+    if ((event.key === 'Enter' || event.key === ' ') && (state === 'menu' || state === 'over')) {
+      if (target && target.closest && target.closest('button, a')) return;
+      event.preventDefault();
+      startRun();
+      return;
     }
 
-    if (state !== 'playing' || !gameIsFocused() || typing) return;
-    if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') {
+    if (state !== 'playing') return;
+
+    if (event.key === 'ArrowUp' || event.key === 'w' || event.key === 'W') {
+      keys.forward = true;
+      event.preventDefault();
+    } else if (event.key === 'ArrowDown' || event.key === 's' || event.key === 'S') {
+      keys.backward = true;
+      event.preventDefault();
+    } else if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') {
       keys.left = true;
       event.preventDefault();
-    }
-    if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') {
+    } else if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') {
       keys.right = true;
       event.preventDefault();
+    } else if (event.key === ' ' || event.key === 'Spacebar') {
+      event.preventDefault();
+      if (!event.repeat) doMoo();
     }
   };
 
   const onKeyUp = (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') keys.left = false;
-    if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') keys.right = false;
+    if (event.key === 'ArrowUp' || event.key === 'w' || event.key === 'W') keys.forward = false;
+    else if (event.key === 'ArrowDown' || event.key === 's' || event.key === 'S') keys.backward = false;
+    else if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') keys.left = false;
+    else if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') keys.right = false;
+  };
+
+  const onWindowBlur = () => {
+    keys.forward = false;
+    keys.backward = false;
+    keys.left = false;
+    keys.right = false;
   };
 
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', onWindowBlur);
 
   const onVisibilityChange = () => {
     if (document.hidden) pauseGame();
@@ -3071,47 +3769,15 @@ function startThreeJSGame(refs) {
   };
   document.addEventListener('pointerdown', onOutsidePointerDown, true);
 
-  function setTargetFromPointer(event) {
-    const rect = container.getBoundingClientRect();
-    if (!rect.width) return;
-    const ratio = clamp((event.clientX - rect.left) / rect.width, 0, 1);
-    targetX = (ratio * 2 - 1) * 7.2;
-  }
-
-  const onPointerDown = (event) => {
-    if (state !== 'playing') return;
-    if (event.target && event.target.closest && event.target.closest('button')) return;
-    dragPointer = event.pointerId;
-    setTargetFromPointer(event);
-    if (container.setPointerCapture) {
-      try { container.setPointerCapture(event.pointerId); } catch (err) { /* not fatal */ }
-    }
-    event.preventDefault();
-  };
-
-  const onPointerMove = (event) => {
-    if (dragPointer !== event.pointerId || state !== 'playing') return;
-    setTargetFromPointer(event);
-    event.preventDefault();
-  };
-
-  const onPointerEnd = (event) => {
-    if (dragPointer === event.pointerId) dragPointer = null;
-  };
-
-  container.addEventListener('pointerdown', onPointerDown);
-  container.addEventListener('pointermove', onPointerMove);
-  container.addEventListener('pointerup', onPointerEnd);
-  container.addEventListener('pointercancel', onPointerEnd);
-
-  const holdPointer = (button, side) => {
+  function bindHold(button, key) {
+    if (!button) return;
     let pressed = false;
     const press = (event) => {
       if (state !== 'playing') return;
       event.preventDefault();
       event.stopPropagation();
       pressed = true;
-      keys[side] = true;
+      keys[key] = true;
       ensureAudio();
       if (button.setPointerCapture) {
         try { button.setPointerCapture(event.pointerId); } catch (err) { /* not fatal */ }
@@ -3120,195 +3786,83 @@ function startThreeJSGame(refs) {
     const release = () => {
       if (!pressed) return;
       pressed = false;
-      keys[side] = false;
+      keys[key] = false;
     };
     button.addEventListener('pointerdown', press);
     button.addEventListener('pointerup', release);
     button.addEventListener('pointercancel', release);
     button.addEventListener('pointerleave', release);
-  };
-
-  if (touchLeft) holdPointer(touchLeft, 'left');
-  if (touchRight) holdPointer(touchRight, 'right');
-
-  // --- UI buttons ---
-  startBtn.addEventListener('click', startRun);
-  restartBtn.addEventListener('click', startRun);
-  resumeBtn.addEventListener('click', resumeGame);
-  pauseBtn.addEventListener('click', () => {
-    if (state === 'playing') pauseGame();
-    else if (state === 'paused') resumeGame();
-  });
-  soundBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    try { localStorage.setItem(GAME_SOUND_KEY, soundEnabled ? 'on' : 'off'); } catch (err) { /* storage may be unavailable */ }
-    if (soundEnabled) {
-      ensureAudio();
-      tone(760, 0.1, 'sine', 0.03, 980);
-    }
-    updateSoundButton();
-  });
-
-  // --- Car swapping ---
-  function selectCar(id) {
-    const spec = GAME_CARS[id];
-    if (!spec || destroyed) return;
-    selectedSpec = spec;
-
-    const previousPosition = carGroup.position.clone();
-    scene.remove(carGroup);
-    disposeObject(carGroup);
-    carGroup = buildPlayerCar(spec);
-    carGroup.position.copy(previousPosition);
-    carGroup.add(new THREE.PointLight(spec.color, 0.9, 9).translateY(0.8));
-    scene.add(carGroup);
-
-    // Start-of-run armour only applies to a fresh run (or the menu preview).
-    if (state === 'menu' || state === 'over') {
-      shieldCharges = spec.startShields;
-      updateShieldHud();
-    }
-    if (state === 'menu') renderIdleFrame();
-    showToast('RIDE: ' + spec.name.toUpperCase(), 'toast-info');
   }
 
-  // --- Main loop ---
+  bindHold(touchUp, 'forward');
+  bindHold(touchDown, 'backward');
+  bindHold(touchLeft, 'left');
+  bindHold(touchRight, 'right');
+  if (touchMoo) {
+    touchMoo.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      doMoo();
+    });
+  }
+
+  // --- UI buttons ---
+  if (startBtn) startBtn.addEventListener('click', startRun);
+  if (restartBtn) restartBtn.addEventListener('click', startRun);
+  if (resumeBtn) resumeBtn.addEventListener('click', resumeGame);
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      if (state === 'playing') pauseGame();
+      else if (state === 'paused') resumeGame();
+    });
+  }
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(COW_SOUND_KEY, soundEnabled ? 'on' : 'off'); } catch (err) { /* storage may be unavailable */ }
+      if (soundEnabled) {
+        ensureAudio();
+        playTone(760, 0.1, 'sine', 0.03, 980);
+      }
+      updateSoundButton();
+    });
+  }
+
+  // --- Camera ---
+  const camDesired = new THREE.Vector3();
+
+  function updateCamera(dtSec, snap) {
+    camDesired.set(cowX + Math.sin(cowYaw) * 10.5, 6.6, cowZ + Math.cos(cowYaw) * 10.5);
+    const t = snap ? 1 : Math.min(1, dtSec * 4.2);
+    camera.position.lerp(camDesired, t);
+    const lookX = cowX - Math.sin(cowYaw) * 1.5;
+    const lookZ = cowZ - Math.cos(cowYaw) * 1.5;
+    camera.lookAt(lookX, 2.0, lookZ);
+  }
+
+  // --- Animation loop ---
   function animate(now) {
-    if (destroyed || state !== 'playing') return;
+    if (destroyed) return;
     gameLoopId = requestAnimationFrame(animate);
 
     const dtSec = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 1 / 60;
-    const dt = dtSec * 60;
     lastFrame = now;
+    elapsed += dtSec;
 
-    speed = Math.min(2.3, speed + 0.00016 * dt);
-    score += speed * 10 * dt * selectedSpec.scoreRate * combo;
-    updateScoreHud();
+    updateScenery(dtSec, elapsed);
+    updateParticles(dtSec);
+    updateShockwaves(dtSec);
 
-    if (combo > 1) {
-      comboTimer -= dtSec;
-      if (comboTimer <= 0) {
-        combo = 1;
-        updateComboHud();
-      }
-    }
-    if (invulnTimer > 0) invulnTimer -= dtSec;
-
-    // Steering
-    if (keys.left) targetX -= 0.26 * selectedSpec.handling * dt;
-    if (keys.right) targetX += 0.26 * selectedSpec.handling * dt;
-    targetX = clamp(targetX, -7.4, 7.4);
-    const ease = 1 - Math.pow(0.84, dt);
-    carX += (targetX - carX) * ease;
-    carGroup.position.x = carX;
-    carGroup.rotation.z = (targetX - carX) * -0.32;
-    carGroup.rotation.y = (targetX - carX) * 0.18;
-
-    // Road motion
-    gridHelper.position.z = (gridHelper.position.z + speed * dt) % 1;
-    pillars.forEach((pillar) => {
-      pillar.position.z += speed * dt;
-      if (pillar.position.z > 15) pillar.position.z -= 56;
-    });
-
-    // Traffic
-    enemySpawnTimer += dtSec;
-    const spawnEvery = Math.max(0.72, 0.75 / Math.max(speed, 0.1));
-    if (enemySpawnTimer > spawnEvery) {
-      spawnEnemy();
-      enemySpawnTimer = 0;
+    if (state === 'playing') {
+      updatePlaying(dtSec, now);
+    } else {
+      updateCowAnimation(dtSec, 0, now, false);
+      cowModel.position.x = cowX;
+      cowModel.position.z = cowZ;
+      cowModel.rotation.y = cowYaw;
     }
 
-    for (let i = enemies.length - 1; i >= 0; i--) {
-      const enemy = enemies[i];
-      enemy.position.z += speed * 1.5 * dt;
-
-      const dx = Math.abs(enemy.position.x - carGroup.position.x);
-      const dz = Math.abs(enemy.position.z - carGroup.position.z);
-      const hitDistance = selectedSpec.bodyWidth * 0.5 + enemy.userData.width * 0.5 - 0.04;
-
-      if (!enemy.userData.resolved && dz < 2.1) {
-        if (dx < hitDistance) {
-          if (invulnTimer > 0) {
-            enemy.userData.resolved = true;
-          } else if (shieldCharges > 0) {
-            shieldCharges--;
-            invulnTimer = 1.3;
-            updateShieldHud();
-            scene.remove(enemy);
-            disposeObject(enemy);
-            enemies.splice(i, 1);
-            combo = 1;
-            updateComboHud();
-            showToast('SHIELD ABSORBED THE HIT', 'toast-shield');
-            tone(320, 0.3, 'square', 0.045, 110);
-            continue;
-          } else {
-            crash();
-            return;
-          }
-        } else if (dx < hitDistance + 1.9) {
-          registerNearMiss();
-        }
-        enemy.userData.resolved = true;
-      }
-
-      if (enemy.position.z > 15) {
-        scene.remove(enemy);
-        disposeObject(enemy);
-        enemies.splice(i, 1);
-      }
-    }
-
-    // Power-ups
-    pickupTimer -= dtSec;
-    if (pickupTimer <= 0) {
-      spawnPickup();
-      pickupTimer = 7 + Math.random() * 4;
-    }
-
-    for (let i = pickups.length - 1; i >= 0; i--) {
-      const pickup = pickups[i];
-      pickup.mesh.position.z += speed * 1.05 * dt;
-      pickup.mesh.rotation.y += dtSec * 2.2;
-      pickup.mesh.position.y = pickup.baseY + Math.sin((now / 1000) * 3 + pickup.phase) * 0.18;
-
-      const dx = Math.abs(pickup.mesh.position.x - carGroup.position.x);
-      const dz = Math.abs(pickup.mesh.position.z - carGroup.position.z);
-      if (dx < 1.45 && dz < 2.2) {
-        if (pickup.type === 'shield') {
-          if (shieldCharges < 2) {
-            shieldCharges++;
-            updateShieldHud();
-            showToast('SHIELD ONLINE', 'toast-shield');
-          } else {
-            score += 120 * combo;
-            showToast('+' + (120 * combo) + ' BONUS', 'toast-gold');
-          }
-          tone(440, 0.2, 'sine', 0.04, 880);
-        } else {
-          const bonus = 100 * combo;
-          score += bonus;
-          showToast('+' + bonus + ' ENERGY', 'toast-gold');
-          tone(880, 0.12, 'sine', 0.03, 1320);
-        }
-        scene.remove(pickup.mesh);
-        disposeObject(pickup.mesh);
-        pickups.splice(i, 1);
-        continue;
-      }
-
-      if (pickup.mesh.position.z > 15) {
-        scene.remove(pickup.mesh);
-        disposeObject(pickup.mesh);
-        pickups.splice(i, 1);
-      }
-    }
-
-    // Camera follow
-    camera.position.x += (carGroup.position.x * 0.35 - camera.position.x) * Math.min(1, dtSec * 7);
-    camera.lookAt(carGroup.position.x * 0.22, 1, -10);
-
+    updateCamera(dtSec, false);
     renderer.render(scene, camera);
   }
 
@@ -3320,7 +3874,7 @@ function startThreeJSGame(refs) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
-    if (state !== 'playing') renderIdleFrame();
+    renderer.render(scene, camera);
   };
 
   const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
@@ -3349,13 +3903,10 @@ function startThreeJSGame(refs) {
     }
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
+    window.removeEventListener('blur', onWindowBlur);
     window.removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     document.removeEventListener('pointerdown', onOutsidePointerDown, true);
-    container.removeEventListener('pointerdown', onPointerDown);
-    container.removeEventListener('pointermove', onPointerMove);
-    container.removeEventListener('pointerup', onPointerEnd);
-    container.removeEventListener('pointercancel', onPointerEnd);
     if (resizeObserver) resizeObserver.disconnect();
     if (audioCtx) {
       try { audioCtx.close(); } catch (err) { /* already closed */ }
@@ -3369,14 +3920,22 @@ function startThreeJSGame(refs) {
   }
 
   // --- Initial state ---
+  tufts.forEach((tuft) => respawnTuft(tuft, 6));
+  if (cowRefs && cowRefs.mouthGrass) cowRefs.mouthGrass.visible = false;
+
   updateScoreHud();
   updateComboHud();
-  updateShieldHud();
+  updateTimeHud();
+  updateMooHud();
   updatePauseButton();
   showOverlay(startEl, true);
   showOverlay(pausedEl, false);
   showOverlay(gameOverEl, false);
+  updateCamera(1, true);
   resize();
 
-  return { destroy, selectCar, pause: pauseGame };
+  lastFrame = 0;
+  gameLoopId = requestAnimationFrame(animate);
+
+  return { destroy, pause: pauseGame };
 }

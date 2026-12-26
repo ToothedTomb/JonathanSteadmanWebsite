@@ -54,26 +54,49 @@
   <div id="window-layer"></div>
 
   <div id="taskbar">
-    <button id="start-btn">🐧 <span>Menu</span></button>
+    <button id="start-btn" type="button" aria-label="Start menu" title="Start">
+      <span class="start-orb" aria-hidden="true">🐧</span>
+      <span class="start-label">Start</span>
+    </button>
     <div id="taskbar-apps"></div>
     <button id="taskbar-clock" type="button" title="Open clock and calendar"></button>
+    <button id="show-desktop" type="button" title="Show desktop" aria-label="Show desktop"></button>
   </div>
 
   <div id="start-menu" class="hidden">
-    <div class="start-header">Jonathan OS</div>
-    <div class="start-item" data-app="home">🏠 Home</div>
-    <div class="start-item" data-app="sysinfo">🖥️ My System Information</div>
-    <div class="start-item" data-app="education">🎓 My Education</div>
-    <div class="start-item" data-app="settings">⚙️ Settings</div>
-    <div class="start-item" data-app="terminal">💻 Terminal</div>
-    <div class="start-divider"></div>
-    <div class="start-item" data-url="https://github.com/ToothedTomb">🐙 GitHub</div>
-    <div class="start-item" data-url="https://jonathan-linux.itch.io/">🎮 itch.io</div>
-    <div class="start-item" data-url="https://www.youtube.com/@JonathanSteadman2003">▶️ YouTube</div>
-    <div class="start-item" data-app="experience">💼 My Experience</div>
-    <div class="start-item" data-app="cv">📄 My CV (Word-style)</div>
-    <div class="start-item" data-url="https://www.linkedin.com/in/jonathan-steadman-b4846a19b/">💼 LinkedIn</div>
-    <div class="start-item" data-app="game">🐄 Vibe Coded 3D Cow Simulator</div>
+    <div class="start-menu-panels">
+      <div class="start-menu-left">
+        <div class="start-programs">
+          <div class="start-item" data-app="home"><span class="start-item-icon">🏠</span><span>Home</span></div>
+          <div class="start-item" data-app="sysinfo"><span class="start-item-icon">🖥️</span><span>My System Information</span></div>
+          <div class="start-item" data-app="education"><span class="start-item-icon">🎓</span><span>My Education</span></div>
+          <div class="start-item" data-app="experience"><span class="start-item-icon">💼</span><span>My Experience</span></div>
+          <div class="start-item" data-app="cv"><span class="start-item-icon">📄</span><span>My CV</span></div>
+          <div class="start-item" data-app="game"><span class="start-item-icon">🎄</span><span>Vibe Coded 3D Christmas Game</span></div>
+          <div class="start-item" data-app="terminal"><span class="start-item-icon">💻</span><span>Terminal</span></div>
+          <div class="start-item" data-app="settings"><span class="start-item-icon">⚙️</span><span>Settings</span></div>
+        </div>
+        <div class="start-search">
+          <span class="start-search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="start-search-input" placeholder="Search programs and files" aria-label="Search programs and files" autocomplete="off">
+        </div>
+      </div>
+      <div class="start-menu-right">
+        <div class="start-user">
+          <div class="start-user-avatar"><img src="Assets/icon.png" alt=""></div>
+          <div class="start-user-name">Jonathan Steadman</div>
+        </div>
+        <div class="start-right-links">
+          <div class="start-item" data-url="https://github.com/ToothedTomb"><span class="start-item-icon">🐙</span><span>GitHub</span></div>
+          <div class="start-item" data-url="https://jonathan-linux.itch.io/"><span class="start-item-icon">🎮</span><span>itch.io</span></div>
+          <div class="start-item" data-url="https://www.youtube.com/@JonathanSteadman2003"><span class="start-item-icon">▶️</span><span>YouTube</span></div>
+          <div class="start-item" data-url="https://www.linkedin.com/in/jonathan-steadman-b4846a19b/"><span class="start-item-icon">💼</span><span>LinkedIn</span></div>
+        </div>
+        <div class="start-shutdown">
+          <button type="button" class="start-replay" id="start-replay-boot">⏻ Restart</button>
+        </div>
+      </div>
+    </div>
   </div>
 
 </div>

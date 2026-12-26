@@ -3,30 +3,242 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>404 - Kernel Panic</title>
+  <link rel="icon" type="image/png" href="Assets/icon.png">
   <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      background-color: black;
-      color: white;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { min-height: 100%; }
+
+    html { background: #000; }
+
     body {
-      font-family: system-ui, sans-serif;
-      padding: 2rem;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #000;
+      color: #d6d6d6;
+      font-family: "DejaVu Sans Mono", "Liberation Mono", "Courier New", ui-monospace, monospace;
+      font-size: clamp(11px, 1.25vw, 14.5px);
+      line-height: 1.42;
+      text-shadow: 0 0 1px rgba(214, 214, 214, 0.35);
     }
-    a {
-      color: #4da6ff;
+
+    /* Faint CRT scanlines + vignette */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .panic {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(12px, 2.4vw, 32px) clamp(12px, 3vw, 40px) 26px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tux {
+      margin: 0 0 14px;
+      color: #dfe7f5;
+      font: inherit;
+      line-height: 1.05;
+      white-space: pre;
+      overflow: hidden;
+      text-shadow: none;
+    }
+
+    .log {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .log div { min-height: 1.42em; }
+
+    .ts { color: #8b8b8b; }
+
+    .oops { color: #f0f0f0; }
+
+    .panic-line {
+      margin-top: 10px;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255, 70, 60, 0.55);
+    }
+
+    .end-panic {
+      color: #f3d6d6;
+      font-weight: 700;
+    }
+
+    .reboot {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      color: #c9c9c9;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .reboot a {
+      color: #9fd0ff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .reboot a:hover { color: #ffffff; }
+
+    .reboot a:focus-visible {
+      outline: 2px solid #9fd0ff;
+      outline-offset: 2px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.62em;
+      height: 1.05em;
+      margin-left: 2px;
+      vertical-align: -0.16em;
+      background: #d6d6d6;
+      animation: blink 1.05s steps(1, end) infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .tux { font-size: 0.78em; line-height: 1.02; }
+      .reboot { margin-top: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
     }
   </style>
 </head>
 <body>
-  <h1>404 - Kernel Panic</h1>
-  <p>The requested page could not be found on this server.</p>
-  <p>
-    <a href="https://toothedtomb.github.io/JonathanSteadmanWebsite/">
-      https://toothedtomb.github.io/JonathanSteadmanWebsite/
-    </a>
-  </p>
+  <main class="panic" role="alert" aria-labelledby="panic-heading">
+    <h1 id="panic-heading" class="sr-only">404 - Kernel Panic: The requested page could not be found</h1>
+
+    <pre class="tux" aria-hidden="true">         .-/+oossssoo+/-.
+     `:+ssssssssssssssssss+:`
+   -+ssssssssssssssssssyyssss+-
+ .ossssssssssssssssssdMMMNysssso.
+/ssssssssssshdmmNNmmyNMMMMhssssss/
++ssssssssshmydMMMMMMMNddddyssssss+
+ossssssshyNMMMMMNmyyMMMMMNhssssss
+sssssssmNMMMMMhsssssmMMMMMMMMdssss
+ssssssmmNMMMMMhssssssssdMMMMMMMMmsss
+sssssssdMMMMMhssssssssmMMMMMMMNosss
+sssssssdMMMMMhssssssssdMMMMMMMMmsss
+sssssssmNMMMMMhsssssmMMMMMMMMdssss
+ssssssshyNMMMMMNmyyMMMMMNhssssss
++ssssssssshmydMMMMMMMNddddyssssss+
+/ssssssssssshdmmNNmmyNMMMMhssssss/
+ .ossssssssssssssssssdMMMNysssso.
+   -+ssssssssssssssssssyyssss+-
+     `:+ssssssssssssssssss+:`
+         .-/+oossssoo+/-.</pre>
+
+    <div class="log">
+      <div><span class="ts">[    0.000000]</span> Linux version 6.8.0-404-generic (buildd@jonathan-os) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.2.0-23ubuntu4) 13.2.0) #404-Ubuntu SMP PREEMPT_DYNAMIC Sat Dec 26 04:04:04 UTC 2026</div>
+      <div><span class="ts">[    0.000000]</span> Command line: BOOT_IMAGE=/vmlinuz-6.8.0-404-generic root=UUID=40440404-4040-4040-4040-404040404040 ro quiet splash</div>
+      <div><span class="ts">[    0.042404]</span> BIOS-provided physical RAM map: JonathanSteadmanWebsite/404-Not-Found</div>
+      <div><span class="ts">[    4.044044]</span> systemd[1]: Reached target Local File Systems.</div>
+      <div><span class="ts">[    4.404404]</span> systemd[1]: Starting Jonathan OS Web Server...</div>
+      <div><span class="ts">[   12.404404]</span> jonathan-os-httpd[404]: GET /this-page-does-not-exist HTTP/1.1</div>
+      <div><span class="ts">[   12.404404]</span> BUG: unable to handle page fault for address: 0000000000000194</div>
+      <div><span class="ts">[   12.404404]</span> #PF: supervisor read access in kernel mode</div>
+      <div><span class="ts">[   12.404404]</span> #PF: error_code(0x0000) - not-present page</div>
+      <div><span class="ts">[   12.404404]</span> PGD 0 P4D 0</div>
+      <div class="oops"><span class="ts">[   12.404404]</span> Oops: 0000 [#1] PREEMPT SMP NOPTI</div>
+      <div><span class="ts">[   12.404404]</span> CPU: 0 PID: 404 Comm: jonathan-os Tainted: G        W          6.8.0-404-generic #404-Ubuntu</div>
+      <div><span class="ts">[   12.404404]</span> Hardware name: JonathanSteadmanWebsite/404-Not-Found, BIOS 4.04 04/04/2024</div>
+      <div><span class="ts">[   12.404404]</span> RIP: 0010:resolve_route+0x404/0x404 [jonathan_os]</div>
+      <div><span class="ts">[   12.404404]</span> Code: 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 08 48 c7 c0 04 04 04 00 &lt;8b&gt; 04 25 94 01 00 00 c3</div>
+      <div><span class="ts">[   12.404404]</span> RSP: 0018:ffffb404c0a4f404 EFLAGS: 00010246</div>
+      <div><span class="ts">[   12.404404]</span> RAX: 0000000000000404 RBX: ffff9f4040404040 RCX: 0000000000000000</div>
+      <div><span class="ts">[   12.404404]</span> RDX: 0000000000000000 RSI: 0000000000000001 RDI: ffff9f4040404f04</div>
+      <div><span class="ts">[   12.404404]</span> RBP: ffffb404c0a4f4d0 R08: 0000000000000000 R09: 0000000000000000</div>
+      <div><span class="ts">[   12.404404]</span> R10: 0000000000000404 R11: 0000000000000246 R12: ffff9f4040404040</div>
+      <div><span class="ts">[   12.404404]</span> R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000</div>
+      <div><span class="ts">[   12.404404]</span> FS:  00007f4040404640(0000) GS:ffff9f4040400000(0000) knlGS:0000000000000000</div>
+      <div><span class="ts">[   12.404404]</span> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033</div>
+      <div><span class="ts">[   12.404404]</span> CR2: 0000000000000194 CR3: 0000000404040000 CR4: 00000000000406f0</div>
+      <div><span class="ts">[   12.404404]</span> Call Trace:</div>
+      <div><span class="ts">[   12.404404]</span>  &lt;TASK&gt;</div>
+      <div><span class="ts">[   12.404404]</span>  lookup_page+0x1a4/0x404</div>
+      <div><span class="ts">[   12.404404]</span>  serve_request+0x404/0x4e8</div>
+      <div><span class="ts">[   12.404404]</span>  httpd_main+0x2d/0x5c</div>
+      <div><span class="ts">[   12.404404]</span>  ret_from_fork+0x44/0x70</div>
+      <div><span class="ts">[   12.404404]</span>  &lt;/TASK&gt;</div>
+      <div><span class="ts">[   12.404404]</span> ---[ end trace 0000000000000404 ]---</div>
+      <div class="panic-line"><span class="ts">[   12.404404]</span> Kernel panic - not syncing: 404: Requested page not found</div>
+      <div><span class="ts">[   12.404404]</span> CPU: 1 PID: 0 Comm: swapper/1 Tainted: G        W          6.8.0-404-generic #404-Ubuntu</div>
+      <div><span class="ts">[   12.404404]</span> Hardware name: JonathanSteadmanWebsite/404-Not-Found, BIOS 4.04 04/04/2024</div>
+      <div><span class="ts">[   12.404404]</span> Call Trace:</div>
+      <div><span class="ts">[   12.404404]</span>  &lt;TASK&gt;</div>
+      <div><span class="ts">[   12.404404]</span>  dump_stack_lvl+0x48/0x70</div>
+      <div><span class="ts">[   12.404404]</span>  panic+0x404/0x404</div>
+      <div><span class="ts">[   12.404404]</span>  httpd_main+0x2d/0x5c</div>
+      <div><span class="ts">[   12.404404]</span>  &lt;/TASK&gt;</div>
+      <div class="end-panic"><span class="ts">[   12.404404]</span> ---[ end Kernel panic - not syncing: 404: Requested page not found ]---</div>
+    </div>
+
+    <div class="reboot">
+      <a id="reboot-link" href="https://toothedtomb.github.io/JonathanSteadmanWebsite/">[ press Enter or click here to reboot into Jonathan OS ]</a><span class="cursor" aria-hidden="true"></span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var home = 'https://toothedtomb.github.io/JonathanSteadmanWebsite/';
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          if (event.target && event.target.tagName === 'A') return;
+          event.preventDefault();
+          window.location.href = home;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

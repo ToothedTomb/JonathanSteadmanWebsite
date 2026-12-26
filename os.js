@@ -20,7 +20,7 @@ const APPS = {
         <a class="btn" href="https://www.linkedin.com/in/jonathan-steadman-b4846a19b/" target="_blank" rel="noopener">LinkedIn</a>
       </p>
       <h2>Watch one of my videos</h2>
-      <iframe src="https://www.youtube-nocookie.com/embed/IFP6yDm2F5U?si=-VaGFxvYss3hvInm"
+      <iframe src="https://www.youtube-nocookie.com/embed/RF-jYMTbFOU?si=nkZe6gEEu9YzP2F0"
         title="YouTube video player"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -163,14 +163,14 @@ const APPS = {
   },
 
   game: {
-    title: 'Vibe Coded 3D Cow Simulator',
-    icon: '🐄',
+    title: 'Vibe Coded 3D Christmas Game',
+    icon: '🎄',
     body: `
       <div class="game-app cow-app">
         <header class="game-header">
           <div>
-            <h1 class="game-title">Moo Meadows</h1>
-            <p class="game-tagline">Vibe Coded 3D Cow Simulator · Munch. Moo. Repeat.</p>
+            <h1 class="game-title">Merry Moo-mas</h1>
+            <p class="game-tagline">Vibe Coded 3D Christmas Game · Munch. Moo. Jingle.</p>
           </div>
           <div class="game-header-actions">
             <button type="button" id="game-sound-btn" class="game-chip" aria-pressed="true" title="Toggle sound">🔊 <span>Sound</span></button>
@@ -179,9 +179,9 @@ const APPS = {
         </header>
 
         <div class="cow-bar" aria-hidden="true">
-          <span class="cow-badge">🐄 Bella the cow</span>
-          <span class="cow-badge">🌾 Munch glowing grass</span>
-          <span class="cow-badge">📣 Space to moo-boost</span>
+          <span class="cow-badge">🎅 Bella's Christmas Eve</span>
+          <span class="cow-badge">🎁 Collect magical presents</span>
+          <span class="cow-badge">🔔 Space to jingle-boost</span>
         </div>
 
         <div id="game-container" class="game-stage">
@@ -191,47 +191,47 @@ const APPS = {
             <div class="hud-item hud-score"><span class="hud-label">Score</span><strong id="game-score">0</strong></div>
             <div class="hud-item hud-best"><span class="hud-label">Best</span><strong id="game-best">0</strong></div>
             <div class="hud-item hud-combo" id="game-combo-box"><span class="hud-label">Combo</span><strong id="game-combo">x1</strong></div>
-            <div class="hud-item hud-moo"><span class="hud-label">Moo</span><strong id="game-moo">Ready</strong></div>
-            <div class="hud-item hud-time"><span class="hud-label">Sunset</span><strong id="game-time">1:00</strong></div>
+            <div class="hud-item hud-moo"><span class="hud-label">Jingle</span><strong id="game-moo">Ready</strong></div>
+            <div class="hud-item hud-time"><span class="hud-label">Midnight</span><strong id="game-time">1:00</strong></div>
           </div>
 
           <div id="game-touch" class="game-touch">
-            <div class="touch-pad" role="group" aria-label="Move the cow">
+            <div class="touch-pad" role="group" aria-label="Move Bella the cow">
               <button type="button" id="touch-up" class="touch-btn touch-up" aria-label="Walk forward">▲</button>
               <button type="button" id="touch-left" class="touch-btn touch-left" aria-label="Turn left">◀</button>
               <button type="button" id="touch-down" class="touch-btn touch-down" aria-label="Walk backward">▼</button>
               <button type="button" id="touch-right" class="touch-btn touch-right" aria-label="Turn right">▶</button>
             </div>
-            <button type="button" id="touch-moo" class="touch-btn touch-moo" aria-label="Moo boost">MOO</button>
+            <button type="button" id="touch-moo" class="touch-btn touch-moo" aria-label="Jingle boost">HO HO</button>
           </div>
 
           <div id="game-start" class="game-overlay">
-            <span class="overlay-kicker">Moo Meadows</span>
-            <h2>Ready to graze?</h2>
-            <p>Help Bella explore Sunny Pasture in this vibe-coded 3D cow simulator. Munch glowing grass and golden clover before sunset — chain snacks to grow your combo!</p>
+            <span class="overlay-kicker">Christmas Eve at Moo Meadows</span>
+            <h2>Ready for a Merry Moo-mas?</h2>
+            <p>Help Bella the Christmas cow collect magical presents and golden gifts before midnight. Chain gifts to grow your combo and jingle-boost through the snow!</p>
             <div class="overlay-controls">
               <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move</span>
-              <span><kbd>Space</kbd> moo boost</span>
+              <span><kbd>Space</kbd> jingle boost</span>
               <span><kbd>P</kbd> pause</span>
             </div>
-            <button id="start-game-btn" class="btn game-btn" type="button">🌱 Start Grazing</button>
-            <p class="overlay-note">Golden clover is worth extra points. Mooing gives a burst of speed!</p>
+            <button id="start-game-btn" class="btn game-btn" type="button">🎄 Start Christmas Moo</button>
+            <p class="overlay-note">Golden gifts are worth extra points. Jingle boost gives a burst of sleigh speed!</p>
           </div>
 
           <div id="game-paused" class="game-overlay" style="display:none;">
-            <span class="overlay-kicker">Hay Break</span>
+            <span class="overlay-kicker">Cocoa Break</span>
             <h2>Paused</h2>
-            <p>The pasture will wait. Bella is probably thinking about grass.</p>
-            <button id="resume-game-btn" class="btn game-btn" type="button">▶ Resume Grazing</button>
+            <p>The snow will wait. Bella is probably dreaming of candy canes.</p>
+            <button id="resume-game-btn" class="btn game-btn" type="button">▶ Resume Sleighing</button>
           </div>
 
           <div id="game-over" class="game-overlay" style="display:none;">
-            <span class="overlay-kicker">Sunset</span>
-            <h2>Time’s Up!</h2>
+            <span class="overlay-kicker">Midnight</span>
+            <h2>Merry Moo-mas!</h2>
             <p class="final-line">Score <strong id="final-score">0</strong> · Best <strong id="final-best">0</strong></p>
-            <p class="final-grass">Grass munched: <strong id="final-grass">0</strong></p>
+            <p class="final-grass">Gifts collected: <strong id="final-grass">0</strong></p>
             <p class="final-combo">Top combo <strong id="final-combo">x1</strong></p>
-            <button id="restart-btn" class="btn game-btn" type="button">↻ Moo Again</button>
+            <button id="restart-btn" class="btn game-btn" type="button">↻ Play Again</button>
           </div>
         </div>
       </div>
@@ -419,6 +419,12 @@ const APPS = {
     body: `
       <h1>Settings</h1>
       <p class="settings-intro">Make Jonathan OS feel like home. Everything here is saved automatically in this browser.</p>
+
+      <div class="settings-group">
+        <h3>🎨 Theme</h3>
+        <p class="settings-note">Pick an Aero glass colour. Themes restyle the window frames, taskbar, Start menu and highlights.</p>
+        <div class="theme-grid" id="theme-grid" role="group" aria-label="Choose a theme"></div>
+      </div>
 
       <div class="settings-group">
         <h3>🖼️ Wallpaper</h3>
@@ -702,6 +708,45 @@ function toggleMaximize(appId) {
   focusTerminalInput(info.el);
 }
 
+/* ---------- Show desktop (Aero peek button) ---------- */
+let desktopMinimizedIds = [];
+function toggleShowDesktop() {
+  const infos = Array.from(openWindows.entries());
+  if (!infos.length) return;
+
+  const allMinimized = infos.every(([, info]) => info.minimized);
+  if (allMinimized) {
+    const restore = desktopMinimizedIds.length
+      ? desktopMinimizedIds
+      : infos.map(([id]) => id);
+    restore.forEach((id) => {
+      const info = openWindows.get(id);
+      if (!info || !info.minimized) return;
+      info.el.classList.remove('minimized');
+      info.minimized = false;
+      info.el.style.zIndex = ++zTop;
+    });
+    const lastId = restore[restore.length - 1];
+    const lastInfo = lastId ? openWindows.get(lastId) : null;
+    if (lastInfo) {
+      focusWindow(lastInfo.el);
+      focusTerminalInput(lastInfo.el);
+    }
+    desktopMinimizedIds = [];
+    return;
+  }
+
+  desktopMinimizedIds = [];
+  infos.forEach(([id, info]) => {
+    if (info.minimized) return;
+    desktopMinimizedIds.push(id);
+    info.minimized = true;
+    info.el.classList.add('minimized');
+    info.taskBtn.classList.remove('focused');
+    if (id === 'game' && activeGame && activeGame.pause) activeGame.pause();
+  });
+}
+
 
 /* ---------- Drag support (Windows) ---------- */
 function makeWindowDraggable(win) {
@@ -759,10 +804,10 @@ function makeWindowDraggable(win) {
 /* ---------- Taskbar layout helpers ---------- */
 function getTaskbarInsets() {
   const position = document.body.dataset.taskbarPosition || 'bottom';
-  if (position === 'top') return { top: 52, bottom: 0, left: 0, right: 0 };
-  if (position === 'left') return { top: 0, bottom: 0, left: 64, right: 0 };
-  if (position === 'right') return { top: 0, bottom: 0, left: 0, right: 64 };
-  return { top: 0, bottom: 52, left: 0, right: 0 };
+  if (position === 'top') return { top: 40, bottom: 0, left: 0, right: 0 };
+  if (position === 'left') return { top: 0, bottom: 0, left: 58, right: 0 };
+  if (position === 'right') return { top: 0, bottom: 0, left: 0, right: 58 };
+  return { top: 0, bottom: 40, left: 0, right: 0 };
 }
 
 function layoutDesktopIcons() {
@@ -836,6 +881,13 @@ function toggleStartMenu() {
 }
 function closeStartMenu() {
   startMenu.classList.add('hidden');
+  const search = document.getElementById('start-search-input');
+  if (search && search.value) {
+    search.value = '';
+    startMenu.querySelectorAll('.start-item.search-hidden').forEach((item) => {
+      item.classList.remove('search-hidden');
+    });
+  }
 }
 startBtn.addEventListener('click', (e) => {
   e.stopPropagation();
@@ -927,13 +979,31 @@ function initCVEditor() {
    ========================================================== */
 const SETTINGS_KEY = 'jonathanOS.settings.v1';
 const TASKBAR_POSITIONS = ['bottom', 'top', 'left', 'right'];
-const DEFAULT_WALLPAPER_PREVIEW = 'radial-gradient(circle at 25% 30%, #2a163b 0%, transparent 55%), radial-gradient(circle at 75% 70%, #10223a 0%, transparent 50%), linear-gradient(160deg, #0d0a15 0%, #05040a 100%)';
+const DEFAULT_WALLPAPER_PREVIEW = 'radial-gradient(ellipse 65% 50% at 50% 58%, rgba(196,241,255,0.9) 0%, rgba(88,186,250,0.55) 34%, rgba(20,124,220,0) 68%), radial-gradient(ellipse 55% 42% at 14% 16%, rgba(16,104,206,0.9) 0%, rgba(10,74,161,0) 70%), radial-gradient(ellipse 55% 50% at 88% 82%, rgba(9,62,142,0.92) 0%, rgba(10,74,161,0) 70%), linear-gradient(155deg, #073b82 0%, #0b63bd 34%, #32a6ec 54%, #0c58ae 76%, #062a62 100%)';
+
+const THEMES = [
+  { id: 'aero-blue', name: 'Aero Blue' },
+  { id: 'aero-rose', name: 'Aero Rose' },
+  { id: 'aero-violet', name: 'Aero Violet' },
+  { id: 'aero-emerald', name: 'Aero Emerald' },
+  { id: 'aero-crimson', name: 'Aero Crimson' },
+  { id: 'aero-amber', name: 'Aero Amber' },
+  { id: 'aero-teal', name: 'Aero Teal' },
+  { id: 'aero-graphite', name: 'Aero Graphite' }
+];
+const THEME_IDS = THEMES.map((theme) => theme.id);
+const DEFAULT_THEME = 'aero-blue';
 
 const WALLPAPERS = [
   {
+    id: 'harmony',
+    name: 'Harmony',
+    css: ''
+  },
+  {
     id: 'aurora',
     name: 'Aurora',
-    css: null
+    css: 'radial-gradient(circle at 25% 30%, #2a163b 0%, transparent 55%), radial-gradient(circle at 75% 70%, #10223a 0%, transparent 50%), linear-gradient(160deg, #0d0a15 0%, #05040a 100%)'
   },
   {
     id: 'nebula',
@@ -969,6 +1039,16 @@ const WALLPAPERS = [
     id: 'mint',
     name: 'Mint',
     css: 'radial-gradient(circle at 25% 25%, #0f5947 0%, transparent 55%), radial-gradient(circle at 80% 70%, #1c3d35 0%, transparent 55%), linear-gradient(160deg, #06130f 0%, #020605 100%)'
+  },
+  {
+    id: 'aero',
+    name: 'Aero',
+    css: 'radial-gradient(ellipse 70% 55% at 50% 62%, rgba(190,240,255,0.9) 0%, rgba(74,174,250,0.5) 36%, transparent 68%), radial-gradient(circle at 18% 22%, #0c5cc0 0%, transparent 58%), linear-gradient(150deg, #042a63 0%, #0a57ae 42%, #2b95e8 64%, #062b63 100%)'
+  },
+  {
+    id: 'reflection',
+    name: 'Reflection',
+    css: 'radial-gradient(ellipse 80% 45% at 50% 78%, rgba(74,196,235,0.55) 0%, transparent 65%), linear-gradient(180deg, #031c3c 0%, #083b6e 58%, #0a4d86 100%)'
   }
 ];
 
@@ -1004,15 +1084,17 @@ function loadSettings() {
   const taskbar = saved.taskbar && typeof saved.taskbar === 'object' ? saved.taskbar : {};
 
   const wallpaperType = ['preset', 'color', 'image'].includes(wallpaper.type) ? wallpaper.type : 'preset';
+  const theme = typeof saved.theme === 'string' && THEME_IDS.includes(saved.theme) ? saved.theme : DEFAULT_THEME;
   const cursorSize = Number(cursor.size);
   const cursorStyle = typeof cursor.style === 'string' &&
     Object.prototype.hasOwnProperty.call(CURSOR_THEMES, cursor.style) ? cursor.style : 'default';
   const taskbarPosition = TASKBAR_POSITIONS.includes(taskbar.position) ? taskbar.position : 'bottom';
 
   return {
+    theme,
     wallpaper: {
       type: wallpaperType,
-      id: typeof wallpaper.id === 'string' ? wallpaper.id : 'aurora',
+      id: typeof wallpaper.id === 'string' ? wallpaper.id : 'harmony',
       color: /^#[0-9a-f]{6}$/i.test(wallpaper.color) ? wallpaper.color : '#1a1030',
       src: typeof wallpaper.src === 'string' ? wallpaper.src : ''
     },
@@ -1054,6 +1136,11 @@ function wallpaperCssValue(wallpaper) {
     return `url("${wallpaper.src}")`;
   }
   return '';
+}
+
+function applyThemeSettings() {
+  const theme = THEME_IDS.includes(osSettings.theme) ? osSettings.theme : DEFAULT_THEME;
+  document.documentElement.dataset.theme = theme;
 }
 
 function applyTaskbarSettings() {
@@ -1106,7 +1193,8 @@ function buildCursorStyleCss(styleId, size) {
     html, body, body * { cursor: ${arrowUrl} ${hotspotX} ${hotspotY}, auto !important; }
     a, a *, button, button *, [role="button"], label, select,
     .desktop-icon, .desktop-icon *, .start-item, .taskbar-app, .swatch,
-    .wallpaper-option, .cursor-option, .taskbar-position, .settings-file, .boot-screen, .boot-skip,
+    .wallpaper-option, .cursor-option, .theme-option, .taskbar-position, .settings-file,
+    .start-replay, #show-desktop, .boot-screen, .boot-skip,
     input[type="range"], input[type="color"], input[type="file"],
     input[type="checkbox"] { cursor: ${ringUrl} ${center} ${center}, pointer !important; }
     input[type="text"], input[type="search"], input[type="email"], input[type="url"],
@@ -1218,6 +1306,7 @@ function processWallpaperFile(file, done) {
 }
 
 function initSettings() {
+  const themeGrid = document.getElementById('theme-grid');
   const wallpaperGrid = document.getElementById('wallpaper-grid');
   const cursorGrid = document.getElementById('cursor-grid');
   const colorInput = document.getElementById('wallpaper-color');
@@ -1228,6 +1317,15 @@ function initSettings() {
   if (!wallpaperGrid || !cursorGrid) return;
 
   clearTimeout(settingsStatusTimer);
+
+  const refreshThemeUI = () => {
+    if (!themeGrid) return;
+    themeGrid.querySelectorAll('.theme-option').forEach((button) => {
+      const active = button.dataset.theme === osSettings.theme;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  };
 
   const refreshWallpaperUI = () => {
     const activeId = osSettings.wallpaper.type === 'preset' ? osSettings.wallpaper.id : null;
@@ -1258,6 +1356,42 @@ function initSettings() {
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   };
+
+  if (themeGrid) {
+    themeGrid.innerHTML = '';
+    THEMES.forEach((theme) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'theme-option';
+      button.dataset.theme = theme.id;
+      button.title = theme.name + ' theme';
+      button.setAttribute('aria-pressed', 'false');
+
+      const preview = document.createElement('span');
+      preview.className = 'theme-preview';
+      preview.dataset.theme = theme.id;
+      preview.setAttribute('aria-hidden', 'true');
+      preview.innerHTML = '<span class="theme-preview-orb"></span>';
+
+      const name = document.createElement('span');
+      name.className = 'theme-name';
+      name.textContent = theme.name;
+
+      button.append(preview, name);
+      button.addEventListener('click', () => {
+        osSettings.theme = theme.id;
+        applyThemeSettings();
+        if (!saveSettings()) {
+          showSettingsStatus('Could not save your theme.', true);
+        } else {
+          showSettingsStatus(theme.name + ' theme applied.');
+        }
+        refreshThemeUI();
+      });
+
+      themeGrid.appendChild(button);
+    });
+  }
 
   wallpaperGrid.innerHTML = '';
   WALLPAPERS.forEach((wallpaper) => {
@@ -1338,11 +1472,11 @@ function initSettings() {
   const resetWallpaperBtn = document.getElementById('wallpaper-reset');
   if (resetWallpaperBtn) {
     resetWallpaperBtn.addEventListener('click', () => {
-      osSettings.wallpaper = { type: 'preset', id: 'aurora', color: '#1a1030', src: '' };
+      osSettings.wallpaper = { type: 'preset', id: 'harmony', color: '#1a1030', src: '' };
       applyWallpaperSettings();
       saveSettings();
       refreshWallpaperUI();
-      showSettingsStatus('Wallpaper reset to Aurora.');
+      showSettingsStatus('Wallpaper reset to Harmony.');
     });
   }
 
@@ -1439,6 +1573,7 @@ function initSettings() {
     });
   }
 
+  refreshThemeUI();
   refreshWallpaperUI();
   refreshCursorUI();
   refreshTaskbarUI();
@@ -1498,15 +1633,16 @@ Try these commands:
     'projects': { type: 'dir' }
   },
   '~/projects': {
-    'moo-meadows.txt': {
+    'christmas-moo.txt': {
       type: 'file',
-      content: `Moo Meadows — a Vibe Coded 3D Cow Simulator
-===========================================
-A small Three.js cow simulator built for Jonathan OS. Wander a sunny
-pasture as Bella the cow, munch glowing grass and golden clover, and
-moo-boost your way to a new meadow high score before sunset.
+      content: `Christmas at Moo Meadows — a Vibe Coded 3D Christmas Game
+========================================================
+A small Three.js Christmas game built for Jonathan OS. Wander a
+snowy Christmas Eve pasture as Bella the Christmas cow, collect
+magical presents and golden gifts, and jingle-boost your way to a
+new festive high score before midnight.
 
-Open it from the Start menu: 🐄 Vibe Coded 3D Cow Simulator`
+Open it from the Start menu: 🎄 Vibe Coded 3D Christmas Game`
     },
     'nemos.txt': {
       type: 'file',
@@ -2385,6 +2521,7 @@ function whenBootReady(callback) {
   }
 }
 
+applyThemeSettings();
 applyWallpaperSettings();
 applyCursorSettings();
 applyTaskbarSettings();
@@ -2423,6 +2560,33 @@ window.addEventListener('load', () => {
     });
   });
 
+  // 2b. Start menu search
+  const startSearch = document.getElementById('start-search-input');
+  if (startSearch) {
+    startSearch.addEventListener('input', () => {
+      const query = startSearch.value.trim().toLowerCase();
+      startMenu.querySelectorAll('.start-item').forEach((item) => {
+        const matches = !query || item.textContent.toLowerCase().includes(query);
+        item.classList.toggle('search-hidden', !matches);
+      });
+    });
+  }
+
+  // 2c. Start menu restart button
+  const startReplayBtn = document.getElementById('start-replay-boot');
+  if (startReplayBtn) {
+    startReplayBtn.addEventListener('click', () => {
+      closeStartMenu();
+      runBootSequence();
+    });
+  }
+
+  // 2d. Show desktop button
+  const showDesktopBtn = document.getElementById('show-desktop');
+  if (showDesktopBtn) {
+    showDesktopBtn.addEventListener('click', toggleShowDesktop);
+  }
+
   // 3. Auto-open (prefers <body data-auto-open="...">, then falls back to URL)
   const autoOpenAttr = document.body.dataset.autoOpen;
   let autoOpen = autoOpenAttr || 'home';
@@ -2434,7 +2598,7 @@ window.addEventListener('load', () => {
   whenBootReady(() => openApp(autoOpen));
 });
 
-/* ---------- 3D Cow Simulator Logic (Vibe Coded) ---------- */
+/* ---------- 3D Christmas Game Logic (Vibe Coded) ---------- */
 const COW_BEST_KEY = 'moo_meadows_best';
 const COW_SOUND_KEY = 'moo_meadows_sound';
 const COW_RUN_SECONDS = 60;
@@ -2514,8 +2678,8 @@ function initGame() {
         touchUp, touchDown, touchLeft, touchRight, touchMoo
       });
     } catch (err) {
-      console.error('Unable to start the 3D cow simulator:', err);
-      container.innerHTML = '<div class="game-error"><strong>Could not start Moo Meadows</strong><p>This vibe-coded 3D cow simulator needs WebGL. Try a different browser or enable hardware acceleration.</p></div>';
+      console.error('Unable to start the 3D Christmas game:', err);
+      container.innerHTML = '<div class="game-error"><strong>Could not start Christmas at Moo Meadows</strong><p>This vibe-coded 3D Christmas game needs WebGL. Try a different browser or enable hardware acceleration.</p></div>';
     }
   };
 
@@ -2529,7 +2693,7 @@ function initGame() {
   script.onload = bootGame;
   script.onerror = () => {
     if (token !== gameLoadToken) return;
-    container.innerHTML = '<div class="game-error"><strong>Could not load Three.js</strong><p>Check your internet connection and reopen Moo Meadows.</p></div>';
+    container.innerHTML = '<div class="game-error"><strong>Could not load Three.js</strong><p>Check your internet connection and reopen Christmas at Moo Meadows.</p></div>';
   };
   document.head.appendChild(script);
 }
@@ -2576,8 +2740,8 @@ function startThreeJSCowGame(refs) {
 
   // --- Renderer / Scene ---
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x9dd7f2);
-  scene.fog = new THREE.Fog(0xc5e9f7, 58, 125);
+  scene.background = new THREE.Color(0x08152b);
+  scene.fog = new THREE.Fog(0x13294f, 48, 125);
 
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 220);
   camera.position.set(0, 6.6, 13.5);
@@ -2588,11 +2752,11 @@ function startThreeJSCowGame(refs) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  // --- Lighting ---
-  scene.add(new THREE.HemisphereLight(0xdaf4ff, 0x5d883c, 0.85));
-  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+  // --- Lighting (moonlit Christmas Eve) ---
+  scene.add(new THREE.HemisphereLight(0xbcd6ff, 0x24314d, 1.0));
+  scene.add(new THREE.AmbientLight(0xdfeaff, 0.3));
 
-  const sunLight = new THREE.DirectionalLight(0xfff3d4, 0.95);
+  const sunLight = new THREE.DirectionalLight(0xdbe8ff, 0.95);
   sunLight.position.set(-28, 38, 20);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(1024, 1024);
@@ -2605,24 +2769,46 @@ function startThreeJSCowGame(refs) {
   sunLight.shadow.bias = -0.0008;
   scene.add(sunLight);
 
-  const sunDisc = new THREE.Mesh(
-    new THREE.SphereGeometry(4.5, 16, 12),
-    new THREE.MeshBasicMaterial({ color: 0xfff2a8 })
+  const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(4.5, 20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xfff8e0, fog: false })
   );
-  sunDisc.position.set(-46, 42, -78);
-  scene.add(sunDisc);
+  moon.position.set(-46, 42, -78);
+  scene.add(moon);
+  const moonGlow = new THREE.Mesh(
+    new THREE.SphereGeometry(6.8, 20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xfff2c4, transparent: true, opacity: 0.16, depthWrite: false, fog: false })
+  );
+  moonGlow.position.copy(moon.position);
+  scene.add(moonGlow);
 
-  // --- Ground & meadow patches ---
+  // --- Stars ---
+  const skyStarsGeo = new THREE.BufferGeometry();
+  const skyStarPositions = new Float32Array(170 * 3);
+  for (let i = 0; i < 170; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const radius = 95 + Math.random() * 35;
+    skyStarPositions[i * 3] = Math.cos(angle) * radius;
+    skyStarPositions[i * 3 + 1] = 18 + Math.random() * 68;
+    skyStarPositions[i * 3 + 2] = Math.sin(angle) * radius - 35;
+  }
+  skyStarsGeo.setAttribute('position', new THREE.BufferAttribute(skyStarPositions, 3));
+  const skyStars = new THREE.Points(skyStarsGeo, new THREE.PointsMaterial({
+    color: 0xe8f2ff, size: 0.7, sizeAttenuation: true, transparent: true, opacity: 0.9, depthWrite: false, fog: false
+  }));
+  scene.add(skyStars);
+
+  // --- Snow-covered ground & patches ---
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(220, 170),
-    new THREE.MeshLambertMaterial({ color: 0x7ec850 })
+    new THREE.MeshLambertMaterial({ color: 0xdce9fb })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
 
   const patchGeo = new THREE.CircleGeometry(1, 24);
-  const patchColors = [0x83d155, 0x74be49, 0x8bd85e, 0x6eb544];
+  const patchColors = [0xeaf3ff, 0xcfe0f6, 0xffffff, 0xd6e5f9];
   const patchSpots = [
     [-12, 6, 13, 0.8, 0], [16, -8, 11, 0.7, 1], [4, 16, 10, 0.6, 2],
     [-22, -12, 9, 0.8, 3], [24, 12, 12, 0.7, 2], [-4, -16, 12, 0.6, 0],
@@ -2637,7 +2823,7 @@ function startThreeJSCowGame(refs) {
     scene.add(patch);
   });
 
-  const pathMat = new THREE.MeshLambertMaterial({ color: 0xd0ac70 });
+  const pathMat = new THREE.MeshLambertMaterial({ color: 0xbcd0e8 });
   const pathGeo = new THREE.CircleGeometry(1, 14);
   for (let i = 0; i < 14; i++) {
     const t = i / 13;
@@ -2653,8 +2839,8 @@ function startThreeJSCowGame(refs) {
 
   // --- Distant hills ---
   const hillMats = [
-    new THREE.MeshLambertMaterial({ color: 0x6fae57 }),
-    new THREE.MeshLambertMaterial({ color: 0x5c9b4b })
+    new THREE.MeshLambertMaterial({ color: 0xdbe8f8 }),
+    new THREE.MeshLambertMaterial({ color: 0xc4d6ee })
   ];
   const hillSpecs = [
     [-70, -55, 26, 9, 0], [0, -78, 32, 10, 1], [68, -50, 24, 8, 0],
@@ -2669,9 +2855,9 @@ function startThreeJSCowGame(refs) {
 
   // --- Clouds ---
   const cloudMat = new THREE.MeshLambertMaterial({
-    color: 0xffffff,
-    emissive: 0x8fa9bc,
-    emissiveIntensity: 0.3
+    color: 0xe3edf9,
+    emissive: 0x5b7898,
+    emissiveIntensity: 0.35
   });
   const cloudGeo = new THREE.SphereGeometry(1, 10, 8);
   const cloudSpecs = [
@@ -2693,10 +2879,27 @@ function startThreeJSCowGame(refs) {
     clouds.push(cloud);
   });
 
+  // --- Snowfall ---
+  const SNOW_COUNT = 420;
+  const snowGeo = new THREE.BufferGeometry();
+  const snowPositions = new Float32Array(SNOW_COUNT * 3);
+  const snowSpeeds = new Float32Array(SNOW_COUNT);
+  for (let i = 0; i < SNOW_COUNT; i++) {
+    snowPositions[i * 3] = (Math.random() * 2 - 1) * 56;
+    snowPositions[i * 3 + 1] = Math.random() * 26;
+    snowPositions[i * 3 + 2] = (Math.random() * 2 - 1) * 46;
+    snowSpeeds[i] = 1.3 + Math.random() * 2.2;
+  }
+  snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+  const snowPoints = new THREE.Points(snowGeo, new THREE.PointsMaterial({
+    color: 0xffffff, size: 0.22, sizeAttenuation: true, transparent: true, opacity: 0.88, depthWrite: false
+  }));
+  scene.add(snowPoints);
+
   // --- Fence around the pasture ---
   (function buildFence() {
-    const wood = new THREE.MeshLambertMaterial({ color: 0x8b5a34 });
-    const woodDark = new THREE.MeshLambertMaterial({ color: 0x6f4526 });
+    const wood = new THREE.MeshLambertMaterial({ color: 0x7a5235 });
+    const woodDark = new THREE.MeshLambertMaterial({ color: 0x5f3e28 });
     const postGeo = new THREE.BoxGeometry(0.28, 1.5, 0.28);
     const railXGeo = new THREE.BoxGeometry(80, 0.16, 0.14);
     const railZGeo = new THREE.BoxGeometry(0.14, 0.16, 56);
@@ -2719,32 +2922,76 @@ function startThreeJSCowGame(refs) {
         scene.add(rail);
       });
     });
+    const snowMat = new THREE.MeshLambertMaterial({ color: 0xf4f9ff });
+    const snowXGeo = new THREE.BoxGeometry(80, 0.09, 0.22);
+    const snowZGeo = new THREE.BoxGeometry(0.22, 0.09, 56);
+    [0.55, 1.15].forEach((y) => {
+      [-28, 28].forEach((z) => {
+        const snowRail = new THREE.Mesh(snowXGeo, snowMat);
+        snowRail.position.set(0, y + 0.12, z);
+        scene.add(snowRail);
+      });
+      [-40, 40].forEach((x) => {
+        const snowRail = new THREE.Mesh(snowZGeo, snowMat);
+        snowRail.position.set(x, y + 0.12, 0);
+        scene.add(snowRail);
+      });
+    });
   })();
 
-  // --- Trees ---
-  const trunkGeo = new THREE.CylinderGeometry(0.26, 0.4, 2.6, 8);
-  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x7a5230 });
-  const leafGeo = new THREE.IcosahedronGeometry(1.35, 1);
-  const leafMats = [0x3f9142, 0x4fa64a, 0x367d3b].map((c) => new THREE.MeshLambertMaterial({ color: c }));
+  // --- Christmas trees ---
+  const trunkGeo = new THREE.CylinderGeometry(0.24, 0.36, 2.4, 8);
+  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x6b4429 });
+  const treeSnowMat = new THREE.MeshLambertMaterial({ color: 0xf4f9ff });
+  const treeGreenMats = [0x17603a, 0x1b6b40, 0x12502f].map((c) => new THREE.MeshLambertMaterial({ color: c }));
+  const ornamentMats = [0xe53935, 0xffd166, 0x4fa3ff, 0xf78fb3, 0x9be564].map((c) =>
+    new THREE.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: 0.35 })
+  );
+  const treeStarMat = new THREE.MeshLambertMaterial({ color: 0xffe066, emissive: 0xffb300, emissiveIntensity: 0.95 });
+  const treeStarGeo = new THREE.OctahedronGeometry(0.34, 0);
+  const ornamentGeo = new THREE.SphereGeometry(0.12, 7, 5);
+  const tierGeo = new THREE.ConeGeometry(1.55, 1.75, 9);
+  const tierSpecs = [
+    [1.6, 1.12, 1.08],
+    [2.55, 0.94, 0.98],
+    [3.45, 0.74, 0.88],
+    [4.3, 0.54, 0.78]
+  ];
   function makeTree(x, z, scale, background) {
     const group = new THREE.Group();
     const trunk = new THREE.Mesh(trunkGeo, trunkMat);
-    trunk.position.y = 1.3;
+    trunk.position.y = 1.05;
     trunk.castShadow = !background;
     group.add(trunk);
-    const blobs = [
-      [0, 3.1, 0, 1.45],
-      [-1.05, 2.55, 0.2, 1.0],
-      [1.0, 2.7, -0.15, 1.05],
-      [0.15, 3.8, 0.1, 0.95]
-    ];
-    blobs.forEach(([bx, by, bz, bs], i) => {
-      const leaf = new THREE.Mesh(leafGeo, leafMats[(i + Math.abs(Math.round(x + z))) % leafMats.length]);
-      leaf.position.set(bx, by, bz);
-      leaf.scale.setScalar(bs);
-      leaf.castShadow = !background;
-      group.add(leaf);
+    const seed = Math.abs(Math.round(x * 7 + z * 13));
+    tierSpecs.forEach(([y, s, h], i) => {
+      const tier = new THREE.Mesh(tierGeo, treeGreenMats[(seed + i) % treeGreenMats.length]);
+      tier.position.y = y;
+      tier.scale.set(s, h, s);
+      tier.castShadow = !background;
+      group.add(tier);
+      if (!background || i >= 2) {
+        const snow = new THREE.Mesh(tierGeo, treeSnowMat);
+        snow.position.y = y + h * 0.4375;
+        snow.scale.set(s * 0.62, h * 0.5, s * 0.62);
+        group.add(snow);
+      }
+      if (!background && i < 3) {
+        for (let k = 0; k < 4; k++) {
+          const ang = (k / 4) * Math.PI * 2 + seed * 0.7 + i * 0.9;
+          const dy = -(0.06 + (k % 2) * 0.28) * h;
+          const rad = 1.55 * s * (0.5 - dy / (1.75 * h)) + 0.02;
+          const orb = new THREE.Mesh(ornamentGeo, ornamentMats[(seed + i * 2 + k) % ornamentMats.length]);
+          orb.position.set(Math.cos(ang) * rad, y + dy, Math.sin(ang) * rad);
+          group.add(orb);
+        }
+      }
     });
+    const star = new THREE.Mesh(treeStarGeo, treeStarMat);
+    star.position.y = 5.25;
+    star.scale.set(0.85, 1.15, 0.85);
+    star.rotation.y = Math.PI / 4;
+    group.add(star);
     group.position.set(x, 0, z);
     group.scale.setScalar(scale);
     group.rotation.y = x * 0.37 + z * 0.71;
@@ -2761,9 +3008,10 @@ function startThreeJSCowGame(refs) {
     [38, 38, 1.4], [14, 41, 1.5], [-15, 41, 1.4], [-40, 36, 1.6]
   ].forEach(([x, z, s]) => makeTree(x, z, s, true));
 
-  // --- Rocks ---
+  // --- Snow-capped rocks ---
   const rockGeo = new THREE.DodecahedronGeometry(0.85, 0);
-  const rockMat = new THREE.MeshLambertMaterial({ color: 0x8e9387 });
+  const rockMat = new THREE.MeshLambertMaterial({ color: 0x7b8698 });
+  const rockSnowMat = new THREE.MeshLambertMaterial({ color: 0xf6faff });
   [[16, 8, 1], [-13, 6, 1.05], [6, 16, 0.85], [25, 3, 0.95]].forEach(([x, z, s]) => {
     const rock = new THREE.Mesh(rockGeo, rockMat);
     rock.position.set(x, 0.38 * s, z);
@@ -2772,6 +3020,12 @@ function startThreeJSCowGame(refs) {
     rock.castShadow = true;
     rock.receiveShadow = true;
     scene.add(rock);
+    const cap = new THREE.Mesh(rockGeo, rockSnowMat);
+    cap.position.set(x, 0.62 * s, z);
+    cap.scale.set(s * 0.82, s * 0.26, s * 0.76);
+    cap.rotation.set(0.2, x + z, 0.1);
+    cap.castShadow = true;
+    scene.add(cap);
     obstacles.push({ x, z, r: 0.8 * s });
   });
 
@@ -2804,6 +3058,19 @@ function startThreeJSCowGame(refs) {
       panel.rotation.z = -side * roofAngle;
       panel.castShadow = true;
       group.add(panel);
+    });
+
+    // Snow settled on the barn roof
+    const barnSnowMat = new THREE.MeshLambertMaterial({ color: 0xf4f9ff });
+    [-1, 1].forEach((side) => {
+      const snowPanel = new THREE.Mesh(new THREE.BoxGeometry(roofLen * 0.96, 0.14, 8.6), barnSnowMat);
+      snowPanel.position.set(
+        side * (2.5 + Math.sin(roofAngle) * 0.21),
+        6.4 + Math.cos(roofAngle) * 0.21,
+        0
+      );
+      snowPanel.rotation.z = -side * roofAngle;
+      group.add(snowPanel);
     });
 
     const gableShape = new THREE.Shape();
@@ -2845,6 +3112,39 @@ function startThreeJSCowGame(refs) {
     loftGlass.position.set(0, 4.65, 4.07);
     group.add(loftGlass);
 
+    // Christmas wreath around the loft window
+    const wreathMat = new THREE.MeshLambertMaterial({ color: 0x1c7a3d, emissive: 0x0a3a1a, emissiveIntensity: 0.35 });
+    const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.16, 8, 22), wreathMat);
+    wreath.position.set(0, 4.65, 4.19);
+    group.add(wreath);
+    const berryMat = new THREE.MeshLambertMaterial({ color: 0xd32f2f, emissive: 0x600b0b, emissiveIntensity: 0.5 });
+    const berryGeo = new THREE.SphereGeometry(0.09, 7, 5);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const berry = new THREE.Mesh(berryGeo, berryMat);
+      berry.position.set(Math.cos(a) * 0.78, 4.65 + Math.sin(a) * 0.78, 4.3);
+      group.add(berry);
+    }
+    const bowMat = new THREE.MeshLambertMaterial({ color: 0xd32f2f, emissive: 0x5c0b0b, emissiveIntensity: 0.4 });
+    [-0.22, 0.22].forEach((dx) => {
+      const bow = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), bowMat);
+      bow.scale.set(1.25, 0.75, 0.45);
+      bow.position.set(dx, 3.9, 4.29);
+      bow.rotation.z = dx > 0 ? -0.4 : 0.4;
+      group.add(bow);
+    });
+
+    // String of colourful Christmas lights along the front gable
+    const lightColors = [0xff4d4d, 0xffd166, 0x4dffa6, 0x7fb8ff, 0xff8ad8];
+    const lightGeo = new THREE.SphereGeometry(0.13, 7, 5);
+    for (let i = 0; i < 12; i++) {
+      const lx = -4.8 + i * (9.6 / 11);
+      const ly = 5.62 + (1 - Math.abs(lx) / 5.5) * 1.55;
+      const bulb = new THREE.Mesh(lightGeo, new THREE.MeshBasicMaterial({ color: lightColors[i % lightColors.length] }));
+      bulb.position.set(lx, ly, 4.16);
+      group.add(bulb);
+    }
+
     group.position.set(29, 0, -20);
     group.rotation.y = -0.35;
     scene.add(group);
@@ -2864,10 +3164,10 @@ function startThreeJSCowGame(refs) {
   });
   obstacles.push({ x: 22.3, z: -13.2, r: 2.2 });
 
-  // --- Pond ---
+  // --- Frozen pond ---
   const pondRim = new THREE.Mesh(
     new THREE.CircleGeometry(5.6, 36),
-    new THREE.MeshLambertMaterial({ color: 0xc7b386 })
+    new THREE.MeshLambertMaterial({ color: 0xe4eefb })
   );
   pondRim.rotation.x = -Math.PI / 2;
   pondRim.scale.set(1.3, 0.85, 1);
@@ -2875,14 +3175,14 @@ function startThreeJSCowGame(refs) {
   pondRim.receiveShadow = true;
   scene.add(pondRim);
 
-  const pondMat = new THREE.MeshPhongMaterial({ color: 0x4aa8de, shininess: 110, specular: 0xbfe9ff });
+  const pondMat = new THREE.MeshPhongMaterial({ color: 0x9ed8f2, shininess: 150, specular: 0xffffff, emissive: 0x0d3554, emissiveIntensity: 0.35 });
   const pond = new THREE.Mesh(new THREE.CircleGeometry(5, 36), pondMat);
   pond.rotation.x = -Math.PI / 2;
   pond.scale.set(1.3, 0.85, 1);
   pond.position.set(-27, 0.03, 12);
   scene.add(pond);
 
-  const lilyMat = new THREE.MeshLambertMaterial({ color: 0x4f9e45 });
+  const lilyMat = new THREE.MeshLambertMaterial({ color: 0xf1f8ff });
   [[-29, 10.5, 0.55], [-25, 13.2, 0.42], [-28.5, 13.4, 0.34]].forEach(([x, z, s]) => {
     const pad = new THREE.Mesh(new THREE.CircleGeometry(1, 12), lilyMat);
     pad.rotation.x = -Math.PI / 2;
@@ -2891,6 +3191,107 @@ function startThreeJSCowGame(refs) {
     scene.add(pad);
   });
   obstacles.push({ x: -27, z: 12, r: 0, rx: 6.5, rz: 4.25 });
+
+  // --- Snowman & decorative presents ---
+  (function buildSnowman() {
+    const group = new THREE.Group();
+    const snowMat = new THREE.MeshLambertMaterial({ color: 0xf7fbff });
+    const coalMat = new THREE.MeshBasicMaterial({ color: 0x15181e });
+    const carrotMat = new THREE.MeshLambertMaterial({ color: 0xf28c28 });
+    const addBall = (radius, y) => {
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(radius, 16, 12), snowMat);
+      ball.position.y = y;
+      ball.castShadow = true;
+      ball.receiveShadow = true;
+      group.add(ball);
+    };
+    addBall(0.95, 0.82);
+    addBall(0.7, 2.02);
+    addBall(0.52, 3.0);
+
+    const coalGeo = new THREE.SphereGeometry(0.065, 6, 5);
+    const addCoal = (x, y, z, s) => {
+      const coal = new THREE.Mesh(coalGeo, coalMat);
+      coal.position.set(x, y, z);
+      coal.scale.setScalar(s || 1);
+      group.add(coal);
+    };
+    addCoal(-0.18, 3.14, 0.45, 1.15);
+    addCoal(0.18, 3.14, 0.45, 1.15);
+    addCoal(-0.22, 2.86, 0.43, 0.8);
+    addCoal(0, 2.79, 0.5, 0.9);
+    addCoal(0.22, 2.86, 0.43, 0.8);
+    [1.72, 1.98, 2.24].forEach((y, i) => addCoal(0, y, 0.62 - Math.abs(i - 1) * 0.06, 1));
+
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.42, 7), carrotMat);
+    nose.rotation.x = Math.PI / 2;
+    nose.position.set(0, 3.0, 0.68);
+    group.add(nose);
+
+    const armMat = new THREE.MeshLambertMaterial({ color: 0x5c3b22 });
+    [-1, 1].forEach((side) => {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.25, 6), armMat);
+      arm.position.set(side * 0.95, 2.22, 0);
+      arm.rotation.z = side * 1.05;
+      group.add(arm);
+    });
+
+    const scarfMat = new THREE.MeshLambertMaterial({ color: 0xc62828 });
+    const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.1, 8, 18), scarfMat);
+    scarf.rotation.x = Math.PI / 2;
+    scarf.position.y = 2.6;
+    group.add(scarf);
+    const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.7, 0.12), scarfMat);
+    scarfTail.position.set(0.34, 2.28, 0.42);
+    scarfTail.rotation.z = -0.15;
+    group.add(scarfTail);
+
+    const hatMat = new THREE.MeshLambertMaterial({ color: 0xc62828 });
+    const trimMat = new THREE.MeshLambertMaterial({ color: 0xf8f5ef });
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.13, 16), trimMat);
+    brim.position.y = 3.48;
+    group.add(brim);
+    const hatCone = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.68, 12), hatMat);
+    hatCone.position.set(0.05, 3.82, 0);
+    hatCone.rotation.z = -0.2;
+    group.add(hatCone);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), trimMat);
+    pom.position.set(0.28, 4.13, 0);
+    group.add(pom);
+
+    group.position.set(-12, 0, 1.5);
+    group.rotation.y = 0.25;
+    scene.add(group);
+    obstacles.push({ x: -12, z: 1.5, r: 1.25 });
+  })();
+
+  function makeDecorGift(x, z, size, boxColor, ribbonColor, rotY) {
+    const gift = new THREE.Group();
+    const box = new THREE.Mesh(new THREE.BoxGeometry(size, size * 0.82, size), new THREE.MeshLambertMaterial({ color: boxColor }));
+    box.position.y = size * 0.41;
+    box.castShadow = true;
+    gift.add(box);
+    const ribbonMat = new THREE.MeshLambertMaterial({ color: ribbonColor });
+    const ribA = new THREE.Mesh(new THREE.BoxGeometry(size * 1.05, size * 0.86, size * 0.2), ribbonMat);
+    ribA.position.y = size * 0.41;
+    gift.add(ribA);
+    const ribB = new THREE.Mesh(new THREE.BoxGeometry(size * 0.2, size * 0.86, size * 1.05), ribbonMat);
+    ribB.position.y = size * 0.41;
+    gift.add(ribB);
+    [-1, 1].forEach((side) => {
+      const bow = new THREE.Mesh(new THREE.SphereGeometry(size * 0.15, 7, 5), ribbonMat);
+      bow.position.set(side * size * 0.14, size * 0.88, 0);
+      bow.scale.set(1.2, 0.75, 0.8);
+      gift.add(bow);
+    });
+    gift.position.set(x, 0, z);
+    gift.rotation.y = rotY;
+    scene.add(gift);
+  }
+  makeDecorGift(-9.4, -9.2, 0.95, 0xc62828, 0xffd166, 0.3);
+  makeDecorGift(-6.7, -11.3, 0.75, 0x1f7a43, 0xffe27a, -0.4);
+  makeDecorGift(-9.9, -11.1, 0.62, 0x2456a6, 0xf1f5ff, 0.8);
+  obstacles.push({ x: -8.8, z: -10.6, r: 2.6 });
 
   function isFreeSpot(x, z, margin) {
     if (Math.abs(x) > COW_BOUNDS.x - margin || Math.abs(z) > COW_BOUNDS.z - margin) return false;
@@ -2928,10 +3329,10 @@ function startThreeJSCowGame(refs) {
     return true;
   }
 
-  // --- Ambient grass & wildflowers ---
-  const ambientGrassGeo = new THREE.ConeGeometry(0.12, 0.5, 4);
-  const ambientGrassMat = new THREE.MeshLambertMaterial({ color: 0x3f9a3c });
-  for (let i = 0; i < 28; i++) {
+  // --- Snow mounds & holly bushes ---
+  const snowMoundGeo = new THREE.SphereGeometry(1, 10, 7);
+  const snowMoundMat = new THREE.MeshLambertMaterial({ color: 0xf1f7ff });
+  for (let i = 0; i < 24; i++) {
     let x = 0;
     let z = 0;
     for (let tries = 0; tries < 30; tries++) {
@@ -2939,22 +3340,17 @@ function startThreeJSCowGame(refs) {
       z = (Math.random() * 2 - 1) * 23;
       if (isFreeSpot(x, z, 1)) break;
     }
-    const clump = new THREE.Group();
-    for (let j = 0; j < 3; j++) {
-      const blade = new THREE.Mesh(ambientGrassGeo, ambientGrassMat);
-      blade.position.set((j - 1) * 0.14, 0.25, (j % 2 ? 0.1 : -0.08));
-      blade.rotation.z = (j - 1) * 0.25;
-      clump.add(blade);
-    }
-    clump.position.set(x, 0, z);
-    scene.add(clump);
+    const mound = new THREE.Mesh(snowMoundGeo, snowMoundMat);
+    mound.position.set(x, -0.06, z);
+    mound.scale.set(0.55 + Math.random() * 0.7, 0.16 + Math.random() * 0.14, 0.45 + Math.random() * 0.55);
+    mound.receiveShadow = true;
+    scene.add(mound);
   }
 
-  const flowerStemGeo = new THREE.CylinderGeometry(0.025, 0.03, 0.45, 5);
-  const flowerStemMat = new THREE.MeshLambertMaterial({ color: 0x4a9c47 });
-  const flowerHeadGeo = new THREE.SphereGeometry(0.11, 6, 5);
-  const flowerMats = [0xfff1a8, 0xffffff, 0xffb7d5, 0xc9b6ff, 0xffd166]
-    .map((c) => new THREE.MeshLambertMaterial({ color: c }));
+  const hollyGeo = new THREE.IcosahedronGeometry(0.42, 1);
+  const hollyMat = new THREE.MeshLambertMaterial({ color: 0x1c6b3a });
+  const hollyBerryGeo = new THREE.SphereGeometry(0.075, 6, 5);
+  const hollyBerryMat = new THREE.MeshLambertMaterial({ color: 0xd32f2f, emissive: 0x5c0b0b, emissiveIntensity: 0.45 });
   for (let i = 0; i < 16; i++) {
     let x = 0;
     let z = 0;
@@ -2963,68 +3359,87 @@ function startThreeJSCowGame(refs) {
       z = (Math.random() * 2 - 1) * 22;
       if (isFreeSpot(x, z, 1)) break;
     }
-    const stem = new THREE.Mesh(flowerStemGeo, flowerStemMat);
-    stem.position.set(x, 0.22, z);
-    scene.add(stem);
-    const head = new THREE.Mesh(flowerHeadGeo, flowerMats[i % flowerMats.length]);
-    head.position.set(x, 0.48, z);
-    scene.add(head);
+    const bush = new THREE.Group();
+    [[-0.25, 0.28, 0, 0.9], [0.26, 0.24, 0.08, 0.75], [0.02, 0.44, -0.05, 0.7]].forEach(([bx, by, bz, bs]) => {
+      const leaf = new THREE.Mesh(hollyGeo, hollyMat);
+      leaf.position.set(bx, by, bz);
+      leaf.scale.setScalar(bs);
+      leaf.castShadow = true;
+      bush.add(leaf);
+    });
+    for (let b = 0; b < 4; b++) {
+      const ang = (b / 4) * Math.PI * 2 + i;
+      const berry = new THREE.Mesh(hollyBerryGeo, hollyBerryMat);
+      berry.position.set(Math.cos(ang) * 0.26, 0.4 + (b % 2) * 0.12, Math.sin(ang) * 0.26);
+      bush.add(berry);
+    }
+    bush.position.set(x, 0, z);
+    bush.rotation.y = i * 1.3;
+    scene.add(bush);
   }
 
-  // --- Collectible glowing grass tufts ---
-  const tuftBladeGeo = new THREE.ConeGeometry(0.15, 0.9, 4);
+  // --- Collectible magical presents ---
+  const giftBoxGeo = new THREE.BoxGeometry(0.72, 0.6, 0.72);
+  const giftRibbonLongGeo = new THREE.BoxGeometry(0.78, 0.64, 0.16);
+  const giftRibbonWideGeo = new THREE.BoxGeometry(0.16, 0.64, 0.78);
+  const giftBowGeo = new THREE.SphereGeometry(0.14, 8, 6);
   const tuftHaloGeo = new THREE.CircleGeometry(0.95, 20);
-  const tuftBlossomGeo = new THREE.SphereGeometry(0.14, 8, 6);
-  const tuftGreenMats = {
-    blade: new THREE.MeshLambertMaterial({ color: 0x6fe65d, emissive: 0x1d6b12, emissiveIntensity: 0.65 }),
-    halo: new THREE.MeshBasicMaterial({ color: 0x8dff73, transparent: true, opacity: 0.22, depthWrite: false }),
-    blossom: new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x99aaff, emissiveIntensity: 0.4 })
-  };
-  const tuftGoldMats = {
-    blade: new THREE.MeshLambertMaterial({ color: 0xffd84a, emissive: 0x8a5200, emissiveIntensity: 0.8 }),
-    halo: new THREE.MeshBasicMaterial({ color: 0xffe57a, transparent: true, opacity: 0.25, depthWrite: false }),
-    blossom: new THREE.MeshLambertMaterial({ color: 0xfff6c2, emissive: 0xffcc44, emissiveIntensity: 0.6 })
+  const giftMats = {
+    red: new THREE.MeshLambertMaterial({ color: 0xd93a3a, emissive: 0x5a0c0c, emissiveIntensity: 0.55 }),
+    green: new THREE.MeshLambertMaterial({ color: 0x2fa35f, emissive: 0x0a3d20, emissiveIntensity: 0.55 }),
+    gold: new THREE.MeshLambertMaterial({ color: 0xffd24a, emissive: 0x8a5200, emissiveIntensity: 0.8 }),
+    ribbonGold: new THREE.MeshLambertMaterial({ color: 0xffe27a, emissive: 0x9a6b00, emissiveIntensity: 0.65 }),
+    ribbonRed: new THREE.MeshLambertMaterial({ color: 0xe53935, emissive: 0x6e0d0d, emissiveIntensity: 0.65 }),
+    haloGreen: new THREE.MeshBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0.3, depthWrite: false }),
+    haloGold: new THREE.MeshBasicMaterial({ color: 0xffe57a, transparent: true, opacity: 0.34, depthWrite: false })
   };
 
-  function setTuftType(tuftGroup, golden) {
-    const mats = golden ? tuftGoldMats : tuftGreenMats;
+  function setTuftType(tuftGroup, golden, variantRed) {
+    const isRed = variantRed === undefined ? Math.random() < 0.5 : !!variantRed;
+    const boxMat = golden ? giftMats.gold : (isRed ? giftMats.red : giftMats.green);
+    const ribbonMat = golden ? giftMats.ribbonRed : giftMats.ribbonGold;
     tuftGroup.userData.golden = golden;
-    tuftGroup.userData.blades.forEach((blade) => { blade.material = mats.blade; });
-    tuftGroup.userData.halo.material = mats.halo;
-    tuftGroup.userData.blossoms.forEach((blossom) => { blossom.material = mats.blossom; });
-    tuftGroup.scale.setScalar(golden ? 1.16 : 1);
+    tuftGroup.userData.variantRed = isRed;
+    tuftGroup.userData.boxes.forEach((mesh) => { mesh.material = boxMat; });
+    tuftGroup.userData.ribbons.forEach((mesh) => { mesh.material = ribbonMat; });
+    tuftGroup.userData.bows.forEach((mesh) => { mesh.material = ribbonMat; });
+    tuftGroup.userData.halo.material = golden ? giftMats.haloGold : giftMats.haloGreen;
+    tuftGroup.scale.setScalar(golden ? 1.14 : 1);
   }
 
   function makeTuft(golden) {
     const group = new THREE.Group();
-    const mats = golden ? tuftGoldMats : tuftGreenMats;
-    const blades = [];
-    for (let i = 0; i < 6; i++) {
-      const angle = (i / 6) * Math.PI * 2;
-      const blade = new THREE.Mesh(tuftBladeGeo, mats.blade);
-      const radius = i === 0 ? 0 : 0.28;
-      blade.position.set(Math.cos(angle) * radius, 0.5, Math.sin(angle) * radius);
-      if (i > 0) {
-        blade.rotation.z = Math.cos(angle) * 0.35;
-        blade.rotation.x = Math.sin(angle) * 0.35;
-      }
-      blade.scale.y = 0.85 + (i % 2) * 0.25;
-      blades.push(blade);
-      group.add(blade);
-    }
-    const halo = new THREE.Mesh(tuftHaloGeo, mats.halo);
+    const boxMat = golden ? giftMats.gold : giftMats.red;
+    const ribbonMat = golden ? giftMats.ribbonRed : giftMats.ribbonGold;
+    const box = new THREE.Mesh(giftBoxGeo, boxMat);
+    box.position.y = 0.42;
+    box.castShadow = true;
+    group.add(box);
+    const ribbonA = new THREE.Mesh(giftRibbonLongGeo, ribbonMat);
+    ribbonA.position.y = 0.42;
+    group.add(ribbonA);
+    const ribbonB = new THREE.Mesh(giftRibbonWideGeo, ribbonMat);
+    ribbonB.position.y = 0.42;
+    group.add(ribbonB);
+    const bows = [];
+    [-0.13, 0.13].forEach((x) => {
+      const bow = new THREE.Mesh(giftBowGeo, ribbonMat);
+      bow.position.set(x, 0.8, 0);
+      bow.scale.set(1, 0.7, 0.8);
+      group.add(bow);
+      bows.push(bow);
+    });
+    const knot = new THREE.Mesh(giftBowGeo, ribbonMat);
+    knot.position.set(0, 0.82, 0);
+    knot.scale.setScalar(0.6);
+    group.add(knot);
+    bows.push(knot);
+    const halo = new THREE.Mesh(tuftHaloGeo, golden ? giftMats.haloGold : giftMats.haloGreen);
     halo.rotation.x = -Math.PI / 2;
     halo.position.y = 0.035;
     group.add(halo);
-    const blossomA = new THREE.Mesh(tuftBlossomGeo, mats.blossom);
-    blossomA.position.set(0.05, 1.05, 0.02);
-    group.add(blossomA);
-    const blossomB = new THREE.Mesh(tuftBlossomGeo, mats.blossom);
-    blossomB.position.set(-0.25, 0.8, 0.18);
-    blossomB.scale.setScalar(0.8);
-    group.add(blossomB);
-    group.userData = { golden, blades, halo, blossoms: [blossomA, blossomB] };
-    group.scale.setScalar(golden ? 1.16 : 1);
+    group.userData = { golden, variantRed: true, boxes: [box], ribbons: [ribbonA, ribbonB], bows, halo };
+    group.scale.setScalar(golden ? 1.14 : 1);
     return group;
   }
 
@@ -3070,7 +3485,7 @@ function startThreeJSCowGame(refs) {
     const spot = findFreeTuftSpot(minDistFromCow, tuft.mesh);
     tuft.mesh.position.set(spot.x, 0, spot.z);
     tuft.phase = Math.random() * Math.PI * 2;
-    setTuftType(tuft.mesh, Math.random() < 0.18);
+    setTuftType(tuft.mesh, Math.random() < 0.18, Math.random() < 0.5);
     tuft.mesh.visible = true;
   }
 
@@ -3169,11 +3584,31 @@ function startThreeJSCowGame(refs) {
       head.add(horn);
     });
 
+    // Santa hat perched between the horns
+    const hatGroup = new THREE.Group();
+    const hatRedMat = new THREE.MeshLambertMaterial({ color: 0xc62828, emissive: 0x3d0707, emissiveIntensity: 0.35 });
+    const hatTrimMat = new THREE.MeshLambertMaterial({ color: 0xfbfdff });
+    const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.46, 0.14, 16), hatTrimMat);
+    hatGroup.add(hatBrim);
+    const hatCone = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.82, 14), hatRedMat);
+    hatCone.position.y = 0.46;
+    hatCone.castShadow = true;
+    hatGroup.add(hatCone);
+    const hatPom = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), hatTrimMat);
+    hatPom.position.set(0.2, 0.9, 0.02);
+    hatGroup.add(hatPom);
+    hatGroup.position.set(0, 0.6, 0.06);
+    hatGroup.rotation.set(-0.08, 0, 0.24);
+    head.add(hatGroup);
+
     const mouthGrass = new THREE.Group();
-    const mouthBladeMat = new THREE.MeshLambertMaterial({ color: 0x5ecf4a, emissive: 0x164d0a, emissiveIntensity: 0.5 });
+    const mouthBladeMats = [
+      new THREE.MeshLambertMaterial({ color: 0xf25c54, emissive: 0x5a0c0c, emissiveIntensity: 0.5 }),
+      new THREE.MeshLambertMaterial({ color: 0xfff6e8, emissive: 0x6b5c45, emissiveIntensity: 0.3 })
+    ];
     const mouthBladeGeo = new THREE.ConeGeometry(0.05, 0.45, 4);
     [-0.08, 0.03, 0.1].forEach((x, i) => {
-      const blade = new THREE.Mesh(mouthBladeGeo, mouthBladeMat);
+      const blade = new THREE.Mesh(mouthBladeGeo, mouthBladeMats[i % 2]);
       blade.position.set(x, -0.31, -0.92);
       blade.rotation.z = (i - 1) * 0.35;
       blade.rotation.x = -0.4;
@@ -3297,21 +3732,30 @@ function startThreeJSCowGame(refs) {
   }
 
   function playMunchSound(golden) {
-    playTone(golden ? 620 : 250, 0.08, 'square', 0.026, golden ? 920 : 150);
-    setTimeout(() => {
-      playTone(golden ? 780 : 210, 0.07, 'triangle', 0.02, golden ? 1080 : 135);
-    }, 70);
+    const notes = golden ? [880, 1175, 1568] : [740, 988];
+    notes.forEach((freq, i) => {
+      setTimeout(() => playTone(freq, 0.12, 'triangle', golden ? 0.028 : 0.022, freq * 1.08), i * 70);
+    });
   }
 
   function playStartJingle() {
-    [523, 659, 784].forEach((freq, i) => {
-      setTimeout(() => playTone(freq, 0.12, 'triangle', 0.025), i * 90);
+    // "Jingle Bells" opening phrase
+    const melody = [
+      [659, 0], [659, 150], [659, 300],
+      [659, 520], [659, 670], [659, 820],
+      [659, 1040], [784, 1190], [523, 1340], [587, 1490], [659, 1640]
+    ];
+    melody.forEach(([freq, delay]) => {
+      setTimeout(() => playTone(freq, 0.14, 'triangle', 0.024, freq * 1.01), delay);
     });
   }
 
   function playEndJingle() {
-    [392, 330, 262].forEach((freq, i) => {
-      setTimeout(() => playTone(freq, 0.18, 'triangle', 0.025), i * 120);
+    const melody = [
+      [784, 0], [659, 160], [587, 320], [523, 480], [392, 660]
+    ];
+    melody.forEach(([freq, delay]) => {
+      setTimeout(() => playTone(freq, 0.24, 'triangle', 0.026), delay);
     });
   }
 
@@ -3367,15 +3811,20 @@ function startThreeJSCowGame(refs) {
     if (el) el.style.display = visible ? 'flex' : 'none';
   }
 
-  // --- Particles, shockwaves & grass tufts ---
+  // --- Festive confetti particles, shockwaves & gift pickups ---
   const particleGeo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
-  const particleGreenMat = new THREE.MeshBasicMaterial({ color: 0x8cff6b });
-  const particleGoldMat = new THREE.MeshBasicMaterial({ color: 0xffe26b });
+  const particleMats = [0xff5a5a, 0x59d98c, 0xffe26b, 0x8fc9ff].map((color) => new THREE.MeshBasicMaterial({ color }));
+  const particleRedMat = particleMats[0];
+  const particleGreenMat = particleMats[1];
+  const particleGoldMat = particleMats[2];
 
   function spawnBurst(x, z, golden, count) {
     const total = count || 8;
     for (let i = 0; i < total; i++) {
-      const mesh = new THREE.Mesh(particleGeo, golden ? particleGoldMat : particleGreenMat);
+      const mat = golden
+        ? (i % 3 === 1 ? particleMats[3] : particleGoldMat)
+        : [particleRedMat, particleGreenMat, particleGoldMat][i % 3];
+      const mesh = new THREE.Mesh(particleGeo, mat);
       mesh.position.set(x + (Math.random() - 0.5) * 0.5, 0.8 + Math.random() * 0.4, z + (Math.random() - 0.5) * 0.5);
       mesh.scale.setScalar(0.6 + Math.random() * 0.8);
       scene.add(mesh);
@@ -3441,6 +3890,25 @@ function startThreeJSCowGame(refs) {
       wave.mesh.scale.setScalar(1 + t * 7);
       wave.mesh.material.opacity = 0.8 * (1 - t);
     }
+  }
+
+  function updateSnow(dtSec) {
+    for (let i = 0; i < SNOW_COUNT; i++) {
+      const ix = i * 3;
+      snowPositions[ix + 1] -= snowSpeeds[i] * dtSec;
+      snowPositions[ix] += Math.sin(elapsed * 0.8 + i * 1.7) * 0.45 * dtSec;
+      snowPositions[ix + 2] += Math.cos(elapsed * 0.6 + i * 0.9) * 0.25 * dtSec;
+      if (snowPositions[ix + 1] < 0) {
+        snowPositions[ix + 1] = 26;
+        snowPositions[ix] = (Math.random() * 2 - 1) * 56;
+        snowPositions[ix + 2] = (Math.random() * 2 - 1) * 46;
+      }
+      if (snowPositions[ix] > 56) snowPositions[ix] = -56;
+      else if (snowPositions[ix] < -56) snowPositions[ix] = 56;
+      if (snowPositions[ix + 2] > 46) snowPositions[ix + 2] = -46;
+      else if (snowPositions[ix + 2] < -46) snowPositions[ix + 2] = 46;
+    }
+    snowGeo.attributes.position.needsUpdate = true;
   }
 
   function updateScenery(dtSec, clock) {
@@ -3518,8 +3986,11 @@ function startThreeJSCowGame(refs) {
     mooCooldown = COW_MOO_COOLDOWN;
     mooBoostTimer = COW_MOO_BOOST_TIME;
     spawnMooRing();
-    showToast('MOOO! 🐄', 'toast-gold');
+    showToast('Jingle boost! 🔔', 'toast-gold');
     playMooSound();
+    [1175, 1568, 1175].forEach((freq, i) => {
+      setTimeout(() => playTone(freq, 0.16, 'triangle', 0.02, freq * 1.04), i * 90);
+    });
     updateMooHud();
   }
 
@@ -3850,6 +4321,7 @@ function startThreeJSCowGame(refs) {
     elapsed += dtSec;
 
     updateScenery(dtSec, elapsed);
+    updateSnow(dtSec);
     updateParticles(dtSec);
     updateShockwaves(dtSec);
 
